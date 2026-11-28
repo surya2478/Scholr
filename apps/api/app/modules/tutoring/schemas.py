@@ -18,6 +18,8 @@ class SessionCreate(BaseModel):
     command_word: str | None = Field(default=None, max_length=32)
     # Serve only questions from papers that forbid a calculator (0580 Paper 2 from June 2025).
     no_calculator: bool = False
+    # Optional question already on screen (e.g. from Topic Questions or Today's set) so inline hints bind directly.
+    item_id: UUID | None = None
 
 
 class SessionStateOut(BaseModel):

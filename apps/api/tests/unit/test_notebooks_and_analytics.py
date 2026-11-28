@@ -143,3 +143,19 @@ def test_assessment_report_schema_validate() -> None:
     assert report.pacing.pace_status == "optimal"
     assert len(report.time_sinks) == 1
     assert report.time_sinks[0].position == 4
+
+
+def test_pacing_is_judged_only_against_a_real_paper_pace() -> None:
+    """No guessed pace: a subject with no timed paper gets no verdict and no time sinks."""
+    from app.modules.assessment.analytics import is_time_sink, pace_verdict
+
+    maths = 72.0  # 0580: 120 minutes for 100 marks
+    assert pace_verdict(30.0, maths) == "rushed"  # under half the time the paper allows
+    assert pace_verdict(75.0, maths) == "optimal"  # within 10% over
+    assert pace_verdict(90.0, maths) == "slow"
+    assert pace_verdict(60.0, None) == "unknown" and pace_verdict(0.0, maths) == "unknown"
+    threshold = maths * 1.25
+    assert is_time_sink(400, 4, 1, threshold)  # 100 s a mark, a quarter of the marks
+    assert not is_time_sink(400, 4, 3, threshold)  # slow but mostly right
+    assert not is_time_sink(240, 4, 0, threshold)  # wrong but on pace
+    assert not is_time_sink(400, 4, 1, None)  # no paper pace: never judged

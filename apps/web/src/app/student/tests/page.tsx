@@ -1,9 +1,11 @@
 "use client";
 
 import Link from "next/link";
+import { useState } from "react";
+import { AddSchoolTestModal } from "@/components/AddSchoolTestModal";
 import { useMe } from "@/components/AppShell";
 import { Card, Chip, Empty, ErrorNote } from "@/components/ui";
-import type { AssessmentBrief } from "@/lib/api";
+import type { AssessmentBrief, UpcomingBrief } from "@/lib/api";
 import { KIND_LABELS, shortDate } from "@/lib/format";
 import { useApi } from "@/lib/useApi";
 
@@ -24,6 +26,8 @@ const STATUS_LABEL: Record<string, string> = {
 export default function Tests() {
   const me = useMe();
   const list = useApi<AssessmentBrief[]>("/assessments");
+  const upcoming = useApi<UpcomingBrief[]>("/upcoming-assessments?upcoming_only=true");
+  const [addTestOpen, setAddTestOpen] = useState(false);
   const names = Object.fromEntries((me?.student?.enrollments ?? []).map((e) => [e.subject_id, e.subject_name]));
 
   return (
@@ -36,17 +40,51 @@ export default function Tests() {
               <span>📋</span> CAMBRIDGE BENCHMARK &amp; RETENTION TESTS
             </span>
             <h1 className="text-2xl md:text-3xl font-extrabold text-white tracking-tight">
-              Assigned Tests &amp; Study Benchmarks
+              Assigned Tests &amp; School Test Schedule
             </h1>
             <p className="text-xs md:text-sm text-slate-300 font-medium max-w-xl leading-relaxed">
-              Baseline, post-topic, and retention assessments designed to measure your true independent exam readiness.
+              Add upcoming school tests so your daily plan prioritises them, or sit your assigned benchmark papers.
             </p>
           </div>
-          <div className="h-14 w-14 rounded-2xl bg-white/10 border border-white/15 flex items-center justify-center font-mono text-lg font-extrabold text-emerald-300 flex-none">
-            TS
-          </div>
+          <button
+            type="button"
+            onClick={() => setAddTestOpen(true)}
+            className="rounded-xl bg-blue-600 hover:bg-blue-500 px-4 py-2.5 text-xs font-bold text-white shadow-sm transition cursor-pointer flex-none"
+          >
+            + Add school test
+          </button>
         </div>
       </div>
+
+      <AddSchoolTestModal
+        open={addTestOpen}
+        onClose={() => setAddTestOpen(false)}
+        onCreated={() => void upcoming.reload()}
+      />
+
+      {upcoming.data && upcoming.data.length > 0 && (
+        <Card
+          title="Upcoming School Tests"
+          subtitle="The topics each test covers move up in your plan while it is within 14 days"
+        >
+          <ul className="flex flex-col gap-2.5">
+            {upcoming.data.map((u, idx) => (
+              <li
+                key={`${u.subject_id}-${u.title}-${u.due_at}-${idx}`}
+                className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm"
+              >
+                <div>
+                  <div className="font-bold text-slate-900">{u.title}</div>
+                  <div className="text-xs text-slate-500">
+                    {names[u.subject_id] ?? "Subject"} · Due {shortDate(u.due_at)}
+                  </div>
+                </div>
+                <Chip tone="brand">{shortDate(u.due_at)}</Chip>
+              </li>
+            ))}
+          </ul>
+        </Card>
+      )}
 
       <Card
         title="Assigned Assessment Papers"

@@ -18,8 +18,36 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from app.modules.assessment.models import Assessment, AssessmentItem, Attempt, QuestionItem
+from app.modules.curriculum import service as curriculum
 from app.modules.curriculum.models import Topic
 from app.modules.evaluation.models import Evaluation
+
+# Pacing against her papers' own time per mark (curriculum.exam_seconds_per_mark), never a guessed figure.
+TIME_SINK_FACTOR = 1.25  # a question is a time sink above this multiple of the paper's pace ...
+TIME_SINK_SCORE_BELOW = 0.5  # ... when it also scored under half its marks
+RUSHED_BELOW_FACTOR = 0.5  # finishing in under half the time a paper allows reads as rushed
+ON_PACE_UP_TO_FACTOR = 1.1  # up to 10% over the paper's pace still counts as on pace
+
+
+def pace_verdict(avg_per_mark: float, target_pace: float | None) -> str:
+    """Her time per mark against her papers' own pace: rushed, optimal, slow, or unknown with no pace to compare."""
+    if target_pace is None or avg_per_mark <= 0:
+        return "unknown"
+    if avg_per_mark < target_pace * RUSHED_BELOW_FACTOR:
+        return "rushed"
+    if avg_per_mark <= target_pace * ON_PACE_UP_TO_FACTOR:
+        return "optimal"
+    return "slow"
+
+
+def is_time_sink(seconds: float, marks: float, awarded: float, threshold: float | None) -> bool:
+    """Over the paper's time-sink pace per mark, and under half the marks. Never judged without a pace."""
+    return (
+        threshold is not None
+        and marks > 0
+        and seconds > 0
+        and (seconds / marks > threshold and awarded / marks < TIME_SINK_SCORE_BELOW)
+    )
 
 
 @dataclass
@@ -88,6 +116,11 @@ def generate_diagnostic_report(
         3: {"tier_label": "Complex / Problem-Solving (Tier 3)", "available": 0.0, "awarded": 0.0},
     }
 
+    # A subject with no timed paper has no pace to compare with: no time sinks and no pacing verdict, not a guess.
+    paper_pace = curriculum.exam_seconds_per_mark(s, [assessment.subject_id]).get(assessment.subject_id)
+    target_pace = round(paper_pace, 1) if paper_pace else None
+    time_sink_threshold = round(target_pace * TIME_SINK_FACTOR, 1) if target_pace else None
+
     for item in items:
         q = questions_by_id.get(item.question_item_id)
         if not q:
@@ -108,21 +141,19 @@ def generate_diagnostic_report(
         difficulty_stats[diff_tier]["available"] += marks
         difficulty_stats[diff_tier]["awarded"] += awarded
 
-        # Time sink detection: spent > 120s per mark and scored < 50%
-        if marks > 0 and time_spent > 0:
-            pace_for_item = time_spent / marks
-            if pace_for_item > 90 and (awarded / marks) < 0.5:
-                time_sinks.append(
-                    {
-                        "position": item.position + 1,
-                        "question_id": str(q.id),
-                        "stem_snippet": (q.stem[:80] + "…") if len(q.stem) > 80 else q.stem,
-                        "marks_available": marks,
-                        "marks_awarded": awarded,
-                        "time_spent_s": time_spent,
-                        "pace_seconds_per_mark": round(pace_for_item, 1),
-                    }
-                )
+        # Time sink detection: spent > 1.25x subject's exam_seconds_per_mark and scored < 50%
+        if is_time_sink(time_spent, marks, awarded, time_sink_threshold):
+            time_sinks.append(
+                {
+                    "position": item.position + 1,
+                    "question_id": str(q.id),
+                    "stem_snippet": (q.stem[:80] + "…") if len(q.stem) > 80 else q.stem,
+                    "marks_available": marks,
+                    "marks_awarded": awarded,
+                    "time_spent_s": time_spent,
+                    "pace_seconds_per_mark": round(time_spent / marks, 1),
+                }
+            )
 
         # Mistakes aggregation
         if ev and ev.diagnosed_mistakes:
@@ -179,18 +210,18 @@ def generate_diagnostic_report(
             }
         )
 
-    # Pacing calculation
+    # Pacing calculation using the subject's real exam_seconds_per_mark
     score_pct = round((total_marks_awarded / total_marks_available * 100.0), 1) if total_marks_available > 0 else 0.0
     avg_per_q = round(total_time_s / len(items), 1) if items else 0.0
     avg_per_mark = round(total_time_s / total_marks_available, 1) if total_marks_available > 0 else 0.0
-    target_pace = 72.0  # ~1.2 mins per mark standard for Cambridge Extended
-    pace_status = "optimal" if avg_per_mark <= 80 else ("rushed" if avg_per_mark < 35 else "slow")
+    pace_status = pace_verdict(avg_per_mark, target_pace)
 
     pacing_data = {
         "total_time_seconds": total_time_s,
         "avg_time_per_question_s": avg_per_q,
         "avg_time_per_mark_s": avg_per_mark,
         "target_pace_s_per_mark": target_pace,
+        "time_sink_threshold_s": time_sink_threshold,
         "pace_status": pace_status,
     }
 
@@ -201,10 +232,10 @@ def generate_diagnostic_report(
         w_title = weak_topics[0]["title"]
         w_acc = weak_topics[0]["accuracy_pct"]
         action_plan.append(f"Immediate revision focus: {w_title} ({w_acc}% accuracy).")
-    if time_sinks:
+    if time_sinks and time_sink_threshold is not None and target_pace is not None:
         action_plan.append(
-            f"Triage alert: You hit {len(time_sinks)} time sinks where over 90s/mark was spent. "
-            "Implement the 2-pass strategy."
+            f"Triage alert: You hit {len(time_sinks)} time sinks where over {round(time_sink_threshold)}s/mark "
+            f"was spent (target: ~{round(target_pace)}s/mark). Use the 2-pass strategy."
         )
     if mistake_counts.get("calculation", 0) > 1:
         action_plan.append("Calculation slips detected: Always re-verify signs and fraction steps before moving on.")

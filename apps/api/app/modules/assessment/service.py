@@ -5,6 +5,7 @@ from __future__ import annotations
 from collections.abc import Collection, Mapping, Sequence
 from dataclasses import dataclass
 from datetime import UTC, datetime, timedelta
+from pathlib import Path
 from typing import Any, Literal
 from uuid import UUID
 
@@ -96,6 +97,7 @@ class ItemView:
     mark_scheme: dict[str, Any]
     reserved_for_study: bool
     skill_ids: tuple[UUID, ...] = ()
+    source_pages: tuple[int, ...] = ()
 
 
 def _item_view(row: QuestionItem) -> ItemView:
@@ -116,6 +118,7 @@ def _item_view(row: QuestionItem) -> ItemView:
         mark_scheme=dict(row.mark_scheme or {}),
         reserved_for_study=row.reserved_for_study,
         skill_ids=tuple(row.skill_ids or ()),
+        source_pages=tuple(row.source_pages or ()),
     )
 
 
@@ -137,6 +140,7 @@ def question_out(item: ItemView) -> QuestionOut:
         marks=item.marks,
         command_word=item.command_word,
         has_diagram=item.has_diagram,
+        source_pages=list(item.source_pages),
         calculator_allowed=item.calculator_allowed,
         objective_ids=list(item.objective_ids),
         skill_ids=list(item.skill_ids),
@@ -1572,6 +1576,49 @@ def create_exam_from_mistakes(
         s.add(AssessmentItem(assessment_id=assessment.id, position=position, question_item_id=qid))
     s.flush()
     return assessment.id
+
+
+def question_source_page_png(s: Session, item_id: UUID, page_number: int, *, subjects_root: Path) -> bytes:
+    """Render one source PDF page belonging to a question item behind auth (Principle #11).
+
+    Only a servable question's own ``source_pages`` are served, so private PDFs cannot be scraped. A page is refused
+    when a study-reserved question is on it too: the whole page is shown, and held-out questions must stay unseen
+    outside their study sitting (PRINCIPLES 16).
+    """
+    from app.modules.knowledge.models import KnowledgeDocument
+    from app.modules.knowledge.ocr import render_page_png
+
+    servable_item(s, item_id)  # verified and not reserved, or 404 — the same rule as serving the question itself
+    row = s.get(QuestionItem, item_id)
+    assert row is not None
+    pages = row.source_pages or []
+    if not row.source_id or page_number not in pages or page_number < 1:
+        raise not_found("source page")
+    shares_reserved = s.scalar(
+        select(QuestionItem.id)
+        .where(
+            QuestionItem.source_id == row.source_id,
+            QuestionItem.reserved_for_study.is_(True),
+            QuestionItem.source_pages.any(page_number),
+        )
+        .limit(1)
+    )
+    if shares_reserved is not None:
+        raise not_found("source page")
+
+    doc = s.scalar(select(KnowledgeDocument).where(KnowledgeDocument.source_id == row.source_id).limit(1))
+    if doc is None or not doc.storage_uri:
+        raise not_found("source document")
+
+    subjects_root = subjects_root.resolve()
+    rel = doc.storage_uri.removeprefix("subjects/").lstrip("/\\")
+    pdf_path = (subjects_root / rel).resolve()
+    if not pdf_path.is_relative_to(subjects_root) or not pdf_path.is_file():
+        raise not_found("source file")
+    try:
+        return render_page_png(pdf_path, page_number - 1, dpi=150)
+    except IndexError as exc:
+        raise not_found("source page") from exc
 
 
 def get_assessment_report(

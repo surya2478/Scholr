@@ -365,3 +365,64 @@ def test_a_no_calculator_drill_serves_only_non_calculator_questions(world: Simpl
     assert served["question"]["id"] == str(hand_id) and served["question"]["calculator_allowed"] is False
     again = world.client.post(f"/tutor/sessions/{created.json()['id']}/next", headers=student).json()
     assert again["question"] is None or again["question"]["id"] == str(hand_id)  # never the calculator item
+
+
+def test_an_inline_hint_on_a_question_counts_as_help_on_its_answer(world: SimpleNamespace, auth_headers: Auth) -> None:
+    """The answer box's hint opens a session on the question already on screen (`item_id`), and help given there
+    is recorded on the answer, so mastery, independence and mistake repair all see it."""
+    student = auth_headers("test|student")
+    created = world.client.post(
+        "/tutor/sessions",
+        headers=student,
+        json={"subject_id": str(world.subject_id), "mode": "practice", "item_id": str(world.item_id)},
+    )
+    assert created.status_code == 201, created.text
+    session_id = created.json()["id"]
+    assert created.json()["state"]["item_id"] == str(world.item_id)  # bound to the question, no /next needed
+
+    world.client.post(f"/tutor/sessions/{session_id}/help", headers=student, json={})  # asks for an attempt first
+    world.transport.reply(tutor_reply("Which formula links the radius and the circumference?"))
+    help_turn = world.client.post(f"/tutor/sessions/{session_id}/help", headers=student, json={}).json()
+    assert help_turn["kind"] == "help" and help_turn["reply"]["assistance_level"] == 1
+    attempt = world.client.post(
+        "/attempts",
+        headers=student,
+        json={
+            "question_item_id": str(world.item_id),
+            "idempotency_key": f"inline-{uuid4().hex}",
+            "final_answer": "12.6",
+            "session_id": session_id,
+        },
+    ).json()
+    assert attempt["max_assistance_level"] == 1
+
+
+def test_a_session_cannot_be_bound_to_another_subjects_question(world: SimpleNamespace, auth_headers: Auth) -> None:
+    from app.core.config import API_ROOT
+    from app.seed.curriculum import load_file, seed_curriculum
+
+    with world.factory() as s, s.begin():
+        set_rls_context(s, user_id=None, role="system")
+        seed_curriculum(s, load_file(API_ROOT.parents[1] / "content" / "curriculum" / "igcse-sociology-0495.yaml"))
+        sociology = s.scalar(select(Subject.id).where(Subject.code == "igcse-sociology"))
+        other = QuestionItem(
+            tenant_id=world.tenant_id,
+            subject_id=sociology,
+            origin="school",
+            source_ref="test/sociology-define",
+            stem="Fixture stem: define a norm.",
+            marks=2,
+            command_word="define",
+            objective_ids=[],
+            mark_scheme={"text": "fixture", "source": "test_fixture"},
+            verification_status="verified",
+        )
+        s.add(other)
+        s.flush()
+        other_id = other.id
+    refused = world.client.post(
+        "/tutor/sessions",
+        headers=auth_headers("test|student"),
+        json={"subject_id": str(world.subject_id), "mode": "practice", "item_id": str(other_id)},
+    )
+    assert (refused.status_code, refused.json()["error"]["code"]) == (422, "item_not_in_subject")

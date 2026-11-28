@@ -19,41 +19,57 @@ const THEME_STORAGE_KEY = "scholr:theme-mode:v1";
 type NavItem = { href: string; label: string; icon: IconName; badge?: string };
 type NavGroup = { section?: string; items: NavItem[] };
 
-// The student and guardian menus. Labels are ours; no other product is named here.
+// Student sidebar follows docs/GO-LIVE-ENGAGEMENT.md §5.1: five primary workspaces
+// (Today · Subjects · Practice · Tutor · Progress), with IIT, past papers, mocks, homework,
+// notebooks and mistakes reachable inside those workspaces as sub-tabs.
 const STUDENT_NAV: NavGroup[] = [
-  { items: [{ href: "/student", label: "Today", icon: "home" }] },
   {
-    section: "Study",
     items: [
+      { href: "/student", label: "Today", icon: "home" },
       { href: "/student/learn", label: "Subjects", icon: "learn" },
-      { href: "/student/practice/daily", label: "Today's set", icon: "check" },
-      { href: "/student/homework", label: "My homework", icon: "notes" },
-      { href: "/student/practice", label: "Question bank", icon: "practice" },
-      { href: "/student/notebooks", label: "My notebooks", icon: "notes" },
+      { href: "/student/practice/daily", label: "Practice", icon: "practice" },
       { href: "/student/tutor", label: "Tutor", icon: "tutor" },
-      { href: "/student/iit", label: "IIT classes", icon: "external" },
+      { href: "/student/progress", label: "Progress", icon: "progress" },
+    ],
+  },
+];
+
+type SubTab = { href: string; label: string; exact?: boolean };
+
+const STUDENT_SUBTABS: { parent: string; match: (p: string) => boolean; tabs: SubTab[] }[] = [
+  {
+    parent: "/student/learn",
+    match: (p) => p === "/student/learn" || p.startsWith("/student/iit"),
+    tabs: [
+      { href: "/student/learn", label: "All subjects", exact: true },
+      { href: "/student/iit", label: "IIT classes" },
     ],
   },
   {
-    section: "How I'm doing",
-    items: [
-      { href: "/student/progress", label: "My progress", icon: "progress" },
-      { href: "/student/mistakes", label: "My mistakes", icon: "mistakes" },
+    parent: "/student/practice/daily",
+    match: (p) =>
+      p.startsWith("/student/practice") ||
+      p.startsWith("/student/homework") ||
+      p.startsWith("/student/notebooks") ||
+      p.startsWith("/student/papers") ||
+      p.startsWith("/student/examinations") ||
+      p.startsWith("/student/tests"),
+    tabs: [
+      { href: "/student/practice/daily", label: "Today's set", exact: true },
+      { href: "/student/practice", label: "Question bank", exact: true },
+      { href: "/student/papers", label: "Past papers" },
+      { href: "/student/examinations", label: "Mock exams" },
+      { href: "/student/tests", label: "Tests" },
+      { href: "/student/homework", label: "Homework" },
+      { href: "/student/notebooks", label: "Notebooks" },
     ],
   },
   {
-    section: "Exams and papers",
-    items: [
-      { href: "/student/examinations", label: "Mock exams", icon: "tests" },
-      { href: "/student/papers", label: "Past papers", icon: "clock" },
-      { href: "/student/tests", label: "Tests set for me", icon: "tests" },
-    ],
-  },
-  {
-    section: "Privacy",
-    items: [
-      { href: "/student/visibility", label: "What my parents see", icon: "visibility" },
-      { href: "/consent", label: "Privacy", icon: "privacy" },
+    parent: "/student/progress",
+    match: (p) => p.startsWith("/student/progress") || p.startsWith("/student/mistakes"),
+    tabs: [
+      { href: "/student/progress", label: "My progress", exact: true },
+      { href: "/student/mistakes", label: "My mistakes" },
     ],
   },
 ];
@@ -109,6 +125,7 @@ export function AppShell({ audience, children }: { audience: "student" | "parent
   const pathname = usePathname();
   const [me, setMe] = useState<Me | null>(null);
   const [open, setOpen] = useState(false);
+  const [expandedGroup, setExpandedGroup] = useState<string | null>(null);
   const [switchable, setSwitchable] = useState(true);
   const [theme, setTheme] = useState<ThemeMode>("light");
 
@@ -163,20 +180,22 @@ export function AppShell({ audience, children }: { audience: "student" | "parent
   }, [audience, router]);
 
   const nav = audience === "student" ? STUDENT_NAV : PARENT_NAV;
-  const activeHref = nav
-    .flatMap((g) => g.items.map((i) => i.href))
-    .filter((href) => href === pathname || (href !== `/${audience}` && pathname.startsWith(`${href}/`)))
-    .sort((a, b) => b.length - a.length)[0];
-  const name = me?.user.display_name ?? "";
   const isStudent = audience === "student";
+  const activeSubtabGroup = isStudent ? STUDENT_SUBTABS.find((g) => g.match(pathname)) ?? null : null;
+  const activeHref =
+    activeSubtabGroup?.parent ??
+    nav
+      .flatMap((g) => g.items.map((i) => i.href))
+      .filter((href) => href === pathname || (href !== `/${audience}` && pathname.startsWith(`${href}/`)))
+      .sort((a, b) => b.length - a.length)[0];
+  const name = me?.user.display_name ?? "";
 
   const topShortcuts = isStudent
     ? [
         { href: "/student", label: "Today", icon: "◫" },
         { href: "/student/learn", label: "Subjects", icon: "📖" },
-        { href: "/student/practice", label: "Questions", icon: "✍️" },
+        { href: "/student/practice/daily", label: "Practice", icon: "✍️" },
         { href: "/student/tutor", label: "Tutor", icon: "⚡" },
-        { href: "/student/iit", label: "IIT", icon: "🏛️" },
         { href: "/student/progress", label: "Progress", icon: "📈" },
       ]
     : [
@@ -211,44 +230,98 @@ export function AppShell({ audience, children }: { audience: "student" | "parent
                 )}
                 {group.items.map((item) => {
                   const active = item.href === activeHref;
+                  const subGroup = isStudent ? STUDENT_SUBTABS.find((g) => g.parent === item.href) : undefined;
+                  const isExpanded = Boolean(subGroup && (active || expandedGroup === item.href));
                   return (
-                    <Link
-                      key={item.href}
-                      href={item.href}
-                      onClick={() => setOpen(false)}
-                      className={`flex h-9.5 items-center justify-between gap-2.5 rounded-xl px-3 text-xs font-semibold transition-all ${
-                        active
-                          ? "bg-blue-600 text-white shadow-md shadow-blue-600/25 font-bold"
-                          : "text-slate-300 hover:text-white hover:bg-white/5"
-                      }`}
-                    >
-                      <span className="flex items-center gap-2.5 min-w-0">
-                        <Icon
-                          name={item.icon}
-                          className={`h-[17px] w-[17px] shrink-0 ${active ? "text-white" : "text-blue-400/80"}`}
-                        />
-                        <span className="truncate">{item.label}</span>
-                      </span>
-                      {item.badge && (
-                        <span
-                          className={`rounded px-1.5 py-0.5 font-mono text-[9px] font-bold ${
+                    <div key={item.href} className="flex flex-col gap-0.5">
+                      <div className="flex items-center gap-1">
+                        <Link
+                          href={item.href}
+                          onClick={() => setOpen(false)}
+                          className={`flex h-9.5 flex-1 min-w-0 items-center justify-between gap-2.5 rounded-xl px-3 text-xs font-semibold transition-all ${
                             active
-                              ? "bg-blue-800 text-blue-100"
-                              : "bg-emerald-500/15 text-emerald-300 border border-emerald-400/25"
+                              ? "bg-blue-600 text-white shadow-md shadow-blue-600/25 font-bold"
+                              : "text-slate-300 hover:text-white hover:bg-white/5"
                           }`}
                         >
-                          {item.badge}
-                        </span>
+                          <span className="flex items-center gap-2.5 min-w-0">
+                            <Icon
+                              name={item.icon}
+                              className={`h-[17px] w-[17px] shrink-0 ${active ? "text-white" : "text-blue-400/80"}`}
+                            />
+                            <span className="truncate">{item.label}</span>
+                          </span>
+                          {item.badge && (
+                            <span
+                              className={`rounded px-1.5 py-0.5 font-mono text-[9px] font-bold ${
+                                active
+                                  ? "bg-blue-800 text-blue-100"
+                                  : "bg-emerald-500/15 text-emerald-300 border border-emerald-400/25"
+                              }`}
+                            >
+                              {item.badge}
+                            </span>
+                          )}
+                        </Link>
+                        {subGroup && (
+                          <button
+                            type="button"
+                            onClick={() => setExpandedGroup((cur) => (cur === item.href ? null : item.href))}
+                            aria-label={`Toggle ${item.label} submenu`}
+                            aria-expanded={isExpanded}
+                            className="flex h-8 w-7 flex-none items-center justify-center rounded-lg text-slate-400 hover:bg-white/10 hover:text-white transition cursor-pointer text-[11px]"
+                          >
+                            {isExpanded ? "▾" : "▸"}
+                          </button>
+                        )}
+                      </div>
+                      {subGroup && isExpanded && (
+                        <div className="ml-5 flex flex-col gap-0.5 border-l border-slate-700/80 pl-2.5 py-1">
+                          {subGroup.tabs.map((sub) => {
+                            const subActive = sub.exact
+                              ? pathname === sub.href
+                              : pathname === sub.href || pathname.startsWith(`${sub.href}/`);
+                            return (
+                              <Link
+                                key={sub.href}
+                                href={sub.href}
+                                onClick={() => setOpen(false)}
+                                className={`rounded-lg px-2.5 py-1.5 text-[11.5px] font-medium transition ${
+                                  subActive
+                                    ? "bg-white/10 text-white font-bold"
+                                    : "text-slate-400 hover:bg-white/5 hover:text-slate-200"
+                                }`}
+                              >
+                                {sub.label}
+                              </Link>
+                            );
+                          })}
+                        </div>
                       )}
-                    </Link>
+                    </div>
                   );
                 })}
               </div>
             ))}
           </nav>
 
-          {/* Bottom status card */}
-          <div className="mt-auto pt-3">
+          {/* Bottom status card & privacy footer */}
+          <div className="mt-auto pt-3 space-y-2.5">
+            {isStudent && (
+              <div className="flex items-center justify-between gap-2 px-2 text-[11px] font-semibold text-slate-400">
+                <Link
+                  href="/student/visibility"
+                  onClick={() => setOpen(false)}
+                  className="hover:text-white transition truncate"
+                >
+                  What my parents see
+                </Link>
+                <span>·</span>
+                <Link href="/consent" onClick={() => setOpen(false)} className="hover:text-white transition">
+                  Privacy
+                </Link>
+              </div>
+            )}
             <div className="rounded-2xl border border-blue-500/25 bg-gradient-to-br from-blue-950/90 via-slate-900 to-indigo-950/90 p-3.5 space-y-1.5">
               <div className="flex items-center justify-between">
                 <span className="flex items-center gap-1.5 text-[11px] font-bold text-white">
@@ -296,8 +369,7 @@ export function AppShell({ audience, children }: { audience: "student" | "parent
             {/* Quick Navigation Chips on desktop */}
             <div className="hidden xl:flex items-center gap-1 rounded-xl border border-slate-200/80 bg-slate-100/80 p-1 text-xs font-semibold">
               {topShortcuts.map((chip) => {
-                const active =
-                  chip.href === pathname || (chip.href !== `/${audience}` && pathname.startsWith(chip.href));
+                const active = chip.href === activeHref;
                 return (
                   <Link
                     key={chip.href}
@@ -426,6 +498,29 @@ export function AppShell({ audience, children }: { audience: "student" | "parent
 
           {/* Main Content Area */}
           <main className="flex-1 p-4 md:p-6 max-w-7xl w-full mx-auto">
+            {me && activeSubtabGroup && (
+              <nav
+                aria-label="Workspace sections"
+                className="mb-5 -mx-1 flex items-center gap-1.5 overflow-x-auto border-b border-slate-200 px-1 pb-2.5"
+              >
+                {activeSubtabGroup.tabs.map((t) => {
+                  const isActive = t.exact ? pathname === t.href : pathname === t.href || pathname.startsWith(`${t.href}/`);
+                  return (
+                    <Link
+                      key={t.href}
+                      href={t.href}
+                      className={`flex-none rounded-xl px-3.5 py-1.5 text-xs font-bold transition ${
+                        isActive
+                          ? "bg-slate-900 text-white shadow-2xs"
+                          : "bg-slate-100 text-slate-600 hover:bg-slate-200/80 hover:text-slate-900"
+                      }`}
+                    >
+                      {t.label}
+                    </Link>
+                  );
+                })}
+              </nav>
+            )}
             {me ? (
               children
             ) : (

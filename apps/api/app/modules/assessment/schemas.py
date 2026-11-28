@@ -20,6 +20,7 @@ class QuestionOut(BaseModel):
     marks: int
     command_word: str | None
     has_diagram: bool
+    source_pages: list[int] = []
     calculator_allowed: bool | None
     objective_ids: list[UUID]
     # The assessment objectives this question tests (app.jobs.ao_tag), named by GET /subjects/{id}/command-words.
@@ -289,8 +290,9 @@ class PacingSummary(BaseModel):
     total_time_seconds: int
     avg_time_per_question_s: float
     avg_time_per_mark_s: float
-    target_pace_s_per_mark: float
-    pace_status: Literal["optimal", "rushed", "slow"]
+    target_pace_s_per_mark: float | None  # her papers' own time per mark; None for a subject with no timed paper
+    time_sink_threshold_s: float | None = None  # above this per mark (and under half the marks): a time sink
+    pace_status: Literal["optimal", "rushed", "slow", "unknown"]
 
 
 class AssessmentReportOut(BaseModel):

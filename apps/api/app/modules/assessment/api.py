@@ -86,6 +86,17 @@ def get_question(item_id: UUID, s: DbDep) -> QuestionOut:
     return service.question_out(service.servable_item(s, item_id))
 
 
+@router.get("/questions/{item_id}/source-page/{page_number}")
+def get_question_source_page(
+    item_id: UUID, page_number: int, principal: PrincipalDep, s: DbDep, settings: SettingsDep
+) -> Response:
+    _ = principal  # auth required: private past-paper PDFs are never served unauthenticated (Principle #11)
+    png = service.question_source_page_png(
+        s, item_id, page_number, subjects_root=settings.resolve_path(settings.subjects_dir)
+    )
+    return Response(content=png, media_type="image/png", headers={"Cache-Control": "private, max-age=3600"})
+
+
 @router.post("/practice/questions/by-objectives", response_model=list[QuestionOut])
 def post_questions_by_objectives(body: QuestionsByObjectivesIn, principal: PrincipalDep, s: DbDep) -> list[QuestionOut]:
     ids = service.items_for_objectives(

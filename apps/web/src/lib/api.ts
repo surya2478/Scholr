@@ -310,6 +310,7 @@ export type Question = {
   marks: number;
   command_word: string | null;
   has_diagram: boolean;
+  source_pages?: number[];
   calculator_allowed: boolean | null;
   objective_ids: string[];
   skill_ids?: string[]; // the assessment objectives it tests, named by CommandWords.skills
@@ -948,8 +949,9 @@ export type PacingSummary = {
   total_time_seconds: number;
   avg_time_per_question_s: number;
   avg_time_per_mark_s: number;
-  target_pace_s_per_mark: number;
-  pace_status: "optimal" | "rushed" | "slow";
+  target_pace_s_per_mark: number | null; // her papers' own time per mark; null when the subject has no timed paper
+  time_sink_threshold_s: number | null;
+  pace_status: "optimal" | "rushed" | "slow" | "unknown";
 };
 
 export type AssessmentReport = {

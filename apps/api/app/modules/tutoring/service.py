@@ -276,6 +276,12 @@ def start_session(s: Session, principal: Principal, body: SessionCreate, *, now:
         s, subject_id=body.subject_id, command_word=command_word, no_calculator=True
     ):
         raise ApiError(422, "no_non_calculator_items", "there are no non-calculator questions in this subject yet")
+    initial_state = engine.SessionState()
+    if body.item_id is not None:
+        item = assessment.servable_item(s, body.item_id)
+        if item.subject_id != body.subject_id:
+            raise ApiError(422, "item_not_in_subject", "the question does not belong to this subject")
+        initial_state = engine.start_item(initial_state, item.id, item.objective_ids)
     row = LearningSession(
         tenant_id=principal.tenant_id,
         student_id=principal.student_id,
@@ -284,7 +290,7 @@ def start_session(s: Session, principal: Principal, body: SessionCreate, *, now:
         mode=body.mode,
         command_word=command_word,
         no_calculator=body.no_calculator,
-        state=engine.SessionState().dump(),
+        state=initial_state.dump(),
         started_at=now,
     )
     s.add(row)

@@ -1,6 +1,8 @@
 "use client";
 
 import Link from "next/link";
+import { useState } from "react";
+import { AddSchoolTestModal } from "@/components/AddSchoolTestModal";
 import { useMe } from "@/components/AppShell";
 import { ClassCheckIn } from "@/components/ClassCheckIn";
 import { DayTimeline } from "@/components/DayTimeline";
@@ -129,6 +131,7 @@ export default function StudentHome() {
   const daily = useApi<DailyPractice>("/practice/daily");
   const commitments = useApi<Commitment[]>("/commitments");
   const timed = useApi<TimedQuestion[]>("/timed-questions");
+  const [addTestOpen, setAddTestOpen] = useState(false);
 
   const first = me?.student?.display_name.split(" ")[0] ?? "";
   const week = progress.data?.week;
@@ -152,16 +155,32 @@ export default function StudentHome() {
             {plan.data && plan.data.planned_minutes > 0 ? ` · ${minutes(plan.data.planned_minutes)} planned` : ""}
           </p>
         </div>
-        {soon.length > 0 && (
-          <p className="text-xs font-medium text-muted">
-            Coming up: <span className="font-bold text-ink-2">{soon[0].title}</span>
-            {soon.length > 1 ? ` and ${soon.length - 1} more` : ""} ·{" "}
-            <Link href="/student/tests" className="font-bold text-brand hover:underline">
-              see all
-            </Link>
-          </p>
-        )}
+        <div className="flex flex-wrap items-center gap-3">
+          {soon.length > 0 && (
+            <p className="text-xs font-medium text-muted">
+              Coming up: <span className="font-bold text-ink-2">{soon[0].title}</span>
+              {soon.length > 1 ? ` and ${soon.length - 1} more` : ""} ·{" "}
+              <Link href="/student/tests" className="font-bold text-brand hover:underline">
+                see all
+              </Link>
+            </p>
+          )}
+          <button
+            type="button"
+            onClick={() => setAddTestOpen(true)}
+            className="rounded-xl border border-line bg-white px-3 py-1.5 text-xs font-bold text-ink-2 hover:border-brand hover:text-brand transition cursor-pointer"
+          >
+            + Add school test
+          </button>
+        </div>
       </header>
+      <AddSchoolTestModal
+        open={addTestOpen}
+        onClose={() => setAddTestOpen(false)}
+        onCreated={() => {
+          void upcoming.reload(); // today's plan was built this morning; the test's topics lift from the next one
+        }}
+      />
 
       {/* ---- 1. What should I do today, and why does it matter? --------------------------------------- */}
       <section className="rounded-3xl border border-line bg-white p-6 shadow-xs md:p-7">

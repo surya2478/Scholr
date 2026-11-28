@@ -15,7 +15,9 @@ export default function AssessmentReportPage() {
   if (!r) return <p className="text-sm text-slate-500 py-10 text-center">Loading in-depth performance diagnostic…</p>;
 
   const paceColor =
-    r.pacing.pace_status === "optimal"
+    r.pacing.pace_status === "unknown"
+      ? "text-slate-600 bg-slate-100 border-slate-300"
+      : r.pacing.pace_status === "optimal"
       ? "text-emerald-700 bg-emerald-100 border-emerald-300"
       : r.pacing.pace_status === "rushed"
       ? "text-amber-700 bg-amber-100 border-amber-300"
@@ -41,7 +43,13 @@ export default function AssessmentReportPage() {
             </p>
           </div>
 
-          <div className="flex items-center gap-3">
+          <div className="flex flex-wrap items-center gap-2.5">
+            <Link
+              href="/student/mistakes"
+              className="px-4 py-2 rounded-2xl font-fun font-bold text-xs bg-rose-600 hover:bg-rose-700 text-white shadow-xs"
+            >
+              🛠️ Fix open mistakes now →
+            </Link>
             <Link
               href={`/student/tutor?prompt=I just finished ${encodeURIComponent(r.title)} and scored ${r.total_marks_awarded}/${r.total_marks_available}. Can we do a quick strategic debrief on where I spent too much time?`}
               className="px-4 py-2 rounded-2xl font-fun font-bold text-xs bg-indigo-600 hover:bg-indigo-700 text-white shadow-xs"
@@ -68,7 +76,9 @@ export default function AssessmentReportPage() {
             {r.pacing.avg_time_per_mark_s}s <span className="text-xs font-normal text-slate-400">/ mark</span>
           </div>
           <span className={`inline-block px-2 py-0.5 rounded-full text-[10px] font-bold border ${paceColor}`}>
-            {r.pacing.pace_status.toUpperCase()} (Target: ~{r.pacing.target_pace_s_per_mark}s)
+            {r.pacing.target_pace_s_per_mark === null
+              ? "NO TIMED PAPER TO COMPARE WITH"
+              : `${r.pacing.pace_status.toUpperCase()} (Target: ~${r.pacing.target_pace_s_per_mark}s)`}
           </span>
         </div>
 
@@ -101,7 +111,11 @@ export default function AssessmentReportPage() {
       {/* 3. Time Sinks & Triage Analysis */}
       <Card
         title="Question Pacing &amp; Time-Sink Analysis ⏱️"
-        subtitle="Questions where over 90s/mark was spent but scored below 50% marks"
+        subtitle={
+          r.pacing.time_sink_threshold_s !== null && r.pacing.target_pace_s_per_mark !== null
+            ? `Questions where over ${Math.round(r.pacing.time_sink_threshold_s)}s/mark was spent (target ~${Math.round(r.pacing.target_pace_s_per_mark)}s/mark) and scored below 50%`
+            : "This subject has no timed paper, so no question is judged against a pace."
+        }
       >
         {r.time_sinks.length === 0 ? (
           <div className="p-4 rounded-2xl bg-emerald-50 text-emerald-800 text-xs font-medium border border-emerald-200">
