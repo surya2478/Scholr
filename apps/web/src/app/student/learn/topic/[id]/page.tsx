@@ -56,6 +56,8 @@ function placeOf(view: SubjectLearn | null | undefined, objectiveId: string): Pl
 
 function LessonView({
   objectiveId,
+  topicCode,
+  topicTitle,
   lesson,
   askHref,
   explore,
@@ -64,6 +66,8 @@ function LessonView({
   next,
 }: {
   objectiveId: string;
+  topicCode?: string;
+  topicTitle?: string;
   lesson: Lesson;
   askHref: ((q: string) => string) | null;
   explore: { subjectId: string; objectiveId: string } | null;
@@ -109,6 +113,8 @@ function LessonView({
 
       <LessonNotes
         objectiveId={objectiveId}
+        topicCode={topicCode}
+        topicTitle={topicTitle}
         lesson={lesson}
         askHref={askHref}
         explore={explore}
@@ -471,6 +477,8 @@ export default function TopicPage() {
                 {lesson?.status === "ready" && (
                   <LessonView
                     objectiveId={id}
+                    topicCode={data.objective.code}
+                    topicTitle={data.objective.statement}
                     lesson={lesson}
                     askHref={data.tutor_available ? askHref : null}
                     explore={

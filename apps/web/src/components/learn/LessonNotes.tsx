@@ -5,6 +5,7 @@ import { ConceptDialogue } from "@/components/learn/ConceptDialogue";
 import { LessonDiagram } from "@/components/learn/diagrams/LessonDiagram";
 import { ExploreWithAI } from "@/components/learn/ExploreWithAI";
 import { Sources } from "@/components/learn/Sources";
+import { TopicVisualMap } from "@/components/learn/TopicVisualMap";
 import { WorkedExample } from "@/components/learn/WorkedExample";
 import { MathText } from "@/components/MathText";
 import type { Lesson } from "@/lib/api";
@@ -471,6 +472,8 @@ function useSectionInView(count: number, enabled: boolean): number | null {
 
 export function LessonNotes({
   objectiveId,
+  topicCode,
+  topicTitle,
   lesson,
   askHref,
   explore,
@@ -478,6 +481,8 @@ export function LessonNotes({
   onReadCountChange,
 }: {
   objectiveId: string;
+  topicCode?: string;
+  topicTitle?: string;
   lesson: Lesson;
   askHref: ((q: string) => string) | null;
   explore: Explore;
@@ -602,7 +607,15 @@ export function LessonNotes({
       {viewMode === "quick" ? (
         <CheatSheetView lesson={lesson} />
       ) : (
-        <div className="lg:grid lg:grid-cols-[13rem_minmax(0,1fr)] lg:gap-6">
+        <div className="flex flex-col gap-4">
+          <TopicVisualMap
+            topicCode={topicCode}
+            topicTitle={topicTitle}
+            lesson={lesson}
+            readSections={read}
+            onJumpToSection={goTo}
+          />
+          <div className="lg:grid lg:grid-cols-[13rem_minmax(0,1fr)] lg:gap-6">
           {/* Outline: sticky left rail on large screens, a scrolling chip strip on small ones */}
           <aside className="hidden lg:block">
             <div className="sticky top-24">{outline}</div>
@@ -739,6 +752,7 @@ export function LessonNotes({
               <ConceptDialogue script={lesson.podcast_script} />
             )}
           </div>
+        </div>
         </div>
       )}
     </div>

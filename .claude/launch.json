@@ -4,14 +4,65 @@
     {
       "name": "api",
       "runtimeExecutable": "python",
-      "runtimeArgs": ["-m", "uv", "run", "--directory", "apps/api", "uvicorn", "app.main:create_app", "--factory", "--reload", "--port", "8000"],
+      "runtimeArgs": [
+        "-m",
+        "uv",
+        "run",
+        "--directory",
+        "apps/api",
+        "uvicorn",
+        "app.main:create_app",
+        "--factory",
+        "--reload",
+        "--port",
+        "8000"
+      ],
       "port": 8000
     },
     {
       "name": "web",
       "runtimeExecutable": "npm",
-      "runtimeArgs": ["--prefix", "apps/web", "run", "dev"],
+      "runtimeArgs": [
+        "--prefix",
+        "apps/web",
+        "run",
+        "dev"
+      ],
       "port": 3001
+    },
+    {
+      "name": "api-8001",
+      "runtimeExecutable": "python",
+      "runtimeArgs": [
+        "-m",
+        "uv",
+        "run",
+        "--directory",
+        "apps/api",
+        "uvicorn",
+        "app.main:create_app",
+        "--factory",
+        "--reload",
+        "--port",
+        "8001"
+      ],
+      "port": 8001,
+      "autoPort": false
+    },
+    {
+      "name": "web-api-8001",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "--prefix",
+        "apps/web",
+        "run",
+        "dev"
+      ],
+      "port": 3001,
+      "autoPort": false,
+      "env": {
+        "SCHOLR_API_ORIGIN": "http://127.0.0.1:8001"
+      }
     }
   ]
 }
