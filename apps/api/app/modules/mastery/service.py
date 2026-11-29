@@ -17,6 +17,7 @@ from sqlalchemy import delete, func, select
 from sqlalchemy.dialects.postgresql import insert
 from sqlalchemy.orm import Session
 
+from app.modules.assessment import service as assessment
 from app.modules.curriculum import service as curriculum
 from app.modules.events import service as events
 from app.modules.mastery import skills
@@ -149,12 +150,13 @@ def recompute(
 
 
 def recompute_skills(s: Session, *, tenant_id: UUID, student_id: UUID, subject_id: UUID) -> dict[str, float]:
-    """Rebuild one subject's skill_profile rows from events (skill rule v1). Returns code -> score."""
+    """Rebuild one subject's skill_profile rows from events (skill rule v2). Returns code -> score."""
     subject = curriculum.subject_summaries(s, [subject_id]).get(subject_id)
     if subject is None:
         return {}
     weights = subjects.taught_config_for(subject.code).skill_weights
     skill_ids = curriculum.skills_by_code(s, subject_id)
+    codes = {sid: code for code, (sid, _name) in skill_ids.items()}
     history = [
         ev for ev in events.list_events(s, student_id=student_id, types=PROJECTED_TYPES) if ev.subject_id == subject_id
     ]
@@ -170,7 +172,9 @@ def recompute_skills(s: Session, *, tenant_id: UUID, student_id: UUID, subject_i
         p = events.AttemptEvaluated.model_validate(ev.payload)
         # Reviewed marks replace the model's total, so its skill split no longer applies: only final ones count.
         if p.skill_marks and p.status == "final" and p.evaluation_id not in overridden:
-            evidence.append(skills.SkillEvidence(p.marks_available, p.skill_marks))
+            evidence.append(
+                skills.SkillEvidence(p.marks_available, p.skill_marks, _tested_codes(s, p.attempt_id, codes))
+            )
     scores = skills.skill_scores(evidence, weights)
     s.execute(delete(SkillProfile).where(SkillProfile.student_id == student_id, SkillProfile.subject_id == subject_id))
     for code, result in scores.items():
@@ -189,6 +193,13 @@ def recompute_skills(s: Session, *, tenant_id: UUID, student_id: UUID, subject_i
         )
     s.flush()
     return {code: r.score for code, r in scores.items() if code in skill_ids}
+
+
+def _tested_codes(s: Session, attempt_id: UUID, codes: dict[UUID, str]) -> frozenset[str] | None:
+    """The skill codes an attempt's question is tagged with; None when untagged or the question is gone."""
+    found = assessment.tested_skills(s, attempt_id)
+    tested = frozenset(codes[sid] for sid in (found[1] if found else ()) if sid in codes)
+    return tested or None
 
 
 def list_skills(s: Session, *, student_id: UUID, subject_id: UUID | None = None) -> list[SkillOut]:
