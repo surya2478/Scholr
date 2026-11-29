@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { StreamSection } from "@/components/learn/Streams";
 import { ErrorNote } from "@/components/ui";
 import type { Stream } from "@/lib/api";
@@ -10,17 +11,24 @@ export default function Learn() {
   const streams = useApi<Stream[]>("/learn/streams");
   return (
     <div className="space-y-6">
-      <div className="rounded-2xl border border-slate-200/90 bg-white p-5 md:p-6 shadow-2xs">
-        <div className="font-mono text-xs font-bold uppercase tracking-wider text-blue-600">
-          CAMBRIDGE CIE &amp; IIT FOUNDATION CURRICULUM
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h1 className="text-2xl md:text-3xl font-black tracking-tight text-[var(--color-ink)]">Your Subjects</h1>
+          <p className="mt-0.5 text-[13.5px] font-medium text-[var(--color-muted)]">
+            Cambridge IGCSE Extended &amp; IIT Foundation · Pick any subject for revision notes, flashcards &amp; topic questions
+          </p>
         </div>
-        <h1 className="mt-1 text-2xl font-extrabold text-slate-900">Syllabus &amp; Revision Notes</h1>
-        <p className="mt-1 text-xs md:text-sm text-slate-600 font-medium">
-          Select a subject to open its revision notes, cheat sheets, recall flashcards and topic questions (<code className="font-mono text-xs text-blue-600">Easy → Medium → Hard</code>).
-        </p>
+        <Link
+          href="/student/iit"
+          className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border border-[var(--color-line)] px-4 py-2 text-xs font-extrabold transition hover:opacity-90"
+          style={{ background: "var(--color-warn-soft)", color: "var(--color-warn)" }}
+        >
+          <span>🏛️</span>
+          <span>Open IIT Classes Bridge →</span>
+        </Link>
       </div>
       {streams.error ? <ErrorNote error={streams.error} /> : null}
-      {streams.loading && <p className="text-sm text-slate-500">Loading syllabus streams…</p>}
+      {streams.loading && <p className="text-[14px] text-[var(--color-muted)]">Loading subjects…</p>}
       {(streams.data ?? []).map((stream) => (
         <StreamSection key={stream.key} stream={stream} />
       ))}

@@ -80,15 +80,18 @@ function ClassChip({ objective }: { objective: ObjectiveCard }) {
 
 function TopicRow({ objective, external }: { objective: ObjectiveCard; external: boolean }) {
   return (
-    <div className="group flex flex-wrap items-center justify-between gap-3 rounded-xl px-3 py-2.5 transition hover:bg-slate-50">
+    <div className="group flex flex-wrap items-center justify-between gap-3 py-3 px-2 rounded-xl transition hover:bg-[var(--color-tile)]/60">
       <Link
         href={`/student/learn/topic/${objective.id}`}
         className="flex min-w-0 flex-1 items-center gap-3"
       >
-        <span className="w-12 flex-none rounded-lg bg-slate-100 px-2 py-0.5 text-center font-mono text-xs font-bold text-slate-700 group-hover:bg-blue-600 group-hover:text-white transition-colors">
+        <span
+          className="min-w-[3.25rem] flex-none rounded-lg px-2 py-0.5 text-center font-mono text-xs font-bold transition-colors"
+          style={{ background: "var(--color-brand-soft)", color: "var(--color-brand)" }}
+        >
           {objective.code}
         </span>
-        <span className="min-w-0 flex-1 text-sm font-medium text-slate-800 group-hover:text-blue-700">
+        <span className="min-w-0 flex-1 text-sm font-bold text-[var(--color-ink)] group-hover:text-[var(--color-brand)] transition-colors">
           {objective.statement}
         </span>
       </Link>
@@ -97,17 +100,19 @@ function TopicRow({ objective, external }: { objective: ObjectiveCard; external:
         {!external && objective.lesson === "ready" && (
           <Link
             href={`/student/learn/topic/${objective.id}#notes`}
-            className="rounded-lg bg-blue-50 border border-blue-200 px-2.5 py-1 text-[11px] font-bold text-blue-800 hover:bg-blue-100 transition"
+            className="rounded-lg px-2.5 py-1 text-[11.5px] font-bold transition hover:opacity-85"
+            style={{ background: "var(--color-brand-soft)", color: "var(--color-brand)" }}
           >
-            📖 Revision Notes
+            📖 Notes
           </Link>
         )}
         {!external && (objective.items > 0 || objective.lesson === "ready") && (
           <Link
             href={`/student/learn/topic/${objective.id}#easy-1`}
-            className="rounded-lg bg-emerald-50 border border-emerald-200 px-2.5 py-1 text-[11px] font-bold text-emerald-800 hover:bg-emerald-100 transition"
+            className="rounded-lg px-2.5 py-1 text-[11.5px] font-bold transition hover:opacity-85"
+            style={{ background: "var(--color-good-soft)", color: "var(--color-good)" }}
           >
-            ✍️ Topic Questions{objective.items > 0 ? ` (${objective.items})` : ""}
+            ✍️ Topic Qs{objective.items > 0 ? ` (${objective.items})` : ""}
           </Link>
         )}
         {external ? (
@@ -175,41 +180,44 @@ function ChapterBlock({
   }
 
   return (
-    <div className="rounded-2xl border border-slate-200/90 bg-white shadow-2xs transition hover:border-blue-400">
+    <div className="bento overflow-hidden transition hover:border-[var(--color-brand)]">
       <button
         type="button"
         onClick={() => setManualOpen(!open)}
-        className="flex w-full flex-wrap items-center justify-between gap-3 px-4 py-3.5 text-left cursor-pointer"
+        className="flex w-full flex-wrap items-center justify-between gap-3 px-5 py-4 text-left cursor-pointer"
         aria-expanded={open}
       >
         <div className="flex min-w-0 flex-1 items-center gap-2.5">
-          <span className="font-extrabold text-slate-900">{chapter.name}</span>
+          <span className="text-[15px] font-extrabold text-[var(--color-ink)]">{chapter.name}</span>
           {practisedCount > 0 && (
-            <span className="rounded-md bg-emerald-50 border border-emerald-200 px-2 py-0.5 font-mono text-[11px] font-bold text-emerald-800">
+            <span
+              className="rounded-lg px-2 py-0.5 font-mono text-xs font-bold"
+              style={{ background: "var(--color-good-soft)", color: "var(--color-good)" }}
+            >
               {external
-                ? `${practisedCount}/${total} logged`
+                ? `${practisedCount} / ${total} logged`
                 : secureCount > 0
-                ? `${secureCount}/${total} secure`
-                : `${practisedCount}/${total} started`}
+                ? `${secureCount} / ${total} secure`
+                : `${practisedCount} / ${total} started`}
             </span>
           )}
         </div>
 
-        <div className="flex items-center gap-3 text-xs font-semibold text-slate-500">
+        <div className="flex items-center gap-3 text-xs font-semibold text-[var(--color-muted)]">
           {!external && totalQuestions > 0 && (
-            <span className="hidden sm:inline font-mono text-[11px] text-slate-400">
+            <span className="hidden sm:inline font-mono text-[11.5px]">
               {totalQuestions} past-paper Qs
             </span>
           )}
           {practisedCount > 0 && (
-            <div className="hidden sm:block h-1.5 w-16 overflow-hidden rounded-full bg-slate-100">
+            <div className="hidden sm:block h-2 w-20 overflow-hidden rounded-full bg-[var(--color-tile)]">
               <div
-                className="h-full rounded-full bg-gradient-to-r from-blue-600 to-emerald-500"
-                style={{ width: `${pct}%` }}
+                className="h-full rounded-full"
+                style={{ width: `${pct}%`, background: "linear-gradient(90deg,#5B4BFF,#10B981)" }}
               />
             </div>
           )}
-          <span className="font-mono text-xs">
+          <span className="font-mono text-xs font-bold">
             {total} topic{total === 1 ? "" : "s"}
           </span>
           <span className={`inline-block transition-transform ${open ? "rotate-90" : ""}`}>
@@ -218,7 +226,7 @@ function ChapterBlock({
         </div>
       </button>
       {open && (
-        <div className="flex flex-col divide-y divide-slate-100 border-t border-slate-100 px-2 py-1.5">
+        <div className="flex flex-col divide-y divide-[var(--color-line-soft)] border-t border-[var(--color-line)] px-3 py-1.5">
           {chapter.objectives.map((o) => (
             <TopicRow key={o.id} objective={o} external={external} />
           ))}
@@ -259,26 +267,24 @@ export default function SubjectPage() {
 
   return (
     <div className="space-y-5">
-      <Link href="/student/learn" className="text-xs font-bold text-blue-600 hover:underline">
-        ← All Syllabus Streams
+      <Link href="/student/learn" className="inline-flex items-center gap-1.5 text-[13.5px] font-bold text-[var(--color-brand)] hover:underline">
+        ← All subjects
       </Link>
       {view.error ? <ErrorNote error={view.error} /> : null}
       {subject && (
-        <div className="rounded-3xl bg-gradient-to-r from-[#0B1528] via-[#13294B] to-[#1E3A8A] p-6 text-white shadow-xl space-y-5">
+        <section className="bento p-6 md:p-7 space-y-5">
           <div className="flex flex-wrap items-start justify-between gap-4">
             <div className="space-y-2">
               <div className="flex flex-wrap items-center gap-2">
                 <StageChip stage={subject.stage} />
                 {subject.syllabus_code && (
-                  <span className="rounded-md bg-white/10 border border-white/15 px-2.5 py-0.5 font-mono text-xs font-bold text-emerald-300">
-                    Syllabus {subject.syllabus_code}
-                  </span>
+                  <Chip tone="brand">Syllabus {subject.syllabus_code}</Chip>
                 )}
               </div>
-              <h1 className="text-2xl md:text-3xl font-extrabold tracking-tight text-white">
+              <h1 className="text-[26px] md:text-[32px] font-extrabold tracking-tight text-[var(--color-ink)] leading-tight">
                 {subject.name}
               </h1>
-              <p className="text-xs text-slate-300 font-medium">
+              <p className="text-[14.5px] text-[var(--color-muted)] font-medium">
                 {subject.secure === null
                   ? `${subject.objectives} syllabus topics ready · revision notes and topic questions`
                   : `${subject.secure} of ${subject.objectives} topics secure · ${subject.practised} topics started`}
@@ -289,45 +295,45 @@ export default function SubjectPage() {
               {subject.stage === "taught" && (
                 <Link
                   href={`/student/learn/subject/${subject.id}/past-papers`}
-                  className="rounded-xl bg-emerald-500 hover:bg-emerald-400 px-3.5 py-2 text-xs font-extrabold text-slate-950 shadow-sm transition"
+                  className="btn-tactile inline-flex items-center gap-1.5 px-4 min-h-[44px] text-[13.5px] font-extrabold"
                 >
-                  📝 Past-Paper Question Hub →
+                  Past-paper questions →
                 </Link>
               )}
               {(view.data?.non_calculator_questions ?? 0) > 0 && (
                 <Link
                   href={`/student/practice?subject=${subject.id}&no_calculator=1`}
                   title={`${view.data?.non_calculator_questions} questions from Paper 2, which allows no calculator`}
-                  className="rounded-xl bg-amber-300 hover:bg-amber-200 px-3.5 py-2 text-xs font-extrabold text-slate-950 shadow-sm transition"
+                  className="inline-flex items-center gap-1.5 rounded-xl border border-[var(--color-warn)]/40 bg-[var(--color-warn-soft)] px-4 min-h-[44px] text-[13.5px] font-extrabold text-[var(--color-warn)] hover:opacity-90 transition"
                 >
-                  ✏️ Practise without a calculator →
+                  Practise without calculator →
                 </Link>
               )}
               <button
                 type="button"
                 onClick={() => setExpandAll((v) => !v)}
-                className="rounded-xl border border-white/20 bg-white/10 hover:bg-white/15 px-3.5 py-2 text-xs font-bold text-white cursor-pointer transition"
+                className="rounded-xl border border-[var(--color-line)] bg-[var(--color-tile)] hover:border-[var(--color-brand)] px-3.5 min-h-[44px] text-[13px] font-bold text-[var(--color-ink-2)] cursor-pointer transition"
               >
-                {expandAll ? "Collapse chapters ▲" : "Expand all chapters ▼"}
+                {expandAll ? "Collapse chapters" : "Expand all chapters"}
               </button>
             </div>
           </div>
 
           {/* Search & Filter Bar */}
-          <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-4 border-t border-white/10">
+          <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-4 border-t border-[var(--color-line-soft)]">
             <div className="relative flex-1">
               <input
                 type="search"
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
-                placeholder="Search topic name or syllabus code (e.g. '1.1', 'quadratic', 'forces', 'positivism')…"
-                className="h-10 w-full rounded-xl border border-white/20 bg-white/10 pl-3.5 pr-8 text-xs font-medium text-white placeholder:text-slate-300 outline-none focus:border-emerald-400 focus:bg-white/15"
+                placeholder="Search topic name or syllabus code (e.g. '1.1', 'quadratic', 'forces')…"
+                className="h-11 w-full rounded-xl border border-[var(--color-line)] bg-[var(--color-tile)] pl-3.5 pr-8 text-[14px] font-medium text-[var(--color-ink)] placeholder:text-[var(--color-muted)] outline-none focus:border-[var(--color-brand)] focus:bg-[var(--color-surface)]"
               />
               {search && (
                 <button
                   type="button"
                   onClick={() => setSearch("")}
-                  className="absolute right-2.5 top-1/2 -translate-y-1/2 text-xs text-slate-300 hover:text-white"
+                  className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[13px] text-[var(--color-muted)] hover:text-[var(--color-ink)] cursor-pointer"
                 >
                   ✕
                 </button>
@@ -347,7 +353,7 @@ export default function SubjectPage() {
                       { key: "practised", label: "Started" },
                       { key: "secure", label: "Secure" },
                       ...(subject.stage === "taught"
-                        ? [{ key: "has_questions", label: "Has Exam Qs" }]
+                        ? [{ key: "has_questions", label: "Has exam Qs" }]
                         : []),
                     ]
               ).map((item) => (
@@ -355,18 +361,14 @@ export default function SubjectPage() {
                   key={item.key}
                   type="button"
                   onClick={() => setFilter(item.key as FilterMode)}
-                  className={`rounded-xl px-3 py-1.5 text-xs font-bold transition cursor-pointer ${
-                    filter === item.key
-                      ? "bg-blue-500 text-white shadow-2xs"
-                      : "border border-white/15 bg-white/5 text-slate-200 hover:bg-white/10"
-                  }`}
+                  className={`topic-part cursor-pointer ${filter === item.key ? "active" : ""}`}
                 >
                   {item.label}
                 </button>
               ))}
             </div>
           </div>
-        </div>
+        </section>
       )}
 
       <div className="flex flex-col gap-3">

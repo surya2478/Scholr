@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { Icon } from "@/components/icons";
 import { Button, Card, Chip, Empty, ErrorNote, Stat } from "@/components/ui";
 import type { MonthlySummary } from "@/lib/api";
 import { useApi } from "@/lib/useApi";
@@ -22,31 +23,34 @@ export default function MonthlySummaryPage() {
 
   return (
     <div className="space-y-6">
-      {/* Warm Header Banner */}
-      <div className="rounded-3xl border-2 border-slate-200 bg-gradient-to-br from-slate-50 via-white to-blue-50/50 p-6 md:p-8 shadow-sm">
+      {/* Kinetic Studio Header */}
+      <section className="bento p-6 md:p-7">
         <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-          <div className="space-y-1">
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-50 text-blue-800 text-xs font-fun font-bold border border-blue-200">
-              <span>📅</span> Monthly Learning Report
-            </span>
-            <h1 className="text-2xl md:text-3xl font-fun font-bold text-slate-900">
+          <div className="space-y-1.5">
+            <Chip tone="brand">
+              <Icon name="progress" className="w-3.5 h-3.5" />
+              Monthly learning report
+            </Chip>
+            <h1 className="text-[26px] md:text-[30px] font-extrabold tracking-tight text-[var(--color-ink)] leading-tight">
               {m ? monthName(m.month) : "Monthly Summary"}
             </h1>
-            <p className="text-xs md:text-sm text-slate-600 font-medium">
+            <p className="text-[15px] text-[var(--color-muted)] font-medium">
               Aggregated patterns from marked work, practice sessions, and completed plans.
             </p>
           </div>
 
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-2 shrink-0">
             <Button variant="secondary" disabled={!m} onClick={() => m && setMonth(m.previous_month)}>
-              ← Previous
+              <Icon name="back" className="w-4 h-4" />
+              Previous
             </Button>
             <Button variant="secondary" disabled={!m?.next_month} onClick={() => m?.next_month && setMonth(m.next_month)}>
-              Next →
+              Next
+              <Icon name="arrow" className="w-4 h-4" />
             </Button>
           </div>
         </div>
-      </div>
+      </section>
 
       {summary.error ? <ErrorNote error={summary.error} /> : null}
 

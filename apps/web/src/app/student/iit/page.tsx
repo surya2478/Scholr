@@ -17,45 +17,41 @@ export default function StudentIit() {
 
   return (
     <div className="space-y-6">
-      {/* IIT Foundation bridge header */}
-      <div className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-[#0B1528] via-[#1E1B4B] to-[#312E81] p-6 md:p-8 text-white shadow-xl">
-        <div className="flex flex-col sm:flex-row items-center justify-between gap-5">
-          <div className="space-y-2 text-center sm:text-left">
-            <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2">
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 text-emerald-300 font-mono text-xs font-bold border border-white/15">
-                <span>🏛️</span> IIT FOUNDATION BRIDGE
-              </span>
-              <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-blue-500/20 text-blue-200 font-mono text-[11px] font-bold border border-blue-400/30">
-                <span>⚡</span> CAMBRIDGE CIE ↔ JEE FOUNDATION
-              </span>
+      {/* Kinetic Studio IIT Foundation header */}
+      <section className="bento p-6 md:p-7">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div className="space-y-1.5">
+            <div className="flex flex-wrap items-center gap-2">
+              <Chip tone="brand">IIT Foundation bridge</Chip>
+              <Chip tone="neutral">IGCSE ↔ IIT Foundation</Chip>
             </div>
-            <h1 className="text-2xl md:text-3xl font-extrabold text-white tracking-tight">
-              IIT Foundation Standing &amp; IGCSE Groundwork
+            <h1 className="text-[26px] md:text-[30px] font-extrabold text-[var(--color-ink)] tracking-tight leading-tight">
+              IIT classes &amp; IGCSE groundwork
             </h1>
-            <p className="text-xs md:text-sm text-slate-300 font-medium max-w-2xl leading-relaxed">
-              Maps your external IIT Foundation classes and test scores directly to the Cambridge IGCSE Extended prerequisites underneath them.
+            <p className="text-[15px] text-[var(--color-muted)] font-medium max-w-2xl leading-relaxed">
+              Maps your external IIT Foundation classes and test scores directly to the Cambridge IGCSE topics underneath them.
             </p>
           </div>
-          <div className="h-16 w-16 rounded-2xl bg-white/10 border border-white/15 flex items-center justify-center font-mono text-xl font-extrabold text-emerald-300 flex-none">
+          <div className="h-14 w-14 rounded-2xl bg-[var(--color-brand-soft)] border border-[var(--color-brand)]/20 flex items-center justify-center font-mono text-[17px] font-extrabold text-[var(--color-brand)] flex-none">
             IIT
           </div>
         </div>
-      </div>
+      </section>
 
       {summary.error ? <ErrorNote error={summary.error} /> : null}
 
       {/* Step 5: every IIT course is navigable lesson by lesson (docs/STUDENT-APP.md). */}
       {iitSubjects.length > 0 && (
-        <Card title="📚 Your IIT lessons, chapter by chapter" subtitle="Open a lesson to log a class, see the IGCSE ground under it, and warm up" tone="purple">
-          <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+        <Card title="Your IIT lessons, chapter by chapter" subtitle="Open a lesson to log a class, see the IGCSE ground under it, and warm up">
+          <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
             {iitSubjects.map((subject) => (
               <Link
                 key={subject.id}
                 href={`/student/learn/subject/${subject.id}`}
-                className="flex items-center justify-between rounded-2xl border border-purple-200 bg-white px-4 py-3 text-sm font-fun font-bold text-slate-900 hover:border-purple-400"
+                className="flex items-center justify-between rounded-2xl border border-[var(--color-line)] bg-[var(--color-tile)] px-4 py-3 text-[15px] font-bold text-[var(--color-ink)] hover:border-[var(--color-brand)] transition"
               >
                 <span>{subject.name}</span>
-                <span className="text-xs font-semibold text-slate-500">{subject.objectives} lessons →</span>
+                <span className="text-[13px] font-semibold text-[var(--color-muted)]">{subject.objectives} lessons →</span>
               </Link>
             ))}
           </div>

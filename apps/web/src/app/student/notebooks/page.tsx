@@ -140,30 +140,24 @@ export default function DigitalNotebooksPage() {
 
   return (
     <div className="space-y-6">
-      {/* Header Banner */}
-      <div className="rounded-2xl border border-slate-800 bg-gradient-to-r from-[#0B1528] via-[#122240] to-[#1E3A8A] p-6 md:p-7 text-white shadow-md">
+      {/* Kinetic Studio Header */}
+      <section className="bento p-6 md:p-7">
         <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
           <div className="space-y-1.5">
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-500/20 text-blue-200 text-[11px] font-bold uppercase tracking-wider border border-blue-400/30">
-              <span>📓</span> Curated Question Collections &amp; Smart Revision
-            </span>
-            <h1 className="text-2xl md:text-3xl font-extrabold tracking-tight text-white">
-              Revision Notebooks &amp; Curated Sets
+            <Chip tone="brand">Saved question collections</Chip>
+            <h1 className="text-[26px] md:text-[30px] font-extrabold tracking-tight text-[var(--color-ink)] leading-tight">
+              My notebooks
             </h1>
-            <p className="text-xs md:text-sm text-slate-300 font-medium max-w-xl leading-relaxed">
-              Organize high-yield questions into themed notebooks. Add personal margin notes, review step-by-step mark schemes, or launch a timed practice test directly from any notebook.
+            <p className="text-[15px] text-[var(--color-muted)] font-medium max-w-xl leading-relaxed">
+              Organise important questions into themed notebooks. Add personal notes, review mark schemes, or launch a timed practice test from any notebook.
             </p>
           </div>
-          <button
-            type="button"
-            onClick={() => setShowCreateModal(true)}
-            className="px-5 py-2.5 rounded-xl font-bold text-sm bg-blue-600 hover:bg-blue-500 text-white shadow-sm cursor-pointer transition-transform active:scale-95 shrink-0"
-          >
-            ＋ New Notebook
-          </button>
+          <Button onClick={() => setShowCreateModal(true)} className="shrink-0">
+            + New notebook
+          </Button>
         </div>
         {error ? <div className="mt-4"><ErrorNote error={error} /></div> : null}
-      </div>
+      </section>
 
       {/* Notebook Tabs / Shelves */}
       {notebooks.length === 0 && !loading ? (

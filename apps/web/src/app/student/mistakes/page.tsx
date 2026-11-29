@@ -78,18 +78,16 @@ export default function Mistakes() {
 
   return (
     <div className="space-y-6">
-      {/* Senior Academic Header */}
-      <div className="rounded-2xl border border-slate-800 bg-gradient-to-r from-[#0B1528] via-[#122240] to-[#1E3A8A] p-6 md:p-7 text-white shadow-md">
+      {/* Kinetic Studio Header */}
+      <section className="bento p-6 md:p-7">
         <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
           <div className="space-y-1.5">
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-rose-500/20 text-rose-200 text-[11px] font-bold uppercase tracking-wider border border-rose-400/30">
-              <span>🛠️</span> Diagnostic Feedback Loop &amp; Trap Immunity
-            </span>
-            <h1 className="text-2xl md:text-3xl font-extrabold tracking-tight text-white">
-              Error Log, Autopsy &amp; Trap Repair
+            <Chip tone="alert">Error log &amp; repair</Chip>
+            <h1 className="text-[26px] md:text-[30px] font-extrabold tracking-tight text-[var(--color-ink)] leading-tight">
+              My mistakes
             </h1>
-            <p className="text-xs md:text-sm text-slate-300 font-medium max-w-xl leading-relaxed">
-              Track recurring syllabus vulnerabilities, review your personal error autopsies, revisit bookmarked questions, or launch a 5-question remediation drill.
+            <p className="text-[15px] text-[var(--color-muted)] font-medium max-w-xl leading-relaxed">
+              Track recurring tricky topics, review your mistake notes, revisit saved questions, or start a 5-question repair drill.
             </p>
           </div>
           <div className="flex flex-col items-stretch sm:items-end gap-2 shrink-0">
@@ -97,72 +95,56 @@ export default function Mistakes() {
               type="button"
               disabled={drilling}
               onClick={handleKillMistakesDrill}
-              className="px-4 py-2.5 rounded-xl font-bold text-xs bg-rose-600 hover:bg-rose-500 text-white shadow-sm cursor-pointer transition-transform active:scale-95 disabled:opacity-50"
+              className="btn-tactile px-4 min-h-[44px] text-[14px] font-extrabold cursor-pointer disabled:opacity-50"
             >
-              {drilling ? "Assembling Drill…" : "🎯 Launch 5-Question Remediation Drill"}
+              {drilling ? "Building drill…" : "Start 5-question repair drill"}
             </button>
             <Link
               href="/student/notebooks"
-              className="text-xs font-bold text-amber-300 hover:text-amber-200 underline text-center sm:text-right"
+              className="text-[13px] font-bold text-[var(--color-brand)] hover:underline text-center sm:text-right"
             >
-              Open Revision Notebooks 📓 →
+              Open my notebooks →
             </Link>
           </div>
         </div>
         {drillError && (
-          <div className="mt-3 text-xs text-rose-100 font-bold bg-rose-950/60 p-2.5 rounded-xl border border-rose-400/40">
+          <div className="mt-3 text-[13.5px] text-[var(--color-alert)] font-bold bg-[var(--color-alert-soft)] p-3 rounded-xl border border-[var(--color-alert)]/30">
             {drillError}
           </div>
         )}
 
         {/* Tab Switcher */}
-        <div className="flex flex-wrap gap-2 mt-5 pt-4 border-t border-white/15">
+        <div className="flex flex-wrap gap-2 mt-5 pt-4 border-t border-[var(--color-line-soft)]">
           <button
             type="button"
             onClick={() => setActiveTab("tracker")}
-            className={`px-4 py-2 rounded-xl font-bold text-xs transition-all cursor-pointer ${
-              activeTab === "tracker"
-                ? "bg-blue-600 text-white shadow-xs"
-                : "bg-white/10 text-slate-200 hover:bg-white/15 border border-white/15"
-            }`}
+            className={`topic-part cursor-pointer ${activeTab === "tracker" ? "active" : ""}`}
           >
-            📋 Syllabus Error Tracker ({list.data?.length ?? 0})
+            Error tracker ({list.data?.length ?? 0})
           </button>
           <button
             type="button"
             onClick={() => setActiveTab("diary")}
-            className={`px-4 py-2 rounded-xl font-bold text-xs transition-all cursor-pointer ${
-              activeTab === "diary"
-                ? "bg-purple-600 text-white shadow-xs"
-                : "bg-white/10 text-slate-200 hover:bg-white/15 border border-white/15"
-            }`}
+            className={`topic-part cursor-pointer ${activeTab === "diary" ? "active" : ""}`}
           >
-            📔 Personal Error Autopsies ({autopsies.data?.length ?? 0})
+            Mistake notes ({autopsies.data?.length ?? 0})
           </button>
           <button
             type="button"
             onClick={() => setActiveTab("traps")}
-            className={`px-4 py-2 rounded-xl font-bold text-xs transition-all cursor-pointer ${
-              activeTab === "traps"
-                ? "bg-amber-600 text-white shadow-xs"
-                : "bg-white/10 text-slate-200 hover:bg-white/15 border border-white/15"
-            }`}
+            className={`topic-part cursor-pointer ${activeTab === "traps" ? "active" : ""}`}
           >
-            🔖 Saved Questions ({bookmarks.length})
+            Saved questions ({bookmarks.length})
           </button>
           <button
             type="button"
             onClick={() => setActiveTab("bughunter")}
-            className={`px-4 py-2 rounded-xl font-bold text-xs transition-all cursor-pointer ${
-              activeTab === "bughunter"
-                ? "bg-blue-600 text-white shadow-xs"
-                : "bg-white/10 text-slate-200 hover:bg-white/15 border border-white/15"
-            }`}
+            className={`topic-part cursor-pointer ${activeTab === "bughunter" ? "active" : ""}`}
           >
-            🔬 Chief Examiner: Find the Flaw
+            Spot the flaw
           </button>
         </div>
-      </div>
+      </section>
 
       {activeTab === "bughunter" ? (
         <BugHunter />

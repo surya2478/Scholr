@@ -229,36 +229,47 @@ export function AnswerBox({
   return (
     <div className="flex flex-col gap-4" onPointerDownCapture={clock.begin} onFocusCapture={clock.begin}>
       {/* Question Stem Card */}
-      <div className="rounded-2xl border border-slate-200 bg-slate-50/70 p-4 md:p-5 space-y-3">
-        <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-semibold text-slate-500 border-b border-slate-200 pb-2">
+      <div className="soft-box rounded-2xl p-4 md:p-5 space-y-3">
+        <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-semibold text-[var(--color-muted)] border-b border-[var(--color-line)] pb-2.5">
           <div className="flex items-center gap-2">
-            <span className="font-bold uppercase tracking-wider text-blue-700">Question</span>
+            <span
+              className="rounded-lg px-2.5 py-1 text-xs font-extrabold"
+              style={{ background: "var(--color-good-soft)", color: "var(--color-good)" }}
+            >
+              Question
+            </span>
             <CommandWordRubric question={question} />
           </div>
           <div className="flex items-center gap-2">
             <BookmarkButton question={question} />
             {question.calculator_allowed === false && (
-              <span className="font-bold text-amber-900 bg-amber-100 px-2.5 py-0.5 rounded-full border border-amber-300">
+              <span
+                className="rounded-lg px-2.5 py-1 text-xs font-bold"
+                style={{ background: "var(--color-warn-soft)", color: "var(--color-warn)" }}
+              >
                 No calculator
               </span>
             )}
-            <span className="font-bold text-blue-700 bg-blue-50 px-2.5 py-0.5 rounded-full border border-blue-200">
+            <span
+              className="rounded-lg px-2.5 py-1 text-xs font-bold"
+              style={{ background: "var(--color-brand-soft)", color: "var(--color-brand)" }}
+            >
               {question.marks} mark{question.marks === 1 ? "" : "s"}
             </span>
           </div>
         </div>
 
         {question.context && (
-          <div className="text-xs text-slate-600 leading-relaxed font-medium bg-white/80 p-3 rounded-xl border border-slate-200">
+          <div className="text-xs text-[var(--color-ink-2)] leading-relaxed font-medium bg-[var(--color-surface)] p-3 rounded-xl border border-[var(--color-line)]">
             <MathText text={question.context} />
           </div>
         )}
 
-        <div className="py-1 text-base md:text-lg text-slate-900 font-medium leading-relaxed">
+        <div className="py-1 text-base md:text-lg text-[var(--color-ink)] font-bold leading-relaxed">
           <MathText text={question.stem} />
         </div>
 
-        <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-200/80 text-xs text-slate-500 font-medium">
+        <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-[var(--color-line)] text-xs text-[var(--color-muted)] font-medium">
           <span>
             {question.calculator_allowed === false
               ? "Work it out by hand, as on Paper 2: show every step."
@@ -274,18 +285,22 @@ export function AnswerBox({
                     key={p}
                     type="button"
                     onClick={() => void toggleSourcePage(p)}
-                    className={`rounded-lg border px-2.5 py-1 text-xs font-bold transition cursor-pointer ${
+                    className="rounded-xl border px-3 py-1.5 text-xs font-bold transition cursor-pointer"
+                    style={
                       figurePage === p
-                        ? "border-blue-600 bg-blue-600 text-white"
-                        : "border-blue-200 bg-blue-50 text-blue-800 hover:bg-blue-100"
-                    }`}
+                        ? { background: "var(--color-brand)", borderColor: "var(--color-brand)", color: "#fff" }
+                        : { background: "var(--color-surface)", borderColor: "var(--color-line)", color: "var(--color-ink)" }
+                    }
                   >
                     🖼️ {figurePage === p ? `Hide paper page ${p}` : `View paper figure (p.${p})`}
                   </button>
                 ))}
               </div>
             ) : (
-              <span className="font-bold text-blue-700 bg-blue-50 px-2 py-0.5 rounded-md">
+              <span
+                className="rounded-md px-2 py-0.5 font-bold"
+                style={{ background: "var(--color-brand-soft)", color: "var(--color-brand)" }}
+              >
                 Original paper has diagram
               </span>
             ))}
@@ -375,7 +390,12 @@ export function AnswerBox({
                 type="button"
                 disabled={hintBusy}
                 onClick={() => void requestInlineHint()}
-                className="rounded-lg border border-blue-200 bg-blue-50 px-3 py-1.5 text-xs font-bold text-blue-800 hover:bg-blue-100 disabled:opacity-50 cursor-pointer transition"
+                className="rounded-xl border px-3 py-1.5 text-xs font-bold disabled:opacity-50 cursor-pointer transition hover:opacity-90"
+                style={{
+                  background: "var(--color-brand-soft)",
+                  borderColor: "var(--color-line)",
+                  color: "var(--color-brand)",
+                }}
               >
                 {hintBusy
                   ? "Thinking…"

@@ -162,27 +162,22 @@ export default function ParentExaminationsPage() {
 
   return (
     <div className="flex flex-col gap-6">
-      {/* Friendly Banner */}
-      <section className="relative overflow-hidden rounded-3xl border border-indigo-100 bg-gradient-to-r from-[#F5F6FF] via-[#FAF5FF] to-[#FFF9F2] p-6 shadow-sm">
+      {/* Kinetic Studio Guardian header */}
+      <section className="bento p-6 md:p-7">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
-          <div>
-            <div className="inline-flex items-center gap-2 rounded-full bg-white/90 px-3 py-1 text-xs font-bold text-indigo-800 shadow-xs">
-              <span>🏛️</span> Formal Examination Management
-            </div>
-            <h1 className="mt-2 text-2xl font-fun font-extrabold tracking-tight text-ink">
-              Examinations &amp; Term Papers
+          <div className="space-y-1.5">
+            <Chip tone="brand">Formal exam management</Chip>
+            <h1 className="text-[26px] md:text-[30px] font-extrabold tracking-tight text-[var(--color-ink)] leading-tight">
+              Examinations &amp; term papers
             </h1>
-            <p className="mt-1 max-w-xl text-sm text-ink-2">
+            <p className="max-w-xl text-[15px] text-[var(--color-muted)] font-medium">
               Set a timed test on chosen chapters, from past-paper and practice questions. It is sat without hints or the Tutor, and marked after it is submitted.
             </p>
           </div>
-          <div className="flex items-center gap-3 rounded-2xl border border-indigo-200/60 bg-white/90 p-4 shadow-xs">
-            <div className="text-3xl">📝</div>
-            <div>
-              <div className="text-xs font-bold text-muted uppercase tracking-wider">Exam Hall Simulation</div>
-              <div className="font-fun text-sm font-bold text-ink">Strict Exam Rules</div>
-              <div className="text-[11px] text-muted">Timed · Mark Scheme Evaluated</div>
-            </div>
+          <div className="soft-box p-4 shrink-0">
+            <div className="text-[12px] font-bold text-[var(--color-muted)] uppercase tracking-wider">Exam hall simulation</div>
+            <div className="text-[15px] font-extrabold text-[var(--color-ink)] mt-0.5">Strict exam rules</div>
+            <div className="text-[12.5px] text-[var(--color-muted)] mt-0.5">Timed · Mark scheme evaluated</div>
           </div>
         </div>
       </section>

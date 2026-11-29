@@ -74,18 +74,18 @@ export function AddSchoolTestModal({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 p-4 backdrop-blur-xs">
-      <div className="w-full max-w-xl max-h-[90vh] overflow-y-auto rounded-2xl border border-slate-200 bg-white p-5 md:p-6 shadow-xl space-y-4">
-        <div className="flex items-start justify-between gap-3 border-b border-slate-100 pb-3">
+      <div className="bento w-full max-w-xl max-h-[90vh] overflow-y-auto p-6 space-y-4">
+        <div className="flex items-start justify-between gap-3 border-b border-[var(--color-line)] pb-3">
           <div>
-            <h2 className="text-lg font-extrabold text-slate-900">Add a school test</h2>
-            <p className="text-xs text-slate-500">
+            <h2 className="text-lg font-black text-[var(--color-ink)]">Add a school test</h2>
+            <p className="text-xs text-[var(--color-muted)]">
               Pick what it covers. From the next plan on, those topics move up while the test is within 14 days.
             </p>
           </div>
           <button
             type="button"
             onClick={onClose}
-            className="rounded-lg px-2 py-1 text-xs font-bold text-slate-500 hover:bg-slate-100 cursor-pointer"
+            className="rounded-lg px-2 py-1 text-xs font-bold text-[var(--color-muted)] hover:bg-[var(--color-tile)] cursor-pointer"
           >
             ✕
           </button>
@@ -93,7 +93,7 @@ export function AddSchoolTestModal({
 
         <form onSubmit={handleSubmit} className="space-y-4">
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <label className="flex flex-col gap-1 text-xs font-bold text-slate-700">
+            <label className="flex flex-col gap-1 text-xs font-bold text-[var(--color-ink)]">
               Subject
               <select
                 value={subjectId}
@@ -101,7 +101,7 @@ export function AddSchoolTestModal({
                   setSubjectId(e.target.value);
                   setSelectedObjectiveIds(new Set());
                 }}
-                className="h-10 rounded-xl border border-slate-300 bg-white px-3 text-xs font-semibold text-slate-900 outline-none focus:border-blue-600"
+                className="h-10 rounded-xl border border-[var(--color-line)] bg-[var(--color-tile)] px-3 text-xs font-semibold text-[var(--color-ink)] outline-none focus:border-[var(--color-brand)]"
                 required
               >
                 {enrollments.map((e) => (

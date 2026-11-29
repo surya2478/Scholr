@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { CalibrationMatrix } from "@/components/CalibrationMatrix";
 import { ExamPicture } from "@/components/ExamPicture";
 import { IndependenceMeter } from "@/components/IndependenceMeter";
@@ -16,44 +17,60 @@ export default function Progress() {
     "/skills",
   );
   const week = summary.data?.week;
+  const unaidedPct =
+    week && week.attempts_evaluated > 0
+      ? `${Math.round((100 * week.answers_without_help) / week.attempts_evaluated)}%`
+      : "—";
 
   return (
     <div className="space-y-6">
-      {/* Header */}
-      <div className="rounded-3xl bg-gradient-to-r from-[#0B1528] via-[#13294B] to-[#1E3A8A] p-6 md:p-8 text-white shadow-xl">
-        <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
-          <div className="space-y-2 text-center sm:text-left">
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 text-emerald-300 font-mono text-xs font-bold border border-white/15">
-              <span>📈</span> YOUR PROGRESS
-            </span>
-            <h1 className="text-2xl md:text-3xl font-extrabold text-white tracking-tight">
-              Performance Analytics &amp; Syllabus Mastery
-            </h1>
-            <p className="text-xs md:text-sm text-slate-300 font-medium max-w-xl leading-relaxed">
-              Every mastery level, Brier calibration score, and Assessment Objective breakdown is computed from verified answers and marked scripts.
-            </p>
+      {/* Kinetic Studio Progress Header (Mockup §7) */}
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h1 className="text-2xl md:text-3xl font-black tracking-tight text-[var(--color-ink)]">
+            My Progress &amp; Exam Skills
+          </h1>
+          <p className="mt-0.5 text-xs md:text-sm text-[var(--color-muted)] font-medium">
+            Every mastery level, calibration score, and Assessment Objective comes strictly from your marked answers.
+          </p>
+        </div>
+        <Link
+          href="/student/mistakes"
+          className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl px-4 py-2 text-xs font-extrabold transition hover:opacity-90"
+          style={{ background: "var(--color-alert-soft)", color: "var(--color-alert)" }}
+        >
+          <span>🛠️</span>
+          <span>Open Mistakes Log →</span>
+        </Link>
+      </div>
+
+      {/* 4-Column Kinetic Stat Cards (Mockup §7) */}
+      {summary.error ? <ErrorNote error={summary.error} /> : null}
+      {week && (
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+          <div className="bento p-4">
+            <div className="text-xs font-semibold text-[var(--color-muted)]">Answers marked</div>
+            <div className="font-mono text-2xl font-black text-[var(--color-ink)] mt-1">{week.attempts_evaluated}</div>
           </div>
-          <div className="h-16 w-16 rounded-2xl bg-white/10 border border-white/15 flex items-center justify-center font-mono text-xl font-extrabold text-emerald-300 flex-none">
-            AO
+          <div className="bento p-4">
+            <div className="text-xs font-semibold text-[var(--color-muted)]">Solved unaided</div>
+            <div className="font-mono text-2xl font-black mt-1" style={{ color: "var(--color-good)" }}>{unaidedPct}</div>
+          </div>
+          <div className="bento p-4">
+            <div className="text-xs font-semibold text-[var(--color-muted)]">Active days</div>
+            <div className="font-mono text-2xl font-black text-[var(--color-ink)] mt-1">{week.active_days} / 7</div>
+          </div>
+          <div className="bento p-4">
+            <div className="text-xs font-semibold text-[var(--color-muted)]">Plan items done</div>
+            <div className="font-mono text-2xl font-black mt-1" style={{ color: "var(--color-warn)" }}>
+              {week.plan_items_completed} / {week.plan_items_total}
+            </div>
           </div>
         </div>
-      </div>
+      )}
 
       {/* One honest exam picture per subject (improvement 10) */}
       <ExamPicture />
-
-      {/* This Week Stats */}
-      <Card title="This Week's Activity" subtitle="Verified practice and completed missions">
-        {summary.error ? <ErrorNote error={summary.error} /> : null}
-        {week && (
-          <div className="grid grid-cols-2 gap-3.5 md:grid-cols-4">
-            <Stat label="Answers marked" value={String(week.attempts_evaluated)} icon="📝" />
-            <Stat label="Active days" value={`${week.active_days} of 7`} icon="📅" hint="Consistency wins!" />
-            <Stat label="Plan items done" value={`${week.plan_items_completed} of ${week.plan_items_total}`} icon="🎯" />
-            <Stat label="Items skipped" value={String(week.plan_items_skipped)} icon="⏩" />
-          </div>
-        )}
-      </Card>
 
       {/* Metacognitive Calibration Matrix (Confidence vs Performance) */}
       <CalibrationMatrix data={metacognition.data} />
@@ -62,7 +79,7 @@ export default function Progress() {
       <IndependenceMeter data={metacognition.data?.independence} />
 
       {/* Topics by Level */}
-      <Card title="Topics by Mastery Level" subtitle="Based on evaluated answers and SymPy proofs">
+      <Card title="Topics by mastery level" subtitle="Based on your checked answers and marked papers">
         <div className="space-y-3">
           {summary.data?.subjects.map((s) => (
             <SubjectLevels key={s.subject_id} subject={s} />
@@ -72,37 +89,34 @@ export default function Progress() {
 
       {/* Exam Skills / Cambridge Assessment Objectives */}
       <Card
-        title="Cambridge Exam Skills (AO Breakdown)"
+        title="Cambridge Assessment Objectives (AO Breakdown)"
         subtitle="How your marks split across official Assessment Objectives (from checked exam questions)"
       >
         {skills.data?.length === 0 && (
           <Empty>Skill scores appear once written answers have verified marks.</Empty>
         )}
-        <ul className="flex flex-col gap-2.5">
-          {skills.data?.map((sk) => (
-            <li
-              key={`${sk.subject_id}${sk.skill_code}`}
-              className="flex flex-wrap items-center gap-3 p-3.5 rounded-2xl border border-slate-200/90 bg-white shadow-2xs"
-            >
-              <span className="px-2.5 py-1 rounded-xl bg-blue-50 text-blue-800 text-xs font-fun font-bold border border-blue-200 flex-none">
-                {sk.skill_code}
-              </span>
-              <span className="min-w-0 flex-1 text-sm font-semibold text-slate-800">
-                {sk.skill_name}
-              </span>
-              <div className="flex items-center gap-3 w-full sm:w-auto">
-                <div className="h-2.5 w-36 overflow-hidden rounded-full bg-slate-100 flex-none">
-                  <div
-                    className="h-full rounded-full bg-gradient-to-r from-emerald-400 to-teal-500"
-                    style={{ width: `${Math.round(sk.score * 100)}%` }}
-                  />
+        <ul className="flex flex-col gap-3">
+          {skills.data?.map((sk, idx) => {
+            const pct = Math.round(sk.score * 100);
+            const barColors = ["#10B981", "#5B4BFF", "#F59E0B", "#EC4899"];
+            const color = barColors[idx % barColors.length];
+            return (
+              <li key={`${sk.subject_id}${sk.skill_code}`} className="space-y-1.5 text-xs font-bold">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="text-[var(--color-ink)]">
+                    <span className="font-mono mr-1.5" style={{ color }}>{sk.skill_code}</span>
+                    {sk.skill_name}
+                  </span>
+                  <span className="font-mono text-[var(--color-ink-2)]">
+                    {pct}% ({sk.evidence_count})
+                  </span>
                 </div>
-                <span className="text-xs font-fun font-bold text-slate-700 min-w-[70px] text-right">
-                  {Math.round(sk.score * 100)}% ({sk.evidence_count})
-                </span>
-              </div>
-            </li>
-          ))}
+                <div className="h-2.5 w-full overflow-hidden rounded-full bg-[var(--color-tile)]">
+                  <div className="h-full rounded-full transition-all duration-500" style={{ width: `${pct}%`, background: color }} />
+                </div>
+              </li>
+            );
+          })}
         </ul>
       </Card>
 

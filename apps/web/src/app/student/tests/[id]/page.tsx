@@ -86,79 +86,83 @@ export default function TestDetail() {
 
   return (
     <div className="space-y-6">
-      {/* Test Header Banner */}
-      <div className="rounded-3xl border-2 border-slate-200 bg-gradient-to-br from-slate-50 via-white to-blue-50/50 p-6 md:p-8 shadow-sm">
-        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-          <div className="space-y-1">
+      {/* Kinetic Studio Exam Header (Mockup §5) */}
+      <div className="bento p-5 flex flex-wrap items-center justify-between gap-4">
+        <div className="space-y-1">
+          <div className="flex flex-wrap items-center gap-2">
             <Link
               href={a.kind === "topic_exam" ? "/student/examinations" : "/student/tests"}
-              className="inline-flex items-center gap-1 text-xs font-fun font-bold text-blue-600 hover:text-blue-700 bg-white/80 border border-blue-200 px-3 py-1 rounded-xl mb-2"
+              className="text-xs font-bold text-[var(--color-brand)] hover:underline"
             >
-              ← Back to {a.kind === "topic_exam" ? "examinations" : "tests"}
+              ← Back to {a.kind === "topic_exam" ? "mock exams" : "tests"}
             </Link>
-            <h1 className="text-2xl md:text-3xl font-fun font-bold text-slate-900">
-              {a.config?.title || (KIND_LABELS[a.kind] ?? a.kind)}
-              {!a.config?.title && a.form_code ? ` · Form ${a.form_code}` : ""}
-            </h1>
-            <p className="text-xs md:text-sm text-slate-600 font-medium">
-              {a.items.length} questions · {a.total_marks} marks total
-            </p>
-          </div>
-
-          <div className="flex flex-wrap items-center gap-3">
-            {a.kind === "exam_style" && inProgress && a.config?.paper_ref ? <SittingClock assessmentId={a.id} /> : null}
-            {(a.kind === "topic_exam" || (a.kind === "exam_style" && !a.config?.paper_ref)) &&
-            inProgress &&
-            a.started_at &&
-            a.config?.duration_min ? (
-              <ExamClock startedAt={a.started_at} durationMin={a.config.duration_min} />
-            ) : null}
             {a.no_help && (
-              <span className="px-3 py-1 rounded-xl bg-amber-100 text-amber-900 text-xs font-bold border border-amber-300">
-                🔒 Exam conditions (no hints or Tutor until you submit)
+              <span className="text-[11px] font-extrabold uppercase tracking-wide" style={{ color: "var(--color-warn)" }}>
+                · 🔒 EXAM CONDITIONS · NO HINTS
               </span>
             )}
-            {a.status === "draft" && (
-              <Button disabled={busy} onClick={() => act("start")}>
-                Start test now →
-              </Button>
-            )}
-            {inProgress && (
-              <Button disabled={busy} onClick={() => act("submit")}>
-                Submit finished test ✓
-              </Button>
-            )}
-            {submitted && a.items.some((i) => i.attempt_id && !i.evaluation_status) && (
-              <Button disabled={Boolean(marking)} onClick={markAll}>
-                {marking ?? "Mark my answers 🪄"}
-              </Button>
-            )}
-            {submitted && a.score?.awarded !== null && (
-              <Link
-                href={`/student/tests/${a.id}/report`}
-                className="px-4 py-2 rounded-2xl font-fun font-bold text-xs bg-indigo-600 hover:bg-indigo-700 text-white shadow-xs transition-colors"
-              >
-                In-Depth Report 📊
-              </Link>
-            )}
-            {a.score && (
-              <div className="bg-white border-2 border-emerald-200 px-4 py-2 rounded-2xl shadow-2xs">
-                <span className="text-xs text-slate-500 font-medium block">Total Score:</span>
-                {a.score.awarded === null ? (
-                  <span className="text-sm font-fun font-bold text-amber-800">Waiting for a check</span>
-                ) : (
-                  <span className="text-lg font-fun font-bold text-emerald-700">
-                    {a.score.awarded} / {a.score.available}
-                  </span>
-                )}
-                {a.score.awarded !== null && !a.score.final && (
-                  <span className="text-[10px] text-amber-700 block font-medium">(provisional)</span>
-                )}
-              </div>
-            )}
           </div>
+          <h1 className="text-xl md:text-2xl font-black tracking-tight text-[var(--color-ink)]">
+            {a.config?.title || (KIND_LABELS[a.kind] ?? a.kind)}
+            {!a.config?.title && a.form_code ? ` · Form ${a.form_code}` : ""} ({a.total_marks} marks)
+          </h1>
+          <p className="text-xs text-[var(--color-muted)] font-medium">
+            {a.items.length} questions · {a.total_marks} marks total
+          </p>
         </div>
-        {error ? <div className="mt-3"><ErrorNote error={error} /></div> : null}
+
+        <div className="flex flex-wrap items-center gap-3">
+          {a.kind === "exam_style" && inProgress && a.config?.paper_ref ? <SittingClock assessmentId={a.id} /> : null}
+          {(a.kind === "topic_exam" || (a.kind === "exam_style" && !a.config?.paper_ref)) &&
+          inProgress &&
+          a.started_at &&
+          a.config?.duration_min ? (
+            <ExamClock startedAt={a.started_at} durationMin={a.config.duration_min} />
+          ) : null}
+          {a.status === "draft" && (
+            <Button disabled={busy} onClick={() => act("start")}>
+              Start paper →
+            </Button>
+          )}
+          {inProgress && (
+            <Button variant="emerald" disabled={busy} onClick={() => act("submit")}>
+              Submit paper ✓
+            </Button>
+          )}
+          {submitted && a.items.some((i) => i.attempt_id && !i.evaluation_status) && (
+            <Button disabled={Boolean(marking)} onClick={markAll}>
+              {marking ?? "Mark my answers"}
+            </Button>
+          )}
+          {submitted && a.score?.awarded !== null && (
+            <Link
+              href={`/student/tests/${a.id}/report`}
+              className="btn-tactile inline-flex min-h-[44px] items-center rounded-xl px-4 text-xs font-extrabold"
+            >
+              In-Depth Report 📊
+            </Link>
+          )}
+          {a.score && (
+            <div className="soft-box rounded-2xl px-4 py-2">
+              <span className="text-[11px] text-[var(--color-muted)] font-semibold block">Total Score</span>
+              {a.score.awarded === null ? (
+                <span className="text-sm font-extrabold" style={{ color: "var(--color-warn)" }}>
+                  Waiting for a check
+                </span>
+              ) : (
+                <span className="font-mono text-lg font-black" style={{ color: "var(--color-good)" }}>
+                  {a.score.awarded} / {a.score.available}
+                </span>
+              )}
+              {a.score.awarded !== null && !a.score.final && (
+                <span className="text-[10px] block font-semibold" style={{ color: "var(--color-warn)" }}>
+                  (provisional)
+                </span>
+              )}
+            </div>
+          )}
+        </div>
+        {error ? <div className="w-full"><ErrorNote error={error} /></div> : null}
       </div>
 
       {/* Whole written paper visible, with a sticky Question Palette + Flag rail */}
@@ -247,15 +251,15 @@ export default function TestDetail() {
           })}
         </div>
 
-        {/* Sticky Desktop Question Palette */}
-        <aside className="hidden lg:block sticky top-24 rounded-2xl border border-slate-200 bg-white p-4 space-y-3 shadow-2xs">
-          <div className="flex items-center justify-between text-xs font-bold text-slate-900 border-b border-slate-100 pb-2">
+        {/* Sticky Desktop Question Palette (Mockup §5) */}
+        <aside className="hidden lg:block sticky top-20 bento p-4 space-y-3">
+          <div className="flex items-center justify-between text-xs font-extrabold text-[var(--color-ink)] border-b border-[var(--color-line)] pb-2">
             <span>Question palette</span>
-            <span className="font-mono text-slate-500">
-              {a.items.filter((i) => Boolean(i.attempt_id)).length}/{a.items.length}
+            <span className="font-mono text-[var(--color-muted)]">
+              {a.items.filter((i) => Boolean(i.attempt_id)).length} / {a.items.length}
             </span>
           </div>
-          <div className="grid grid-cols-4 gap-1.5">
+          <div className="grid grid-cols-3 gap-2 font-mono text-xs font-bold">
             {a.items.map((item) => {
               const isAnswered = Boolean(item.attempt_id);
               const isFlagged = flagged.has(item.position);
@@ -266,34 +270,24 @@ export default function TestDetail() {
                   onClick={() =>
                     document.getElementById(`exam-q-${item.position}`)?.scrollIntoView({ behavior: "smooth", block: "start" })
                   }
-                  className={`h-9 rounded-lg text-xs font-mono font-bold border transition cursor-pointer ${
+                  className="h-9 rounded-lg flex items-center justify-center border transition cursor-pointer"
+                  style={
                     isFlagged
-                      ? "border-amber-400 bg-amber-100 text-amber-900"
+                      ? { background: "var(--color-warn-soft)", borderColor: "var(--color-warn)", color: "var(--color-warn)" }
                       : isAnswered
-                        ? "border-emerald-400 bg-emerald-100 text-emerald-900"
-                        : "border-slate-200 bg-slate-50 text-slate-700 hover:border-blue-400"
-                  }`}
+                        ? { background: "var(--color-good-soft)", borderColor: "var(--color-good)", color: "var(--color-good)" }
+                        : { background: "var(--color-tile)", borderColor: "var(--color-line)", color: "var(--color-ink)" }
+                  }
                   title={`Question ${item.position + 1} (${item.marks} marks)`}
                 >
                   {item.position + 1}
-                  {isFlagged ? "⚑" : ""}
+                  {isFlagged ? "⚑" : isAnswered ? "✓" : ""}
                 </button>
               );
             })}
           </div>
-          <div className="space-y-1 pt-2 border-t border-slate-100 text-[11px] text-slate-600">
-            <div className="flex items-center gap-2">
-              <span className="h-3 w-3 rounded bg-emerald-100 border border-emerald-400 inline-block" />
-              <span>Answered ({a.items.filter((i) => Boolean(i.attempt_id)).length})</span>
-            </div>
-            <div className="flex items-center gap-2">
-              <span className="h-3 w-3 rounded bg-amber-100 border border-amber-400 inline-block" />
-              <span>Flagged for review ({flagged.size})</span>
-            </div>
-            <div className="flex items-center gap-2">
-              <span className="h-3 w-3 rounded bg-slate-50 border border-slate-200 inline-block" />
-              <span>Unanswered ({a.items.filter((i) => !i.attempt_id).length})</span>
-            </div>
+          <div className="space-y-1 pt-2 border-t border-[var(--color-line)] text-[11px] text-[var(--color-muted)]">
+            <div>🟢 Answered ({a.items.filter((i) => Boolean(i.attempt_id)).length}) · 🟡 Flagged ({flagged.size}) · ⚪ Left ({a.items.filter((i) => !i.attempt_id).length})</div>
           </div>
         </aside>
       </div>

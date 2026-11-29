@@ -58,30 +58,33 @@ export default function MemoryBoostPage() {
   }
 
   return (
-    <div className="space-y-6 max-w-3xl mx-auto">
+    <div className="space-y-6 max-w-4xl">
       {/* Sprint Header & Timer Banner */}
-      <div className="rounded-3xl border-2 border-purple-300 bg-gradient-to-r from-purple-50 via-white to-indigo-50 p-6 shadow-sm space-y-4">
+      <section className="bento p-6 space-y-4">
         <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
           <div className="space-y-1">
             <div className="flex items-center gap-2">
               <span className="text-2xl">⚡</span>
-              <h1 className="text-xl md:text-2xl font-fun font-bold text-purple-950">
+              <h1 className="text-xl md:text-2xl font-black text-[var(--color-ink)]">
                 3-Minute Memory Boost
               </h1>
             </div>
-            <p className="text-xs text-slate-600 font-medium">
+            <p className="text-xs md:text-sm text-[var(--color-muted)] font-medium">
               Up to 2 quick questions on topics that are due for revision, so you recall them before they fade.
             </p>
           </div>
 
           {/* Clock Widget */}
-          <div className="flex items-center gap-3 bg-purple-900 text-white px-4 py-2.5 rounded-2xl shadow-md self-stretch sm:self-auto justify-center">
+          <div
+            className="flex items-center gap-3 px-4 py-2.5 rounded-2xl self-stretch sm:self-auto justify-center"
+            style={{ background: "var(--color-brand-soft)", color: "var(--color-brand)" }}
+          >
             <span className="text-xl animate-pulse">⏱️</span>
             <div>
-              <div className="text-[10px] font-fun font-bold uppercase tracking-wider text-purple-300">
+              <div className="text-[10px] font-extrabold uppercase tracking-wider opacity-80">
                 Sprint Clock
               </div>
-              <div className="text-xl font-mono font-extrabold">
+              <div className="text-xl font-mono font-black">
                 {String(minutes).padStart(2, "0")}:{String(seconds).padStart(2, "0")}
               </div>
             </div>
@@ -90,21 +93,22 @@ export default function MemoryBoostPage() {
 
         {/* Progress Bar */}
         <div className="space-y-1">
-          <div className="h-2.5 w-full bg-purple-100 rounded-full overflow-hidden">
+          <div className="h-2.5 w-full bg-[var(--color-tile)] rounded-full overflow-hidden">
             <div
-              className={`h-full transition-all duration-1000 ${
-                timeLeft <= 30 ? "bg-rose-500 animate-pulse" : "bg-purple-600"
-              }`}
-              style={{ width: `${progressPercent}%` }}
+              className="h-full transition-all duration-1000 rounded-full"
+              style={{
+                width: `${progressPercent}%`,
+                background: timeLeft <= 30 ? "var(--color-alert)" : "var(--color-brand)",
+              }}
             />
           </div>
-          <div className="flex justify-between text-[11px] text-slate-400 font-medium">
+          <div className="flex justify-between text-[11px] text-[var(--color-muted)] font-medium">
             <span>0:00</span>
             <span>Target: 2 Questions in 3:00</span>
             <span>3:00</span>
           </div>
         </div>
-      </div>
+      </section>
 
       {allCompleted && (
         <div className="p-6 rounded-3xl border-2 border-emerald-300 bg-emerald-50 text-center space-y-3 shadow-md animate-in fade-in zoom-in-95">

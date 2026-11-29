@@ -39,36 +39,34 @@ export default function Entry() {
   }, [router]);
 
   return (
-    <main className="flex min-h-screen items-center justify-center px-4 bg-[#0B1528] text-white">
-      <div className="flex w-full max-w-md flex-col items-center gap-5 p-8 text-center rounded-3xl border border-slate-800 bg-[#111C35] shadow-2xl">
-        <div className="relative">
-          <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-tr from-blue-600 via-indigo-500 to-emerald-400 text-white shadow-lg font-mono text-2xl font-extrabold animate-pulse">
-            S
-          </div>
+    <main className="flex min-h-screen items-center justify-center px-4 bg-[var(--color-ground)] text-[var(--color-ink)]">
+      <div className="bento flex w-full max-w-md flex-col items-center gap-5 p-8 text-center">
+        <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-[var(--color-brand)] text-white shadow-sm font-mono text-2xl font-extrabold animate-pulse">
+          S
         </div>
 
         <div>
-          <h1 className="text-2xl font-extrabold tracking-tight text-white">
-            SCHOLR
+          <h1 className="text-[24px] font-extrabold tracking-tight text-[var(--color-ink)]">
+            Scholr
           </h1>
-          <p className="mt-1 text-xs font-medium text-slate-400">
-            Cambridge IGCSE and IIT Foundation study
+          <p className="mt-1 text-[14px] font-medium text-[var(--color-muted)]">
+            Cambridge IGCSE &amp; IIT Foundation study
           </p>
         </div>
 
         {failed ? (
-          <div className="flex flex-col gap-2 rounded-2xl border border-rose-500/30 bg-rose-950/50 p-4 text-xs text-rose-200">
-            <span className="font-bold text-sm">Development API Required</span>
+          <div className="flex flex-col gap-2 rounded-2xl border border-[var(--color-alert)]/30 bg-[var(--color-alert-soft)] p-4 text-[13.5px] text-[var(--color-alert)]">
+            <span className="font-bold text-[15px]">Development API Required</span>
             <p>
               The API service needs to be running on port 8000 to initialise your session.
             </p>
           </div>
         ) : (
           <div className="flex flex-col items-center gap-2 pt-2">
-            <div className="h-1.5 w-32 overflow-hidden rounded-full bg-slate-800">
-              <div className="h-full w-full bg-gradient-to-r from-blue-500 to-emerald-400 animate-[pulse_1.2s_ease-in-out_infinite]" />
+            <div className="h-2 w-36 overflow-hidden rounded-full bg-[var(--color-tile)]">
+              <div className="h-full w-full bg-[var(--color-brand)] animate-[pulse_1.2s_ease-in-out_infinite]" />
             </div>
-            <p className="text-xs font-semibold text-slate-300">Initialising academic workspace…</p>
+            <p className="text-[13.5px] font-semibold text-[var(--color-muted)]">Opening your study space…</p>
           </div>
         )}
       </div>

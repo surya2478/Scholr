@@ -41,18 +41,18 @@ export default function HomeworkPhotoPage() {
   }
 
   return (
-    <div className="mx-auto max-w-3xl space-y-5">
-      <div>
-        <h1 className="text-2xl font-fun font-bold text-ink">What have you been set?</h1>
-        <p className="mt-1 text-sm font-medium text-muted">
+    <div className="max-w-4xl space-y-5">
+      <section className="bento p-6 space-y-2">
+        <h1 className="text-2xl font-black tracking-tight text-[var(--color-ink)]">📸 My Homework</h1>
+        <p className="text-sm font-medium text-[var(--color-muted)] leading-relaxed">
           Photograph your worksheet or exercise book and Scholr will find the topic it is on, so you can read it up
           and practise before you start. It reads the questions only — it will not do the work for you.
         </p>
-      </div>
+      </section>
 
       <Card title="Take a photo">
-        <label className="flex flex-col gap-2">
-          <span className="text-xs font-bold text-slate-700">A page of your homework</span>
+        <label className="soft-box flex flex-col gap-2 rounded-2xl p-4 cursor-pointer">
+          <span className="text-xs font-extrabold text-[var(--color-ink)]">A page of your homework</span>
           <input
             type="file"
             accept="image/png,image/jpeg,image/webp"
@@ -61,18 +61,18 @@ export default function HomeworkPhotoPage() {
               setFile(e.target.files?.[0] ?? null);
               setResult(null);
             }}
-            className="text-xs"
+            className="text-xs text-[var(--color-ink-2)]"
           />
         </label>
-        <p className="text-[11px] text-slate-500">
+        <p className="text-xs text-[var(--color-muted)]">
           The photo is read once and then thrown away — it is not saved, and nor is what it says.
         </p>
         {error ? <ErrorNote error={error} /> : null}
         <div className="flex items-center gap-3">
           <Button disabled={!file || busy} onClick={send}>
-            {busy ? "Reading the page…" : "Find the topic"}
+            {busy ? "Reading the page…" : "Find the topic →"}
           </Button>
-          {file ? <span className="text-[11px] text-slate-500">{file.name}</span> : null}
+          {file ? <span className="text-xs font-mono text-[var(--color-muted)]">{file.name}</span> : null}
         </div>
       </Card>
 

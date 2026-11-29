@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import { Icon } from "@/components/icons";
 import { MathText } from "@/components/MathText";
 import type { Lesson } from "@/lib/api";
 
@@ -45,38 +46,40 @@ export function TopicVisualMap({
   const activeExamples = lesson.worked_examples.filter((e) => e.section === selected + 1).length;
 
   return (
-    <div className="rounded-2xl border border-slate-200 bg-white shadow-2xs overflow-hidden">
+    <div className="bento overflow-hidden">
       {/* Compact Header Bar */}
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 bg-slate-50/80 px-4 py-2.5">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--color-line)] bg-[var(--color-tile)] px-4 py-3">
         <div className="flex items-center gap-2">
-          <span className="text-sm">🗺️</span>
-          <span className="text-xs font-extrabold text-slate-900">
-            Visual topic map
+          <span aria-hidden="true">🗺️</span>
+          <span className="text-[14.5px] font-extrabold text-[var(--color-ink)]">
+            Visual Topic Map · {sections.length} verified steps
           </span>
-          <span className="font-mono text-[11px] font-semibold text-slate-500">
-            · {sections.length} steps
-            {lesson.key_terms.length > 0 ? ` · ${lesson.key_terms.length} terms` : ""}
-            {lesson.tables.length > 0 ? ` · ${lesson.tables.length} table${lesson.tables.length === 1 ? "" : "s"}` : ""}
+          <span className="font-mono text-xs font-bold" style={{ color: "var(--color-good)" }}>
+            {readSections.size} / {sections.length} read
           </span>
         </div>
 
         <div className="flex items-center gap-1.5">
           {open && (
-            <div className="flex items-center gap-0.5 rounded-lg bg-slate-200/70 p-0.5 text-[11px] font-bold">
+            <div className="flex items-center gap-0.5 rounded-lg border border-[var(--color-line)] bg-[var(--color-surface)] p-0.5 text-[12.5px] font-bold">
               <button
                 type="button"
                 onClick={() => setLayout("flow")}
                 className={`rounded-md px-2.5 py-1 transition cursor-pointer ${
-                  layout === "flow" ? "bg-white text-slate-900 shadow-2xs" : "text-slate-600 hover:text-slate-900"
+                  layout === "flow"
+                    ? "bg-[var(--color-brand)] text-[var(--color-on-brand)]"
+                    : "text-[var(--color-ink-2)] hover:text-[var(--color-ink)]"
                 }`}
               >
-                Flowchart
+                Steps
               </button>
               <button
                 type="button"
                 onClick={() => setLayout("mindmap")}
                 className={`rounded-md px-2.5 py-1 transition cursor-pointer ${
-                  layout === "mindmap" ? "bg-white text-slate-900 shadow-2xs" : "text-slate-600 hover:text-slate-900"
+                  layout === "mindmap"
+                    ? "bg-[var(--color-brand)] text-[var(--color-on-brand)]"
+                    : "text-[var(--color-ink-2)] hover:text-[var(--color-ink)]"
                 }`}
               >
                 Mind-map
@@ -86,9 +89,9 @@ export function TopicVisualMap({
           <button
             type="button"
             onClick={() => setOpen((v) => !v)}
-            className="rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-[11px] font-bold text-slate-600 hover:bg-slate-100 cursor-pointer"
+            className="rounded-lg border border-[var(--color-line)] bg-[var(--color-surface)] px-3 py-1 text-[12.5px] font-bold text-[var(--color-ink-2)] hover:opacity-90 cursor-pointer"
           >
-            {open ? "Hide" : "Show map"}
+            {open ? "Hide" : "Show"}
           </button>
         </div>
       </div>
@@ -108,23 +111,34 @@ export function TopicVisualMap({
                     <button
                       type="button"
                       onClick={() => setSelected(idx)}
-                      className={`w-full h-full text-left rounded-xl border-2 p-3 transition-all cursor-pointer flex flex-col justify-between gap-2 ${
+                      className="w-full h-full text-left rounded-xl border-2 p-3 transition-all cursor-pointer flex flex-col justify-between gap-2"
+                      style={
                         isSelected
-                          ? "border-blue-600 bg-blue-50/70 shadow-xs"
+                          ? {
+                              background: "var(--color-brand-soft)",
+                              borderColor: "var(--color-brand)",
+                            }
                           : isRead
-                            ? "border-emerald-200 bg-emerald-50/30 hover:border-blue-300"
-                            : "border-slate-200 bg-white hover:border-blue-300 hover:bg-slate-50"
-                      }`}
+                            ? {
+                                background: "var(--color-good-soft)",
+                                borderColor: "var(--color-good)",
+                              }
+                            : {
+                                background: "var(--color-tile)",
+                                borderColor: "var(--color-line)",
+                              }
+                      }
                     >
                       <div className="flex items-center justify-between gap-1.5">
                         <span
-                          className={`flex h-6 w-6 items-center justify-center rounded-md font-mono text-[11px] font-extrabold ${
+                          className="flex h-6 w-6 items-center justify-center rounded-md font-mono text-[11px] font-extrabold"
+                          style={
                             isRead
-                              ? "bg-emerald-600 text-white"
+                              ? { background: "var(--color-good)", color: "#fff" }
                               : isSelected
-                                ? "bg-blue-600 text-white"
-                                : "bg-slate-100 text-slate-700"
-                          }`}
+                                ? { background: "var(--color-brand)", color: "#fff" }
+                                : { background: "var(--color-surface)", color: "var(--color-ink-2)" }
+                          }
                         >
                           {isRead ? "✓" : `0${idx + 1}`}
                         </span>
@@ -136,7 +150,7 @@ export function TopicVisualMap({
                           {hasExample && <span title="Worked example">✏️</span>}
                         </div>
                       </div>
-                      <div className="text-xs font-bold text-slate-900 leading-snug line-clamp-2">
+                      <div className="text-xs font-bold text-[var(--color-ink)] leading-snug line-clamp-2">
                         {sec.heading}
                       </div>
                     </button>
@@ -210,18 +224,21 @@ export function TopicVisualMap({
 
           {/* Grounded Preview Bar for Selected Node */}
           {activeSec && (
-            <div className="rounded-xl border border-blue-200 bg-blue-50/40 p-3.5 space-y-2">
+            <div
+              className="rounded-xl border p-3.5 space-y-2"
+              style={{ background: "var(--color-brand-soft)", borderColor: "var(--color-brand)" }}
+            >
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div className="flex items-center gap-2">
-                  <span className="font-mono text-[11px] font-extrabold text-blue-700">
+                  <span className="font-mono text-[11px] font-extrabold text-[var(--color-brand)]">
                     STEP 0{selected + 1}
                   </span>
-                  <span className="text-xs md:text-sm font-extrabold text-slate-900">{activeSec.heading}</span>
+                  <span className="text-xs md:text-sm font-extrabold text-[var(--color-ink)]">{activeSec.heading}</span>
                 </div>
                 <button
                   type="button"
                   onClick={() => onJumpToSection(selected)}
-                  className="rounded-lg bg-blue-600 px-3 py-1 text-[11px] font-bold text-white hover:bg-blue-500 cursor-pointer transition"
+                  className="btn-tactile rounded-lg px-3 py-1.5 text-[11px] font-extrabold cursor-pointer"
                 >
                   Read full section ↓
                 </button>
@@ -229,8 +246,8 @@ export function TopicVisualMap({
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5 text-xs">
                 {activeSec.definition && (
-                  <div className="rounded-lg border-l-3 border-l-blue-600 bg-white px-3 py-2 text-slate-800">
-                    <span className="font-bold text-blue-800 mr-1">Definition:</span>
+                  <div className="rounded-lg border-l-3 border-l-[var(--color-brand)] bg-[var(--color-surface)] px-3 py-2 text-[var(--color-ink)]">
+                    <span className="font-bold text-[var(--color-brand)] mr-1">Definition:</span>
                     <MathText text={activeSec.definition} className="inline" />
                   </div>
                 )}

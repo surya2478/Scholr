@@ -9,25 +9,24 @@ export default function Visibility() {
   const me = useMe();
   const guardians = me?.guardian_visibility ?? [];
   return (
-    <div className="space-y-6 max-w-3xl mx-auto">
-      <div className="rounded-3xl border-2 border-slate-200 bg-gradient-to-br from-slate-50 via-white to-blue-50/50 p-6 md:p-8 shadow-sm">
-        <div className="flex items-center gap-4">
-          <div className="h-14 w-14 rounded-3xl bg-amber-100 border border-amber-300 flex items-center justify-center text-3xl shadow-sm select-none">
-            👁️
-          </div>
-          <div>
-            <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-blue-50 text-blue-800 text-[11px] font-fun font-bold border border-blue-200 mb-1">
-              Complete Transparency
-            </span>
-            <h1 className="text-xl md:text-2xl font-fun font-bold text-slate-900">
-              What My Family Can See
-            </h1>
-            <p className="text-xs text-slate-500 font-medium">
-              You always see exactly what your parent or guardian has permission to see.
-            </p>
-          </div>
+    <div className="space-y-6 max-w-4xl">
+      <section className="bento p-6 flex items-center gap-4">
+        <div
+          className="h-12 w-12 rounded-2xl flex items-center justify-center text-2xl shrink-0"
+          style={{ background: "var(--color-brand-soft)" }}
+          aria-hidden="true"
+        >
+          👁️
         </div>
-      </div>
+        <div>
+          <h1 className="text-2xl font-black tracking-tight text-[var(--color-ink)]">
+            What My Parents See &amp; Privacy
+          </h1>
+          <p className="text-xs md:text-sm text-[var(--color-muted)] font-medium mt-0.5">
+            Plain-English transparency on shared progress and oversight (no hidden surveillance).
+          </p>
+        </div>
+      </section>
 
       <Card
         title="Linked Parent Accounts"
@@ -38,14 +37,14 @@ export default function Visibility() {
           {guardians.map((g) => (
             <div
               key={g.guardian_name}
-              className="flex flex-col gap-2 rounded-2xl border-2 border-slate-200/90 bg-white p-4 shadow-2xs"
+              className="soft-box flex flex-col gap-2.5 rounded-2xl p-4"
             >
               <div className="flex items-center justify-between">
-                <div className="text-sm font-fun font-bold text-slate-900 flex items-center gap-2">
+                <div className="text-sm font-extrabold text-[var(--color-ink)] flex items-center gap-2">
                   <span>👨‍👩‍👧</span>
                   <span>{g.guardian_name}</span>
                 </div>
-                <span className="text-[11px] text-slate-400 font-medium">Active Guardian Scope</span>
+                <span className="text-[11px] text-[var(--color-muted)] font-semibold">Active Guardian Scope</span>
               </div>
               <div className="flex flex-wrap gap-2 pt-1">
                 {g.scopes.map((s) => (
@@ -58,11 +57,14 @@ export default function Visibility() {
           ))}
         </div>
 
-        <div className="rounded-2xl bg-amber-50 border border-slate-200 p-4 text-xs leading-relaxed text-amber-900 space-y-1 mt-2">
-          <span className="font-fun font-bold text-blue-800 flex items-center gap-1.5 text-sm">
+        <div
+          className="rounded-2xl border border-[var(--color-line)] p-4 text-xs leading-relaxed space-y-1 mt-2"
+          style={{ background: "var(--color-warn-soft)", color: "var(--color-ink)" }}
+        >
+          <span className="font-extrabold flex items-center gap-1.5 text-sm" style={{ color: "var(--color-warn)" }}>
             <span>🛡️</span> Safety Guardrail Promise
           </span>
-          <p>
+          <p className="text-[var(--color-ink-2)]">
             If you ever write something that sounds like you might be distressed or unsafe, the app offers immediate guidance and notifies your parent. That is to protect and care for you, never to spy or micromanage your learning.
           </p>
         </div>

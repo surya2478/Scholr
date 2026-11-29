@@ -9,7 +9,7 @@ import { OralDefenseViva } from "@/components/OralDefenseViva";
 
 // Rebuilt 22 Sep 2026 on approved walkthroughs, judged by the viva_judge role and checked in code (§19).
 const VIVA_ENABLED = true;
-import { Button, Card, Empty, ErrorNote } from "@/components/ui";
+import { Button, Card, Chip, Empty, ErrorNote } from "@/components/ui";
 import { api, type Question } from "@/lib/api";
 
 type SessionOut = { id: string; state: { phase: string; help_level: number; needs_similar_question: boolean } };
@@ -102,24 +102,22 @@ export default function Practice() {
   if (!session) {
     return (
       <div className="space-y-6">
-        <div className="rounded-3xl bg-gradient-to-r from-[#0B1528] via-[#13294B] to-[#1E3A8A] p-6 md:p-8 text-white shadow-xl">
-          <div className="flex flex-col md:flex-row items-center justify-between gap-4">
-            <div className="space-y-2 text-center md:text-left">
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 text-emerald-300 font-mono text-xs font-bold border border-white/15">
-                <span>🎯</span> CAMBRIDGE CIE QUESTION BANK &amp; PRACTICE LAB
-              </span>
-              <h1 className="text-2xl md:text-3xl font-extrabold text-white tracking-tight">
-                Topic Question Bank &amp; Adaptive Practice
+        <section className="bento p-6 md:p-7">
+          <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div className="space-y-1.5">
+              <Chip tone="brand">Question bank &amp; practice</Chip>
+              <h1 className="text-[26px] md:text-[30px] font-extrabold text-[var(--color-ink)] tracking-tight leading-tight">
+                Question bank
               </h1>
-              <p className="text-xs md:text-sm text-slate-300 font-medium max-w-xl leading-relaxed">
-                Calibrated past-paper and practice questions matched to your syllabus mastery, with SymPy symbolic verification and official Cambridge rubric marking.
+              <p className="text-[15px] text-[var(--color-muted)] font-medium max-w-xl leading-relaxed">
+                Past-paper and practice questions matched to your current level, checked against official Cambridge mark schemes.
               </p>
             </div>
-            <div className="h-16 w-16 rounded-2xl bg-white/10 border border-white/15 flex items-center justify-center font-mono text-xl font-extrabold text-emerald-300 flex-none">
+            <div className="h-14 w-14 rounded-2xl bg-[var(--color-brand-soft)] border border-[var(--color-brand)]/20 flex items-center justify-center font-mono text-[17px] font-extrabold text-[var(--color-brand)] flex-none">
               QB
             </div>
           </div>
-        </div>
+        </section>
 
         <Card title="Start your practice session" subtitle="Choose a subject to begin step-by-step questions">
           {subjects.length === 0 ? (

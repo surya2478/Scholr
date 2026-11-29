@@ -7,24 +7,20 @@ export type ConversationStarter = {
 
 const THEMES = {
   orange: {
-    bg: "bg-[#FFFBF5]",
-    border: "border-blue-200",
-    badge: "text-blue-700",
+    bg: "var(--color-brand-soft)",
+    badge: "var(--color-brand)",
   },
   emerald: {
-    bg: "bg-[#F6FEF9]",
-    border: "border-emerald-200",
-    badge: "text-emerald-700",
+    bg: "var(--color-good-soft)",
+    badge: "var(--color-good)",
   },
   blue: {
-    bg: "bg-[#F5FAFF]",
-    border: "border-blue-200",
-    badge: "text-blue-700",
+    bg: "var(--color-pink-soft)",
+    badge: "var(--color-pink)",
   },
   amber: {
-    bg: "bg-[#FFFDF5]",
-    border: "border-amber-300",
-    badge: "text-amber-800",
+    bg: "var(--color-warn-soft)",
+    badge: "var(--color-warn)",
   },
 };
 
@@ -53,13 +49,19 @@ export function DinnerStartersCard({
   const items = starters && starters.length > 0 ? starters : defaultStarters;
 
   return (
-    <div className="bg-white rounded-3xl border-2 border-slate-200/90 p-6 shadow-sm space-y-4">
+    <div className="bento p-5 md:p-6 space-y-4">
       <div className="flex items-center gap-3">
-        <span className="text-3xl select-none">🍽️</span>
+        <div
+          className="flex h-11 w-11 flex-none items-center justify-center rounded-2xl text-2xl select-none"
+          style={{ background: "var(--color-warn-soft)" }}
+          aria-hidden="true"
+        >
+          🍽️
+        </div>
         <div>
-          <h3 className="font-fun font-bold text-slate-900 text-lg">Tonight&apos;s Dinner Table Starters</h3>
-          <p className="text-xs text-slate-500 font-medium">
-            Fun questions based on what {studentName} learned today — celebrate wins with zero nagging!
+          <h3 className="font-extrabold text-[var(--color-ink)] text-[17px]">Tonight&apos;s Dinner Table Starters</h3>
+          <p className="text-xs text-[var(--color-muted)] font-medium">
+            Fun questions based on what {studentName} learned today — celebrate wins with zero nagging.
           </p>
         </div>
       </div>
@@ -68,14 +70,18 @@ export function DinnerStartersCard({
         {items.map((item, idx) => {
           const t = THEMES[item.theme ?? "orange"] ?? THEMES.orange;
           return (
-            <div key={idx} className={`${t.bg} border-2 ${t.border} p-4 rounded-2xl space-y-2 shadow-2xs`}>
+            <div
+              key={idx}
+              className="rounded-2xl border border-[var(--color-line)] p-4 space-y-2"
+              style={{ background: t.bg }}
+            >
               <div className="flex items-center gap-2">
                 <span className="text-lg">{item.icon}</span>
-                <span className={`text-xs font-fun font-bold uppercase tracking-wide ${t.badge}`}>
+                <span className="text-xs font-extrabold uppercase tracking-wide" style={{ color: t.badge }}>
                   {item.badge}
                 </span>
               </div>
-              <p className="text-xs text-slate-700 leading-relaxed font-medium">
+              <p className="text-xs md:text-[13px] text-[var(--color-ink)] leading-relaxed font-medium">
                 {item.prompt}
               </p>
             </div>

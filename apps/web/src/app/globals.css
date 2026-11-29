@@ -1,8 +1,8 @@
 @import "tailwindcss";
 
 /* ============================================================================
-   SCHOLR DESIGN SYSTEM — light (default) and dark focus themes
-   Cambridge IGCSE Extended and IIT Foundation
+   SCHOLR DESIGN SYSTEM — Kinetic Studio (Light default & Midnight Dark)
+   Clean indigo accent, generous typography, tactile buttons, high contrast.
    ============================================================================ */
 @theme {
   --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -10,55 +10,65 @@
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
   --font-hand: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
 
-  /* Light workspace tokens */
-  --color-ground: #F4F7FB;
-  --color-sidebar: #0B1528;
-  --color-line: #E2E8F0;
-  --color-line-soft: #EDF2F7;
-  --color-tile: #F8FAFC;
-  --color-sand: #E2E8F0;
+  /* Kinetic Studio Light tokens */
+  --color-ground: #F4F5FB;
+  --color-rail: #FFFFFF;
+  --color-sidebar: #FFFFFF;
+  --color-surface: #FFFFFF;
+  --color-tile: #EEF0FA;
+  --color-line: #E2E6F3;
+  --color-line-soft: #E9ECF6;
+  --color-sand: #E2E6F3;
   --color-ink: #0F172A;
-  --color-ink-2: #334155;
-  --color-muted: #64748B;
-  --color-faint: #94A3B8;
+  --color-ink-2: #3B4658;
+  --color-muted: #556074;
+  --color-faint: #7C879B;
 
-  /* Primary Electric Cobalt & Royal Navy Brand */
-  --color-brand: #2563EB;
-  --color-brand-strong: #1D4ED8;
-  --color-brand-soft: #EFF6FF;
+  /* Primary Kinetic Indigo */
+  --color-brand: #5B4BFF;
+  --color-brand-strong: #4334D9;
+  --color-brand-soft: #EFEDFF;
+  --color-on-brand: #FFFFFF;
 
-  /* Feedback & Telemetry Tones */
-  --color-good: #10B981;
-  --color-good-soft: #ECFDF5;
-  --color-warn: #F59E0B;
-  --color-warn-soft: #FEF3C7;
-  --color-alert: #EF4444;
-  --color-alert-soft: #FEE2E2;
+  /* Semantic accents */
+  --color-good: #059669;
+  --color-good-soft: #E6FAF3;
+  --color-pink: #DB2777;
+  --color-pink-soft: #FCEBF3;
+  --color-warn: #D97706;
+  --color-warn-soft: #FEF4E6;
+  --color-alert: #E11D48;
+  --color-alert-soft: #FFE4E9;
 }
 
-/* Dark Focus Studio Theme Variables */
+/* Kinetic Studio Midnight Dark tokens */
 html[data-theme="dark"] {
-  --color-ground: #090D16;
-  --color-sidebar: #0B1120;
-  --color-line: #1E293B;
-  --color-line-soft: #162032;
-  --color-tile: #111827;
-  --color-sand: #1E293B;
-  --color-ink: #F1F5F9;
+  --color-ground: #0B0D17;
+  --color-rail: #101322;
+  --color-sidebar: #101322;
+  --color-surface: #141829;
+  --color-tile: #1C2238;
+  --color-line: #272F4D;
+  --color-line-soft: #202742;
+  --color-sand: #272F4D;
+  --color-ink: #F8FAFC;
   --color-ink-2: #CBD5E1;
   --color-muted: #94A3B8;
-  --color-faint: #64748B;
+  --color-faint: #7C89A0;
 
-  --color-brand: #3B82F6;
-  --color-brand-strong: #2563EB;
-  --color-brand-soft: rgba(59, 130, 246, 0.15);
+  --color-brand: #7C6FFF;
+  --color-brand-strong: #5B4BFF;
+  --color-brand-soft: rgba(124, 111, 255, 0.16);
+  --color-on-brand: #FFFFFF;
 
-  --color-good: #10B981;
-  --color-good-soft: rgba(16, 185, 129, 0.15);
-  --color-warn: #F59E0B;
-  --color-warn-soft: rgba(245, 158, 11, 0.15);
-  --color-alert: #F87171;
-  --color-alert-soft: rgba(239, 68, 68, 0.15);
+  --color-good: #34D399;
+  --color-good-soft: rgba(52, 211, 153, 0.15);
+  --color-pink: #F472B6;
+  --color-pink-soft: rgba(244, 114, 182, 0.15);
+  --color-warn: #FBBF24;
+  --color-warn-soft: rgba(251, 191, 36, 0.15);
+  --color-alert: #FB7185;
+  --color-alert-soft: rgba(251, 113, 133, 0.15);
   color-scheme: dark;
 }
 
@@ -66,56 +76,120 @@ html,
 body {
   background-color: var(--color-ground);
   color: var(--color-ink);
+  font-size: 15px;
   -webkit-font-smoothing: antialiased;
   transition: background-color 0.2s ease, color 0.2s ease;
 }
 
-/* Remap .font-fun and .font-hand to crisp Senior Geometric Sans */
-.font-fun {
+.font-fun,
+.font-hand {
   font-family: var(--font-sans);
   letter-spacing: -0.015em;
 }
 
-.font-hand {
-  font-family: var(--font-sans);
-}
-
-/* Senior Academic Bento Card */
+/* Kinetic Studio Bento surface */
+.bento,
 .card {
-  background: #FFFFFF;
+  background: var(--color-surface);
   border: 1px solid var(--color-line);
-  border-radius: 20px;
-  box-shadow: 0 1px 3px 0 rgba(15, 23, 42, 0.04), 0 1px 2px -1px rgba(15, 23, 42, 0.02);
-  transition: all 0.2s ease-in-out;
+  border-radius: 22px;
+  box-shadow: 0 4px 20px rgba(30, 41, 82, 0.06);
+  transition: background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
+html[data-theme="dark"] .bento,
 html[data-theme="dark"] .card {
-  background: #111827;
-  border-color: #1E293B;
-  box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.4);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
 }
 
+.soft-box {
+  background: var(--color-tile);
+  border: 1px solid var(--color-line);
+}
+
+.lesson-prose {
+  font-size: 17px;
+  line-height: 1.65;
+}
+
+/* Tactile primary button */
+.btn-tactile {
+  background: var(--color-brand);
+  color: #FFFFFF;
+  border-bottom: 4px solid var(--color-brand-strong);
+  transition: transform 0.1s ease, filter 0.15s ease;
+}
+.btn-tactile:hover:not(:disabled) {
+  filter: brightness(1.06);
+}
+.btn-tactile:active:not(:disabled) {
+  transform: translateY(2px);
+  border-bottom-width: 2px;
+}
+
+.btn-tactile-mint {
+  background: #10B981;
+  color: #FFFFFF;
+  border-bottom: 4px solid #047857;
+  transition: transform 0.1s ease, filter 0.15s ease;
+}
+.btn-tactile-mint:hover:not(:disabled) {
+  filter: brightness(1.05);
+}
+.btn-tactile-mint:active:not(:disabled) {
+  transform: translateY(2px);
+  border-bottom-width: 2px;
+}
+
+/* Pill chip */
 .chip {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  height: 25px;
-  padding: 0 10px;
-  border-radius: 8px;
-  font-size: 11px;
+  min-height: 26px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 12.5px;
   font-weight: 700;
   letter-spacing: 0.01em;
   border-width: 1px;
 }
 
+/* Topic part tab pill */
+.topic-part {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 0 14px;
+  border-radius: 12px;
+  font-size: 13px;
+  font-weight: 800;
+  white-space: nowrap;
+  border: 1px solid var(--color-line);
+  background: var(--color-tile);
+  color: var(--color-ink-2);
+  transition: all 0.15s ease;
+}
+.topic-part:hover {
+  border-color: var(--color-brand);
+  color: var(--color-ink);
+}
+.topic-part[aria-current="true"],
+.topic-part.active {
+  background: var(--color-brand);
+  border-color: var(--color-brand);
+  border-bottom: 4px solid var(--color-brand-strong);
+  color: #FFFFFF;
+}
+
 /* ============================================================================
-   DARK FOCUS STUDIO AUTOMATIC SURFACE & TEXT ADAPTATION ACROSS ALL MODULES
-   Ensures every nested component in Learn, Practice, Exams, Tutor & Parent
-   renders with crisp dark slate surfaces and high-contrast typography.
+   KINETIC MIDNIGHT DARK ADAPTATION ACROSS EXISTING UTILITY CLASSES
    ============================================================================ */
 html[data-theme="dark"] .bg-white,
 html[data-theme="dark"] .bg-white\/95,
 html[data-theme="dark"] .bg-white\/90,
+html[data-theme="dark"] .bg-white\/80,
 html[data-theme="dark"] .bg-\[\#FFFDF9\],
 html[data-theme="dark"] .bg-\[\#FFFAF5\],
 html[data-theme="dark"] .bg-\[\#FBF9F5\],
@@ -124,7 +198,7 @@ html[data-theme="dark"] .bg-\[\#F5FAFF\],
 html[data-theme="dark"] .bg-\[\#FFFDF5\],
 html[data-theme="dark"] .bg-\[\#FAF7FF\],
 html[data-theme="dark"] .bg-\[\#fbfcfe\] {
-  background-color: #111827 !important;
+  background-color: #141829 !important;
 }
 
 html[data-theme="dark"] .bg-slate-50,
@@ -134,23 +208,23 @@ html[data-theme="dark"] .bg-slate-50\/70,
 html[data-theme="dark"] .bg-slate-50\/60,
 html[data-theme="dark"] .bg-slate-100,
 html[data-theme="dark"] .bg-slate-100\/80 {
-  background-color: #1E293B !important;
+  background-color: #1C2238 !important;
 }
 
 html[data-theme="dark"] .text-slate-950,
 html[data-theme="dark"] .text-slate-900,
 html[data-theme="dark"] .text-slate-800 {
-  color: #F1F5F9 !important;
+  color: #F8FAFC !important;
 }
 
 html[data-theme="dark"] .text-slate-700,
 html[data-theme="dark"] .text-slate-600 {
-  color: #CBD5E1 !important;
+  color: #D3DAE6 !important;
 }
 
 html[data-theme="dark"] .text-slate-500,
 html[data-theme="dark"] .text-slate-400 {
-  color: #94A3B8 !important;
+  color: #A3AFC2 !important;
 }
 
 html[data-theme="dark"] .border-slate-100,
@@ -161,44 +235,49 @@ html[data-theme="dark"] .border-slate-300,
 html[data-theme="dark"] .border-amber-100,
 html[data-theme="dark"] .border-amber-200,
 html[data-theme="dark"] .border-amber-200\/80,
-html[data-theme="dark"] .border-amber-200\/70,
-html[data-theme="dark"] .border-amber-200\/60,
 html[data-theme="dark"] .border-orange-100,
-html[data-theme="dark"] .border-orange-200,
-html[data-theme="dark"] .border-orange-200\/90 {
-  border-color: #1E293B !important;
+html[data-theme="dark"] .border-orange-200 {
+  border-color: #2B3352 !important;
 }
 
 html[data-theme="dark"] .bg-amber-50,
 html[data-theme="dark"] .bg-amber-50\/80,
 html[data-theme="dark"] .bg-amber-50\/70,
 html[data-theme="dark"] .bg-amber-50\/60,
-html[data-theme="dark"] .bg-amber-50\/30,
 html[data-theme="dark"] .bg-orange-50,
-html[data-theme="dark"] .bg-orange-50\/80,
-html[data-theme="dark"] .bg-orange-50\/60 {
-  background-color: rgba(30, 41, 59, 0.7) !important;
+html[data-theme="dark"] .bg-orange-50\/80 {
+  background-color: rgba(251, 191, 36, 0.14) !important;
+}
+
+html[data-theme="dark"] .bg-blue-50,
+html[data-theme="dark"] .bg-blue-50\/80,
+html[data-theme="dark"] .bg-blue-50\/60,
+html[data-theme="dark"] .bg-indigo-50,
+html[data-theme="dark"] .bg-indigo-50\/50 {
+  background-color: rgba(139, 128, 255, 0.14) !important;
+}
+
+html[data-theme="dark"] .bg-emerald-50,
+html[data-theme="dark"] .bg-emerald-50\/60 {
+  background-color: rgba(52, 211, 153, 0.14) !important;
+}
+
+html[data-theme="dark"] .bg-purple-50,
+html[data-theme="dark"] .bg-purple-50\/70,
+html[data-theme="dark"] .bg-purple-50\/60,
+html[data-theme="dark"] .bg-violet-50\/60 {
+  background-color: rgba(244, 114, 182, 0.14) !important;
 }
 
 html[data-theme="dark"] input,
 html[data-theme="dark"] textarea,
 html[data-theme="dark"] select {
-  background-color: #0F172A;
-  color: #F1F5F9;
-  border-color: #334155;
+  background-color: #1C2238;
+  color: #F8FAFC;
+  border-color: #2B3352;
 }
 
-/* Subtle animations */
-@keyframes gentle-bounce {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-4px); }
-}
-
-.animate-float {
-  animation: gentle-bounce 3s ease-in-out infinite;
-}
-
-/* Custom Sleek Slate Scrollbar */
+/* Custom Scrollbar */
 ::-webkit-scrollbar {
   width: 8px;
   height: 8px;
@@ -211,13 +290,13 @@ html[data-theme="dark"] select {
   border-radius: 999px;
 }
 html[data-theme="dark"] ::-webkit-scrollbar-thumb {
-  background: #334155;
+  background: #2B3352;
 }
 ::-webkit-scrollbar-thumb:hover {
   background: #94A3B8;
 }
 
 :focus-visible {
-  outline: 2px solid var(--color-brand);
+  outline: 3px solid var(--color-brand);
   outline-offset: 2px;
 }

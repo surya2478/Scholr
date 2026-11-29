@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Button, Card, Empty, ErrorNote } from "@/components/ui";
+import { Button, Card, Chip, Empty, ErrorNote } from "@/components/ui";
 import { api } from "@/lib/api";
 import { dateTime, minutes } from "@/lib/format";
 import { useApi } from "@/lib/useApi";
@@ -207,27 +207,22 @@ export default function Schedule() {
 
   return (
     <div className="flex flex-col gap-6">
-      {/* Friendly banner */}
-      <section className="relative overflow-hidden rounded-3xl border border-[#FFE8CD] bg-gradient-to-r from-[#FFF5EB] via-[#FFF9F2] to-[#EEF5FC] p-6 shadow-sm">
-        <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-4">
-          <div>
-            <div className="inline-flex items-center gap-2 rounded-full bg-white/90 px-3 py-1 text-xs font-bold text-amber-800 shadow-xs">
-              <span>📅</span> Balanced Timetable
-            </div>
-            <h1 className="mt-2 text-2xl font-fun font-extrabold tracking-tight text-ink">
-              Schedule & Commitments
+      {/* Kinetic Studio Guardian header */}
+      <section className="bento p-6 md:p-7">
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div className="space-y-1.5">
+            <Chip tone="brand">Balanced timetable</Chip>
+            <h1 className="text-[26px] md:text-[30px] font-extrabold tracking-tight text-[var(--color-ink)] leading-tight">
+              Schedule &amp; commitments
             </h1>
-            <p className="mt-1 max-w-xl text-sm text-ink-2">
+            <p className="max-w-xl text-[15px] text-[var(--color-muted)] font-medium">
               Set available study time and block out coaching, school, or sports so Scholr builds realistic daily plans with a guaranteed 15% rest buffer.
             </p>
           </div>
-          <div className="flex items-center gap-3 rounded-2xl border border-slate-200/80 bg-white/80 p-4 shadow-xs">
-            <div className="text-3xl">⏰</div>
-            <div>
-              <div className="text-xs font-bold text-muted uppercase tracking-wider">Weekly Target</div>
-              <div className="font-fun text-xl font-extrabold text-ink">{totalWeeklyHours} hrs / week</div>
-              <div className="text-[11px] text-good font-semibold">15% rest buffer active</div>
-            </div>
+          <div className="soft-box p-4 shrink-0">
+            <div className="text-[12px] font-bold text-[var(--color-muted)] uppercase tracking-wider">Weekly target</div>
+            <div className="font-mono text-[22px] font-bold text-[var(--color-ink)] mt-0.5 tabular-nums">{totalWeeklyHours} hrs / week</div>
+            <div className="text-[12.5px] text-[var(--color-good)] font-semibold mt-0.5">15% rest buffer active</div>
           </div>
         </div>
       </section>
@@ -236,8 +231,8 @@ export default function Schedule() {
 
       {/* Available study time */}
       <Card
-        title="⏱️ Study Time Available"
-        subtitle="Minutes allocated per day for Scholr practice. The engine subtracts commitments and never over-schedules."
+        title="Study time available"
+        subtitle="Minutes allocated per day for Scholr practice. The planner subtracts commitments and never over-schedules."
       >
         <div className="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-7 gap-3">
           {DAYS.map((d, i) => (

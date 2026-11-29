@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useParams } from "next/navigation";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { Icon } from "@/components/icons";
 import { ActiveRecallDeck } from "@/components/learn/ActiveRecallDeck";
 import { DialecticalCrucible } from "@/components/learn/DialecticalCrucible";
 import { DualLensView } from "@/components/learn/DualLensView";
@@ -83,8 +84,8 @@ function LessonView({
   return (
     <div className="flex flex-col gap-4">
       {lesson.summary && (
-        <div className="max-w-prose rounded-xl border-l-4 border-l-blue-600 bg-blue-50/50 px-4 py-3 text-[15px] font-medium leading-relaxed text-slate-800">
-          <div className="mb-0.5 text-[11px] font-bold uppercase tracking-wider text-blue-900">📌 In one line</div>
+        <div className="max-w-prose rounded-xl border-l-4 border-l-[var(--color-brand)] bg-[var(--color-brand-soft)] px-4 py-3.5 text-[16px] font-medium leading-relaxed text-[var(--color-ink)]">
+          <div className="mb-1 text-[12px] font-extrabold uppercase tracking-wider text-[var(--color-brand)]">In one line</div>
           <MathText text={lesson.summary} />
         </div>
       )}
@@ -279,169 +280,170 @@ export default function TopicPage() {
       {topic.loading && <p className="text-sm text-slate-500">Loading topic…</p>}
       {data && (
         <>
-          {/* Breadcrumb and topic header */}
-          <div className="rounded-2xl border border-slate-200 bg-white p-5 md:p-6 shadow-2xs space-y-4">
-            <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-semibold text-slate-500">
+          {/* Topic Studio Header Card + Server Stepper + Mode Tabs (Kinetic Studio Full §4) */}
+          <section className="bento p-5 md:p-6 space-y-4">
+            <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-semibold text-[var(--color-muted)]">
               <div className="flex flex-wrap items-center gap-1.5">
-                <Link href="/student/learn" className="text-blue-700 hover:underline font-bold">
-                  IGCSE
-                </Link>
-                <span>›</span>
-                <Link href={`/student/learn/subject/${data.subject.id}`} className="text-blue-700 hover:underline font-bold">
+                <Link
+                  href={`/student/learn/subject/${data.subject.id}`}
+                  className="font-bold text-[var(--color-brand)] hover:underline"
+                >
                   {data.subject.name}
                 </Link>
-                {data.subject.syllabus_code && (
-                  <>
-                    <span>›</span>
-                    <span className="text-slate-600">CIE ({data.subject.syllabus_code})</span>
-                  </>
-                )}
                 {data.path.map((segment, i) => (
                   <span key={i} className="flex items-center gap-1.5">
-                    <span>›</span>
+                    <span aria-hidden="true">›</span>
                     <span>{segment}</span>
                   </span>
                 ))}
               </div>
-
               <div className="flex items-center gap-2">
                 {place && (
-                  <span className="rounded-lg bg-slate-100 px-2.5 py-1 font-mono text-[11px] font-bold text-slate-700">
-                    Topic {place.index} of {place.count} in this chapter
+                  <span className="rounded-lg bg-[var(--color-tile)] px-2.5 py-0.5 font-mono text-[11px] font-bold text-[var(--color-ink-2)]">
+                    Topic {place.index} of {place.count}
                   </span>
                 )}
                 {data.tutor_available && (
                   <Link
                     href={askHref("I have a doubt about this topic.")}
-                    className="rounded-lg border border-blue-200 bg-blue-50 px-3 py-1 text-xs font-bold text-blue-800 hover:bg-blue-100 transition"
+                    className="rounded-lg px-2.5 py-0.5 text-[11px] font-bold transition hover:opacity-90"
+                    style={{ background: "var(--color-brand-soft)", color: "var(--color-brand)" }}
                   >
-                    🤖 Ask the AI Mentor
+                    🤖 Ask Tutor
                   </Link>
                 )}
               </div>
             </div>
 
-            <div className="flex flex-wrap items-start justify-between gap-4">
-              <div className="space-y-1.5">
-                <h1 className="text-2xl md:text-3xl font-extrabold tracking-tight text-slate-900">
-                  <span className="mr-2.5 rounded-lg bg-slate-900 px-2.5 py-1 align-middle font-mono text-base text-white">
-                    {data.objective.code}
-                  </span>
-                  {data.objective.statement}
-                </h1>
-                <p className="text-xs font-medium text-slate-500">
-                  Cambridge (CIE) IGCSE {data.subject.name}
-                  {data.subject.syllabus_code ? ` · Syllabus ${data.subject.syllabus_code}` : ""}
-                </p>
-              </div>
+            <div className="flex flex-wrap items-start justify-between gap-3">
+              <h1 className="text-xl md:text-2xl font-black tracking-tight text-[var(--color-ink)] leading-snug">
+                <span
+                  className="mr-2.5 inline-block rounded-xl px-2.5 py-0.5 align-middle font-mono text-base font-extrabold text-white shadow-xs"
+                  style={{ background: "linear-gradient(135deg,#EC4899,#8B5CF6)" }}
+                >
+                  {data.objective.code}
+                </span>
+                {data.objective.statement}
+              </h1>
 
-              <div className="flex flex-wrap items-center gap-2">
+              <div className="flex flex-wrap items-center gap-2 text-xs font-bold">
                 {data.subject.stage !== "external" && (
                   <MasteryBadge level={data.objective.mastery_level} name={data.objective.mastery_name} />
                 )}
                 {data.minutes > 0 && (
-                  <span className="rounded-lg border border-slate-200 bg-slate-50 px-3 py-1 text-xs font-semibold text-slate-700">
-                    ⏱️ ~{data.minutes} min
+                  <span className="rounded-full border border-[var(--color-line)] bg-[var(--color-tile)] px-3 py-1 text-xs font-bold text-[var(--color-ink-2)]">
+                    ⏱ ~{data.minutes} min
                   </span>
                 )}
               </div>
             </div>
 
-            {/* Path through this topic, from the server's steps */}
-            {data.subject.stage !== "external" && data.steps.length > 0 && (
-              <ol className="flex flex-wrap items-stretch gap-2">
-                {data.steps.map((step, i) => {
+            {/* Real Server Stepper: Learn → Check yourself → Exam questions */}
+            {data.steps.length > 0 && data.subject.stage !== "external" && (
+              <div className="flex flex-wrap items-center gap-2 text-xs font-bold">
+                {data.steps.map((step, idx) => {
                   const target = STEP_TAB[step.key];
                   return (
-                    <li key={step.key} className="flex items-center gap-2">
+                    <span key={step.key} className="inline-flex items-center gap-2">
+                      {idx > 0 && <span className="text-[var(--color-muted)]" aria-hidden="true">→</span>}
                       <button
                         type="button"
-                        disabled={!target}
                         onClick={() => target && openTab(target.tab, target.hash)}
-                        className={`flex items-center gap-2 rounded-xl border px-3 py-2 text-left text-xs transition cursor-pointer disabled:cursor-default ${
+                        className="rounded-xl border px-3 py-1.5 transition cursor-pointer"
+                        style={
                           step.done
-                            ? "border-emerald-300 bg-emerald-50 text-emerald-900"
-                            : "border-slate-200 bg-white text-slate-800 hover:border-blue-400"
-                        }`}
+                            ? {
+                                background: "var(--color-good-soft)",
+                                borderColor: "var(--color-good)",
+                                color: "var(--color-good)",
+                              }
+                            : idx === 0 || data.steps[idx - 1]?.done
+                              ? {
+                                  background: "var(--color-tile)",
+                                  borderColor: "var(--color-line)",
+                                  color: "var(--color-ink)",
+                                }
+                              : {
+                                  background: "transparent",
+                                  borderColor: "var(--color-line)",
+                                  color: "var(--color-muted)",
+                                }
+                        }
                       >
-                        <span
-                          className={`flex h-5 w-5 items-center justify-center rounded-full text-[10px] font-bold ${
-                            step.done ? "bg-emerald-600 text-white" : "bg-slate-200 text-slate-700"
-                          }`}
-                        >
-                          {step.done ? "✓" : i + 1}
-                        </span>
-                        <span className="font-bold">{step.label}</span>
-                        <span className="font-mono text-[11px] text-slate-500">{step.minutes} min</span>
+                        {step.done ? "✓ " : ""}
+                        {idx + 1}. {step.label}
+                        {step.minutes > 0 ? ` · ${step.minutes}m` : ""}
                       </button>
-                      {i < data.steps.length - 1 && <span className="text-slate-300">→</span>}
-                    </li>
+                    </span>
                   );
                 })}
-              </ol>
+              </div>
             )}
 
-            {/* Study-mode tabs: one row that scrolls sideways on a phone */}
+            {/* Topic Mode Tabs */}
             {data.subject.stage !== "external" && (
-              <div className="-mx-1 flex items-center gap-2 overflow-x-auto border-t border-slate-100 px-1 pt-3.5">
-                <button type="button" onClick={() => openTab("notes", "notes")} className={tabClass(activeTab === "notes")}>
+              <nav
+                aria-label="Parts of this topic"
+                className="flex items-center gap-2 overflow-x-auto pt-3 border-t border-[var(--color-line)] text-xs font-extrabold"
+              >
+                <button
+                  type="button"
+                  aria-current={activeTab === "notes" ? "true" : undefined}
+                  onClick={() => openTab("notes", "notes")}
+                  className="topic-part cursor-pointer flex-none"
+                >
                   📖 Revision Notes
                 </button>
 
                 {data.subject.stage === "taught" && (
                   <button
                     type="button"
+                    aria-current={activeTab === "questions" ? "true" : undefined}
                     onClick={() => {
                       setActiveTab("questions");
                       if (!window.location.hash.match(/^#(easy|medium|hard)-\d+$/)) {
                         window.history.replaceState(null, "", "#easy-1");
                       }
                     }}
-                    className={tabClass(activeTab === "questions")}
+                    className="topic-part cursor-pointer flex-none"
                   >
-                    ✍️ Topic Questions
-                    <span
-                      className={`rounded-full px-2 py-0.5 text-[10px] ${
-                        activeTab === "questions" ? "bg-white/20 text-white" : "bg-slate-200 text-slate-800"
-                      }`}
-                    >
-                      {totalQuestionCount}
-                    </span>
+                    ✍️ Topic Questions ({totalQuestionCount})
                   </button>
                 )}
 
                 {lesson?.status === "ready" && (
                   <button
                     type="button"
+                    aria-current={activeTab === "flashcards" ? "true" : undefined}
                     onClick={() => openTab("flashcards", "flashcards")}
-                    className={tabClass(activeTab === "flashcards")}
+                    className="topic-part cursor-pointer flex-none"
                   >
-                    🗂️ Flashcards
+                    🗂️ Flashcards ({lesson.key_terms.length})
                   </button>
                 )}
 
                 {(data.exam_level || data.crucible) && (
                   <button
                     type="button"
+                    aria-current={activeTab === "walkthrough" ? "true" : undefined}
                     onClick={() => openTab("walkthrough", "walkthrough")}
-                    className={tabClass(activeTab === "walkthrough")}
+                    className="topic-part cursor-pointer flex-none"
                   >
-                    🎯 Exam Walkthrough{data.crucible ? " & Crucible" : ""}
+                    🎯 Walkthrough
                   </button>
                 )}
 
                 <button
                   type="button"
+                  aria-current={activeTab === "all" ? "true" : undefined}
                   onClick={() => openTab("all", "all")}
-                  className={`ml-auto flex flex-none items-center gap-1.5 rounded-xl px-3 py-2 text-xs font-semibold transition cursor-pointer ${
-                    activeTab === "all" ? "bg-slate-800 text-white" : "text-slate-500 hover:bg-slate-100 hover:text-slate-800"
-                  }`}
+                  className="topic-part cursor-pointer flex-none ml-auto"
                 >
-                  📋 Everything on one page
+                  All on one page
                 </button>
-              </div>
+              </nav>
             )}
-          </div>
+          </section>
 
           {data.notice && <Empty>{data.notice}</Empty>}
 
@@ -597,14 +599,14 @@ export default function TopicPage() {
 
           {/* Previous / next topic, in the subject's own order */}
           {place && (place.prev || place.next) && (
-            <nav className="grid grid-cols-1 gap-3 sm:grid-cols-2" aria-label="Topic navigation">
+            <nav className="grid grid-cols-1 gap-3 sm:grid-cols-2 text-xs" aria-label="Topic navigation">
               {place.prev ? (
                 <Link
                   href={`/student/learn/topic/${place.prev.id}`}
-                  className="group rounded-2xl border border-slate-200 bg-white p-4 hover:border-blue-400 transition"
+                  className="bento group p-4 transition hover:border-[var(--color-brand)]"
                 >
-                  <div className="text-[11px] font-bold uppercase tracking-wider text-slate-500">← Previous topic</div>
-                  <div className="mt-1 text-sm font-bold text-slate-900 group-hover:text-blue-700">
+                  <div className="font-semibold text-[var(--color-muted)]">← Previous topic</div>
+                  <div className="mt-1 text-sm font-bold text-[var(--color-ink)] group-hover:text-[var(--color-brand)]">
                     <span className="font-mono">{place.prev.code}</span> {place.prev.statement}
                   </div>
                 </Link>
@@ -614,10 +616,10 @@ export default function TopicPage() {
               {place.next && (
                 <Link
                   href={`/student/learn/topic/${place.next.id}`}
-                  className="group rounded-2xl border border-slate-200 bg-white p-4 text-right hover:border-blue-400 transition"
+                  className="bento group p-4 text-right transition hover:border-[var(--color-brand)]"
                 >
-                  <div className="text-[11px] font-bold uppercase tracking-wider text-slate-500">Next topic →</div>
-                  <div className="mt-1 text-sm font-bold text-slate-900 group-hover:text-blue-700">
+                  <div className="font-semibold text-[var(--color-muted)]">Next topic →</div>
+                  <div className="mt-1 text-sm font-bold text-[var(--color-brand)]">
                     <span className="font-mono">{place.next.code}</span> {place.next.statement}
                   </div>
                 </Link>

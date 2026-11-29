@@ -84,27 +84,22 @@ export default function Safety() {
   const incidents = useApi<Incident[]>(id && has("safety") ? `/safety/incidents?${query}` : null);
   return (
     <div className="flex flex-col gap-6">
-      {/* Friendly guardian banner */}
-      <section className="relative overflow-hidden rounded-3xl border border-blue-100 bg-gradient-to-r from-[#EFF6FF] via-[#F5F9FF] to-[#FAF5FF] p-6 shadow-sm">
+      {/* Kinetic Studio Guardian header */}
+      <section className="bento p-6 md:p-7">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
-          <div>
-            <div className="inline-flex items-center gap-2 rounded-full bg-white/90 px-3 py-1 text-xs font-bold text-blue-800 shadow-xs">
-              <span>🛡️</span> Guardian Safeguards
-            </div>
-            <h1 className="mt-2 text-2xl font-fun font-extrabold tracking-tight text-ink">
-              Safety & Wellbeing Alerts
+          <div className="space-y-1.5">
+            <Chip tone="brand">Guardian safeguards</Chip>
+            <h1 className="text-[26px] md:text-[30px] font-extrabold tracking-tight text-[var(--color-ink)] leading-tight">
+              Safety &amp; wellbeing alerts
             </h1>
-            <p className="mt-1 max-w-xl text-sm text-ink-2">
-              Scholr actively protects student wellbeing. If study interactions suggest distress or safety concerns, support is offered immediately and flagged here. Note: raw chat text is never exposed here to respect trust.
+            <p className="max-w-xl text-[15px] text-[var(--color-muted)] font-medium">
+              Scholr actively protects student wellbeing. If study interactions suggest distress or safety concerns, support is offered immediately and flagged here. Raw chat text is never exposed here to respect trust.
             </p>
           </div>
-          <div className="flex items-center gap-3 rounded-2xl border border-blue-200/60 bg-white/90 p-4 shadow-xs">
-            <div className="text-3xl">🔒</div>
-            <div>
-              <div className="text-xs font-bold text-muted uppercase tracking-wider">Privacy Promise</div>
-              <div className="font-fun text-sm font-bold text-ink">Child Trust Protected</div>
-              <div className="text-[11px] text-muted">Audited parental escalation</div>
-            </div>
+          <div className="soft-box p-4 shrink-0">
+            <div className="text-[12px] font-bold text-[var(--color-muted)] uppercase tracking-wider">Privacy promise</div>
+            <div className="text-[15px] font-extrabold text-[var(--color-ink)] mt-0.5">Child trust protected</div>
+            <div className="text-[12.5px] text-[var(--color-muted)] mt-0.5">Audited parental escalation</div>
           </div>
         </div>
       </section>
@@ -116,11 +111,10 @@ export default function Safety() {
         {!has("safety") && <Empty>Your account does not have access to safety alerts.</Empty>}
         {incidents.error ? <ErrorNote error={incidents.error} /> : null}
         {incidents.data?.length === 0 && (
-          <div className="rounded-2xl border border-emerald-150 bg-gradient-to-b from-[#F0FDF4] to-[#DCFCE7]/30 p-6 text-center">
-            <div className="text-4xl mb-2">✨</div>
-            <h3 className="font-fun font-bold text-base text-emerald-900">All Clear & Safe</h3>
-            <p className="text-xs text-emerald-700 mt-1 max-w-md mx-auto">
-              No safety or distress alerts have been detected. Scholr continues to guard her study sessions quietly in the background.
+          <div className="rounded-2xl border border-[var(--color-good)]/30 bg-[var(--color-good-soft)] p-6 text-center">
+            <h3 className="font-extrabold text-[17px] text-[var(--color-good)]">All clear &amp; safe</h3>
+            <p className="text-[14px] text-[var(--color-ink-2)] mt-1 max-w-md mx-auto">
+              No safety or distress alerts have been detected. Scholr continues to guard study sessions quietly in the background.
             </p>
           </div>
         )}

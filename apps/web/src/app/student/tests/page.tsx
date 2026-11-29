@@ -32,29 +32,27 @@ export default function Tests() {
 
   return (
     <div className="space-y-6">
-      {/* Header */}
-      <div className="rounded-3xl bg-gradient-to-r from-[#0B1528] via-[#13294B] to-[#1E3A8A] p-6 md:p-8 text-white shadow-xl">
-        <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
-          <div className="space-y-2 text-center sm:text-left">
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 text-emerald-300 font-mono text-xs font-bold border border-white/15">
-              <span>📋</span> CAMBRIDGE BENCHMARK &amp; RETENTION TESTS
-            </span>
-            <h1 className="text-2xl md:text-3xl font-extrabold text-white tracking-tight">
-              Assigned Tests &amp; School Test Schedule
+      {/* Kinetic Studio Header */}
+      <section className="bento p-6 md:p-7">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div className="space-y-1.5">
+            <Chip tone="brand">School tests &amp; assigned papers</Chip>
+            <h1 className="text-[26px] md:text-[30px] font-extrabold text-[var(--color-ink)] tracking-tight leading-tight">
+              Tests
             </h1>
-            <p className="text-xs md:text-sm text-slate-300 font-medium max-w-xl leading-relaxed">
-              Add upcoming school tests so your daily plan prioritises them, or sit your assigned benchmark papers.
+            <p className="text-[15px] text-[var(--color-muted)] font-medium max-w-xl leading-relaxed">
+              Add upcoming school tests so your daily plan prioritises them, or sit your assigned papers.
             </p>
           </div>
           <button
             type="button"
             onClick={() => setAddTestOpen(true)}
-            className="rounded-xl bg-blue-600 hover:bg-blue-500 px-4 py-2.5 text-xs font-bold text-white shadow-sm transition cursor-pointer flex-none"
+            className="btn-tactile px-4 min-h-[44px] text-[14px] font-extrabold cursor-pointer flex-none"
           >
             + Add school test
           </button>
         </div>
-      </div>
+      </section>
 
       <AddSchoolTestModal
         open={addTestOpen}

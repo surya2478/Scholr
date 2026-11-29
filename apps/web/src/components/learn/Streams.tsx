@@ -2,62 +2,124 @@ import Link from "next/link";
 import type { Stream, SubjectCard } from "@/lib/api";
 import { Chip } from "../ui";
 
-// Streams and their subjects come from the API (subject configs); nothing here names a stream or subject.
-const STAGE: Record<SubjectCard["stage"], { label: string; tone: "good" | "neutral" | "brand" }> = {
-  taught: { label: "Full Course & Marking", tone: "good" },
-  lessons: { label: "Revision Notes & Tutor", tone: "brand" },
-  planned: { label: "Syllabus Mapped", tone: "neutral" },
-  external: { label: "IIT Coaching Bridge", tone: "brand" },
+// Streams and their subjects come strictly from the API (subject configs); nothing here names a stream or subject.
+const STAGE: Record<SubjectCard["stage"], { label: string; tone: "good" | "neutral" | "brand" | "warn" }> = {
+  taught: { label: "Full course", tone: "good" },
+  lessons: { label: "Notes & Tutor", tone: "brand" },
+  planned: { label: "Mapped", tone: "neutral" },
+  external: { label: "External", tone: "warn" },
+};
+
+const PALETTES = [
+  {
+    badge: "linear-gradient(135deg,#EC4899,#8B5CF6)",
+    bar: "linear-gradient(90deg,#EC4899,#8B5CF6)",
+    pillBg: "var(--color-pink-soft)",
+    pillFg: "var(--color-pink)",
+  },
+  {
+    badge: "linear-gradient(135deg,#2563EB,#06B6D4)",
+    bar: "linear-gradient(90deg,#2563EB,#06B6D4)",
+    pillBg: "var(--color-brand-soft)",
+    pillFg: "var(--color-brand)",
+  },
+  {
+    badge: "linear-gradient(135deg,#10B981,#0D9488)",
+    bar: "linear-gradient(90deg,#10B981,#0D9488)",
+    pillBg: "var(--color-good-soft)",
+    pillFg: "var(--color-good)",
+  },
+  {
+    badge: "linear-gradient(135deg,#6366F1,#A855F7)",
+    bar: "linear-gradient(90deg,#6366F1,#A855F7)",
+    pillBg: "var(--color-brand-soft)",
+    pillFg: "var(--color-brand)",
+  },
+];
+
+const EXTERNAL_PALETTE = {
+  badge: "linear-gradient(135deg,#F59E0B,#EA580C)",
+  bar: "linear-gradient(90deg,#F59E0B,#EA580C)",
+  pillBg: "var(--color-warn-soft)",
+  pillFg: "var(--color-warn)",
 };
 
 export function StageChip({ stage }: { stage: SubjectCard["stage"] }) {
   return <Chip tone={STAGE[stage].tone}>{STAGE[stage].label}</Chip>;
 }
 
-function SubjectTile({ subject }: { subject: SubjectCard }) {
-  const pct =
-    subject.secure !== null && subject.objectives > 0
-      ? Math.round((subject.secure / subject.objectives) * 100)
-      : subject.practised > 0 && subject.objectives > 0
-      ? Math.round((subject.practised / subject.objectives) * 100)
-      : 0;
+/** 2-3 character monogram derived cleanly from the subject's own name (never hard-coded by subject). */
+function subjectMonogram(name: string): string {
+  const cleaned = name
+    .replace(/^(?:Cambridge\s+|CIE\s+|IGCSE\s+|Extended\s+|Core\s+)/gi, "")
+    .trim();
+  const words = cleaned.split(/\s+/).filter(Boolean);
+  if (words.length === 0) return "S";
+  if (words[0].length <= 3 && words[0] === words[0].toUpperCase()) return words[0];
+  return words[0].slice(0, 2);
+}
 
-  const progress =
-    subject.secure === null
-      ? `${subject.objectives} syllabus topics ready`
-      : `${subject.secure} of ${subject.objectives} secure · ${subject.practised} practised`;
+/** Deterministic palette pick from subject ID + stage (never branches on subject name). */
+function pickPalette(subject: SubjectCard, index: number) {
+  if (subject.stage === "external") return EXTERNAL_PALETTE;
+  let hash = index;
+  for (let i = 0; i < subject.id.length; i++) hash = (hash * 31 + subject.id.charCodeAt(i)) >>> 0;
+  return PALETTES[hash % PALETTES.length];
+}
+
+function SubjectTile({ subject, index }: { subject: SubjectCard; index: number }) {
+  const secure = subject.secure ?? 0;
+  const isExternal = subject.stage === "external";
+  const palette = pickPalette(subject, index);
+  const progressCount = secure > 0 ? secure : subject.practised;
+  const pct = subject.objectives > 0 ? Math.min(100, Math.round((progressCount / subject.objectives) * 100)) : 0;
 
   return (
     <Link
       href={`/student/learn/subject/${subject.id}`}
-      className="group flex flex-col justify-between gap-3 rounded-2xl border border-slate-200/90 bg-white p-4.5 shadow-2xs transition-all hover:border-blue-500 hover:shadow-md"
+      className="bento group flex flex-col justify-between gap-3.5 p-5 text-left transition hover:-translate-y-0.5 hover:border-[var(--color-brand)]"
     >
-      <div className="space-y-2.5">
-        <div className="flex items-start justify-between gap-2">
-          <span className="text-base font-extrabold text-slate-900 group-hover:text-blue-600 transition-colors leading-tight">
-            {subject.name}
+      <div className="space-y-3">
+        <div className="flex items-center justify-between gap-2">
+          <span
+            className="flex h-11 w-11 flex-none items-center justify-center rounded-2xl text-base font-black text-white shadow-xs"
+            style={{ background: palette.badge }}
+            aria-hidden="true"
+          >
+            {subjectMonogram(subject.name)}
           </span>
-          {subject.syllabus_code && (
-            <span className="rounded-md bg-slate-900 px-2 py-0.5 font-mono text-[11px] font-bold text-white shrink-0">
-              {subject.syllabus_code}
-            </span>
-          )}
+          <span
+            className="rounded-full px-2.5 py-0.5 font-mono text-xs font-bold"
+            style={{ background: palette.pillBg, color: palette.pillFg }}
+          >
+            {subject.syllabus_code ?? STAGE[subject.stage].label}
+          </span>
         </div>
-        <div className="flex items-center gap-2">
-          <StageChip stage={subject.stage} />
+
+        <div>
+          <div className="text-[16px] font-extrabold text-[var(--color-ink)] group-hover:text-[var(--color-brand)] transition-colors leading-snug">
+            {subject.name}
+          </div>
+          <div className="mt-0.5 text-[12.5px] font-medium text-[var(--color-muted)]">
+            {isExternal
+              ? `${subject.objectives} lessons · IGCSE prerequisite bridge`
+              : subject.secure === null
+                ? `${subject.objectives} syllabus topics`
+                : `${subject.objectives} topics · ${subject.practised} started · ${secure} secure`}
+          </div>
         </div>
       </div>
 
-      <div className="space-y-2 pt-1 border-t border-slate-100">
-        <div className="flex items-center justify-between text-xs">
-          <span className="text-slate-500 font-medium">{progress}</span>
-          {pct > 0 && <span className="font-mono font-bold text-emerald-600">{pct}%</span>}
-        </div>
-        <div className="h-1.5 w-full overflow-hidden rounded-full bg-slate-100">
+      <div className="space-y-1.5">
+        <div className="h-2 w-full overflow-hidden rounded-full bg-[var(--color-tile)]">
           <div
-            className="h-full rounded-full bg-gradient-to-r from-blue-600 to-emerald-500 transition-all"
-            style={{ width: `${Math.max(pct, subject.stage === "taught" || subject.stage === "lessons" ? 6 : 0)}%` }}
+            className="h-full rounded-full transition-all duration-500"
+            style={{ width: `${pct}%`, background: palette.bar }}
           />
+        </div>
+        <div className="flex items-center justify-between text-[11.5px] font-semibold text-[var(--color-muted)]">
+          <span>{STAGE[subject.stage].label}</span>
+          <span className="font-mono font-bold text-[var(--color-ink-2)]">{pct}%</span>
         </div>
       </div>
     </Link>
@@ -66,21 +128,19 @@ function SubjectTile({ subject }: { subject: SubjectCard }) {
 
 export function StreamSection({ stream }: { stream: Stream }) {
   return (
-    <section className="flex flex-col gap-3.5 rounded-2xl border border-slate-200/90 bg-white p-5 shadow-xs">
-      <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-slate-100 pb-3">
+    <section className="flex flex-col gap-4">
+      <div className="flex flex-wrap items-baseline justify-between gap-2">
         <div>
-          <div className="flex items-center gap-2">
-            <span className="h-2 w-2 rounded-full bg-blue-600" />
-            <h2 className="text-base md:text-lg font-extrabold text-slate-900">{stream.name}</h2>
-          </div>
-          <p className="text-xs text-slate-500 font-medium pl-4">{stream.description}</p>
+          <h2 className="text-[18px] font-extrabold text-[var(--color-ink)]">{stream.name}</h2>
+          <p className="text-[13.5px] text-[var(--color-muted)] font-medium">{stream.description}</p>
         </div>
-        {stream.status === "later" && <Chip tone="neutral">Scheduled Later</Chip>}
+        {stream.status === "later" && <Chip tone="neutral">Scheduled later</Chip>}
       </div>
+
       {stream.status === "open" && stream.subjects.length > 0 && (
-        <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-3">
-          {stream.subjects.map((subject) => (
-            <SubjectTile key={subject.id} subject={subject} />
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {stream.subjects.map((subject, idx) => (
+            <SubjectTile key={subject.id} subject={subject} index={idx} />
           ))}
         </div>
       )}
@@ -89,8 +149,7 @@ export function StreamSection({ stream }: { stream: Stream }) {
 }
 
 export function MasteryBadge({ level, name }: { level: number | null; name: string | null }) {
-  if (level === null || name === null)
-    return <span className="font-mono text-[11px] font-semibold text-slate-400">UNSTARTED</span>;
-  const tone = level >= 3 ? "good" : level >= 2 ? "warn" : "neutral";
+  if (level === null || name === null) return <Chip tone="neutral">Not started</Chip>;
+  const tone = level >= 3 ? "good" : level >= 2 ? "warn" : "brand";
   return <Chip tone={tone}>{name}</Chip>;
 }

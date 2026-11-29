@@ -37,22 +37,21 @@ export default function PastPaperHub() {
 
   return (
     <div className="space-y-5">
-      <Link href={`/student/learn/subject/${id}`} className="text-xs font-bold text-blue-600 hover:underline">
+      <Link href={`/student/learn/subject/${id}`} className="text-xs font-bold text-[var(--color-brand)] hover:underline">
         ← Back to {data?.subject.name ?? "Subject Syllabus"}
       </Link>
 
-      {/* Header */}
-      <div className="rounded-3xl bg-gradient-to-r from-[#0B1528] via-[#13294B] to-[#1E3A8A] p-6 text-white shadow-xl">
+      {/* Kinetic Studio Header */}
+      <section className="bento p-6">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div className="space-y-1.5">
-            <span className="inline-flex items-center gap-2 rounded-full bg-white/10 border border-white/15 px-3 py-1 font-mono text-xs font-bold text-emerald-300">
-              <span>📝 CHAPTER-BY-CHAPTER PAST-PAPER QUESTION HUB</span>
-              {data?.subject.syllabus_code && <span>· {data.subject.syllabus_code}</span>}
-            </span>
-            <h1 className="text-2xl md:text-3xl font-extrabold text-white tracking-tight">
+            <Chip tone="brand">
+              📝 Chapter-by-chapter past-paper hub{data?.subject.syllabus_code ? ` · ${data.subject.syllabus_code}` : ""}
+            </Chip>
+            <h1 className="text-2xl md:text-3xl font-black text-[var(--color-ink)] tracking-tight">
               {data?.subject.name ?? "Subject"}: Past-Paper Questions
             </h1>
-            <p className="text-xs md:text-sm text-slate-300 font-medium">
+            <p className="text-xs md:text-sm text-[var(--color-muted)] font-medium">
               Every verified Cambridge past-paper question organized by syllabus chapter.
               {data ? ` (${data.attempted} of ${data.total} attempted)` : ""}
             </p>
@@ -61,12 +60,12 @@ export default function PastPaperHub() {
           <button
             type="button"
             onClick={() => setExpandAll((v) => !v)}
-            className="rounded-xl border border-white/20 bg-white/10 hover:bg-white/15 px-3.5 py-2 text-xs font-bold text-white cursor-pointer transition"
+            className="rounded-xl border border-[var(--color-line)] bg-[var(--color-tile)] hover:border-[var(--color-brand)] px-3.5 py-2 text-xs font-bold text-[var(--color-ink)] cursor-pointer transition"
           >
             {expandAll ? "Collapse chapters ▲" : "Expand all chapters ▼"}
           </button>
         </div>
-      </div>
+      </section>
 
       {hub.error ? <ErrorNote error={hub.error} /> : null}
       {data && data.total === 0 && <Empty>No past-paper questions for this subject yet.</Empty>}
@@ -78,11 +77,7 @@ export default function PastPaperHub() {
               key={s ?? "all"}
               type="button"
               onClick={() => setSeries(s)}
-              className={`rounded-xl border px-3.5 py-1.5 text-xs font-bold transition cursor-pointer ${
-                series === s
-                  ? "border-blue-600 bg-blue-600 text-white shadow-2xs"
-                  : "border-slate-200 bg-white text-slate-600 hover:bg-slate-50"
-              }`}
+              className={`topic-part cursor-pointer ${series === s ? "active" : ""}`}
             >
               {s ? seriesName(s) : "All Exam Series"}
             </button>
@@ -97,21 +92,21 @@ export default function PastPaperHub() {
         const tried = items.filter((i) => i.last_status !== null).length;
         const isOpen = expandAll || open === key;
         return (
-          <div key={key} className="rounded-2xl border border-slate-200/90 bg-white shadow-2xs">
+          <div key={key} className="bento overflow-hidden">
             <button
               type="button"
               onClick={() => setOpen((v) => (v === key ? null : key))}
-              className="flex w-full items-center justify-between gap-3 px-4 py-3.5 text-left cursor-pointer"
+              className="flex w-full items-center justify-between gap-3 px-5 py-4 text-left cursor-pointer"
               aria-expanded={isOpen}
             >
-              <span className="font-extrabold text-slate-900">{chapter.name}</span>
-              <span className="font-mono text-xs font-semibold text-slate-500">
+              <span className="font-extrabold text-[var(--color-ink)]">{chapter.name}</span>
+              <span className="font-mono text-xs font-bold text-[var(--color-muted)]">
                 {tried}/{items.length} attempted{" "}
                 <span className={isOpen ? "inline-block rotate-90 ml-1" : "ml-1"}>›</span>
               </span>
             </button>
             {isOpen && (
-              <div className="flex flex-col gap-2.5 border-t border-slate-100 p-3.5">
+              <div className="flex flex-col gap-2.5 border-t border-[var(--color-line)] p-4">
                 {items.map((item) => (
                   <div key={item.id} className="flex flex-col gap-1">
                     <div className="flex justify-end">

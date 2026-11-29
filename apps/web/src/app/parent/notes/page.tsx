@@ -28,27 +28,22 @@ export default function Notes() {
 
   return (
     <div className="flex flex-col gap-6">
-      {/* Friendly banner */}
-      <section className="relative overflow-hidden rounded-3xl border border-[#FFE8CD] bg-gradient-to-r from-[#FFF7ED] via-[#FFFDF9] to-[#F5F3FF] p-6 shadow-sm">
+      {/* Kinetic Studio Guardian header */}
+      <section className="bento p-6 md:p-7">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
-          <div>
-            <div className="inline-flex items-center gap-2 rounded-full bg-white/90 px-3 py-1 text-xs font-bold text-amber-800 shadow-xs">
-              <span>🧠</span> Pedagogical Memory
-            </div>
-            <h1 className="mt-2 text-2xl font-fun font-extrabold tracking-tight text-ink">
-              Learning Notes & Study Insights
+          <div className="space-y-1.5">
+            <Chip tone="brand">Study insights</Chip>
+            <h1 className="text-[26px] md:text-[30px] font-extrabold tracking-tight text-[var(--color-ink)] leading-tight">
+              Learning notes
             </h1>
-            <p className="mt-1 max-w-xl text-sm text-ink-2">
+            <p className="max-w-xl text-[15px] text-[var(--color-muted)] font-medium">
               Scholr continuously distils what helps your child learn best: core strengths, recurring misconceptions, and study preferences. Each note is grounded in actual practice evidence.
             </p>
           </div>
-          <div className="flex items-center gap-3 rounded-2xl border border-slate-200/80 bg-white/90 p-4 shadow-xs">
-            <div className="text-3xl">🔍</div>
-            <div>
-              <div className="text-xs font-bold text-muted uppercase tracking-wider">Evidence Grounded</div>
-              <div className="font-fun text-sm font-bold text-ink">Zero Hallucination</div>
-              <div className="text-[11px] text-muted">Directly tied to step logs</div>
-            </div>
+          <div className="soft-box p-4 shrink-0">
+            <div className="text-[12px] font-bold text-[var(--color-muted)] uppercase tracking-wider">Evidence grounded</div>
+            <div className="text-[15px] font-extrabold text-[var(--color-ink)] mt-0.5">Backed by real work</div>
+            <div className="text-[12.5px] text-[var(--color-muted)] mt-0.5">Directly tied to step logs</div>
           </div>
         </div>
       </section>

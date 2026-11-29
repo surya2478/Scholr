@@ -167,32 +167,24 @@ export default function StudentExaminationsPage() {
 
   return (
     <div className="space-y-6">
-      {/* Header Banner */}
-      <div className="rounded-2xl border border-slate-800 bg-gradient-to-r from-[#0B1528] via-[#122240] to-[#1E3A8A] p-6 md:p-7 text-white shadow-md">
+      {/* Kinetic Studio Header */}
+      <section className="bento p-6 md:p-7">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div className="space-y-1.5">
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-500/20 text-blue-200 text-[11px] font-bold uppercase tracking-wider border border-blue-400/30">
-              <span>🏛️</span> Custom Mock Paper Builder · Timed Simulation
-            </div>
-            <h1 className="text-2xl md:text-3xl font-extrabold tracking-tight text-white">
-              Mock Examinations Hub
+            <Chip tone="brand">Timed mock paper builder</Chip>
+            <h1 className="text-[26px] md:text-[30px] font-extrabold tracking-tight text-[var(--color-ink)] leading-tight">
+              Mock exams
             </h1>
-            <p className="text-xs md:text-sm text-slate-300 font-medium max-w-2xl leading-relaxed">
-              Simulate formal examination conditions across Practice, Pre-Term, Term, Mid-Term, and Final Exams.
-              Select any chapters or topics across the syllabus to assemble a timed, verified paper with full Cambridge marking rubrics.
+            <p className="text-[15px] text-[var(--color-muted)] font-medium max-w-2xl leading-relaxed">
+              Sit timed mock papers across practice, pre-term, term, mid-term, and final exams. Pick any chapters or topics to assemble a timed paper marked against Cambridge mark schemes.
             </p>
           </div>
-          <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 shrink-0">
-            <div className="flex items-center gap-2.5 rounded-xl border border-white/15 bg-white/10 backdrop-blur-xs px-4 py-2.5">
-              <div className="text-xl">⏱️</div>
-              <div>
-                <div className="text-[10px] font-bold text-slate-300 uppercase tracking-wider">Exam Rules</div>
-                <div className="text-xs font-extrabold text-amber-300">Strict Timer · No AI Hints</div>
-              </div>
-            </div>
+          <div className="soft-box px-4 py-3 shrink-0">
+            <div className="text-[12px] font-bold text-[var(--color-muted)] uppercase tracking-wider">Exam rules</div>
+            <div className="text-[14px] font-extrabold text-[var(--color-ink)] mt-0.5">Strict timer · No hints</div>
           </div>
         </div>
-      </div>
+      </section>
 
       {error ? <ErrorNote error={error} /> : null}
 

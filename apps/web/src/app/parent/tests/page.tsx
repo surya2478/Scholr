@@ -123,33 +123,28 @@ export default function ParentTests() {
   const names = Object.fromEntries(subjects.map((s) => [s.subject_id, s.subject_name]));
   return (
     <div className="flex flex-col gap-6">
-      {/* Friendly banner */}
-      <section className="relative overflow-hidden rounded-3xl border border-purple-100 bg-gradient-to-r from-[#F5F3FF] via-[#FAF5FF] to-[#FFF9F2] p-6 shadow-sm">
+      {/* Kinetic Studio Guardian header */}
+      <section className="bento p-6 md:p-7">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
-          <div>
-            <div className="inline-flex items-center gap-2 rounded-full bg-white/90 px-3 py-1 text-xs font-bold text-purple-800 shadow-xs">
-              <span>📊</span> Research Validation & Tests
-            </div>
-            <h1 className="mt-2 text-2xl font-fun font-extrabold tracking-tight text-ink">
-              Formal Assessments & Study Efficacy
+          <div className="space-y-1.5">
+            <Chip tone="brand">Formal assessments</Chip>
+            <h1 className="text-[26px] md:text-[30px] font-extrabold tracking-tight text-[var(--color-ink)] leading-tight">
+              Tests &amp; retention tracking
             </h1>
-            <p className="mt-1 max-w-xl text-sm text-ink-2">
-              Review Cambridge past-paper test forms and track empirical learning gain calculations between baseline, immediate post-tests, and two-week retention.
+            <p className="max-w-xl text-[15px] text-[var(--color-muted)] font-medium">
+              Review Cambridge past-paper test forms and track learning gain between baseline, immediate post-tests, and two-week retention.
             </p>
           </div>
-          <div className="flex items-center gap-3 rounded-2xl border border-purple-200/60 bg-white/90 p-4 shadow-xs">
-            <div className="text-3xl">📐</div>
-            <div>
-              <div className="text-xs font-bold text-muted uppercase tracking-wider">Cambridge Standard</div>
-              <div className="font-fun text-sm font-bold text-ink">Mark Scheme Verified</div>
-              <div className="text-[11px] text-muted">Reserved past-paper forms</div>
-            </div>
+          <div className="soft-box p-4 shrink-0">
+            <div className="text-[12px] font-bold text-[var(--color-muted)] uppercase tracking-wider">Cambridge standard</div>
+            <div className="text-[15px] font-extrabold text-[var(--color-ink)] mt-0.5">Mark scheme verified</div>
+            <div className="text-[12.5px] text-[var(--color-muted)] mt-0.5">Reserved past-paper forms</div>
           </div>
         </div>
       </section>
 
       <Card
-        title="📝 Test Forms"
+        title="Test forms"
         subtitle="Formal test forms assembled from reserved Cambridge past-paper questions to measure genuine retention without prompt leakage."
       >
         {list.error ? <ErrorNote error={list.error} /> : null}

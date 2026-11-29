@@ -3,6 +3,7 @@
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { api } from "@/lib/api";
+import { Icon } from "./icons";
 
 type Choice = { subject_id: string; subject_name: string; objective_id: string | null; objective_code: string | null; label: string };
 type Route = {
@@ -14,7 +15,7 @@ type Route = {
   assessment_id: string | null;
 };
 
-// Top-bar "Ask" box: the Master Router decides where the question goes (ARCHITECTURE §7).
+// Top-bar search/ask input: the Master Router decides where the question goes (ARCHITECTURE §7).
 export function AskBox() {
   const router = useRouter();
   const [text, setText] = useState("");
@@ -56,31 +57,38 @@ export function AskBox() {
   }
 
   return (
-    <div className="relative w-full max-w-xl">
-      <form onSubmit={submit} className="flex h-9.5 items-center gap-2 rounded-xl border border-slate-200/90 bg-slate-50 pl-3.5 pr-1 shadow-2xs focus-within:border-blue-500">
+    <div className="relative w-full max-w-md">
+      <form
+        onSubmit={submit}
+        className="flex h-11 items-center gap-2 rounded-xl border border-[var(--color-line)] bg-[var(--color-tile)] px-3 focus-within:border-[var(--color-brand)] transition-colors"
+      >
+        <span className="text-sm" aria-hidden="true">🔍</span>
         <input
           value={text}
           onChange={(e) => setText(e.target.value)}
           maxLength={2000}
-          aria-label="Ask a question"
-          placeholder="Search a topic, ask the Tutor, or jump to a question…"
-          className="min-w-0 flex-1 bg-transparent text-xs font-medium text-slate-900 placeholder:text-slate-400 outline-none"
+          type="search"
+          aria-label="Find a topic or ask the Tutor"
+          placeholder="Search a topic or ask the Tutor…"
+          className="min-w-0 flex-1 bg-transparent text-[14.5px] font-medium text-[var(--color-ink)] placeholder:text-[var(--color-muted)] outline-none"
         />
-        <button
-          disabled={busy || !text.trim()}
-          className="h-7.5 rounded-lg bg-blue-600 hover:bg-blue-700 px-3 text-xs font-bold text-white disabled:opacity-40 cursor-pointer transition"
-        >
-          {busy ? "…" : "Ask"}
-        </button>
+        {text.trim() && (
+          <button
+            disabled={busy}
+            className="h-8 rounded-lg bg-[var(--color-brand)] px-3 text-xs font-bold text-[var(--color-on-brand)] disabled:opacity-40 cursor-pointer transition"
+          >
+            {busy ? "…" : "Go"}
+          </button>
+        )}
       </form>
       {choices.length > 0 && (
-        <div className="absolute left-0 right-0 top-11 z-20 flex flex-col gap-1 rounded-xl border border-slate-200 bg-white p-2 shadow-lg">
-          <p className="px-2 py-1 text-xs font-semibold text-slate-500">Select matching syllabus topic:</p>
+        <div className="absolute left-0 right-0 top-12 z-30 flex flex-col gap-1 rounded-2xl border border-[var(--color-line)] bg-[var(--color-surface)] p-2 shadow-xl">
+          <p className="px-2.5 py-1 text-xs font-bold text-[var(--color-muted)]">Choose a topic:</p>
           {choices.map((c) => (
             <button
               key={`${c.subject_id}${c.objective_id ?? ""}`}
               onClick={() => go({ intent: "explain", subject_id: c.subject_id, objective_id: c.objective_id }, text)}
-              className="rounded-lg px-2.5 py-2 text-left text-xs font-medium text-slate-800 hover:bg-blue-50 cursor-pointer"
+              className="rounded-xl px-3 py-2 text-left text-[14px] font-semibold text-[var(--color-ink)] hover:bg-[var(--color-brand-soft)] hover:text-[var(--color-brand)] cursor-pointer transition"
             >
               {c.label}
             </button>

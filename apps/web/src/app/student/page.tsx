@@ -7,6 +7,7 @@ import { useMe } from "@/components/AppShell";
 import { ClassCheckIn } from "@/components/ClassCheckIn";
 import { DayTimeline } from "@/components/DayTimeline";
 import { Icon, type IconName } from "@/components/icons";
+import { QuickRecall } from "@/components/learn/QuickRecall";
 import { SessionDoors } from "@/components/learn/SessionDoors";
 import { StreamSection } from "@/components/learn/Streams";
 import { SubjectLevels } from "@/components/SubjectLevels";
@@ -56,13 +57,16 @@ function nextAction(plan: Plan | null, daily: DailyPractice | null) {
   if (item) {
     return {
       kind: "plan" as const,
-      title: item.objective_statement ?? item.subject_name,
-      detail: `${item.subject_name} · ${item.reason}`,
+      title: [item.objective_code, item.objective_statement ?? item.subject_name].filter(Boolean).join(" "),
+      detail: item.reason,
+      subjectId: item.subject_id,
+      subject: item.subject_name,
+      objectiveId: item.objective_id,
       minutes: item.est_minutes,
       href: item.objective_id
         ? `/student/learn/topic/${item.objective_id}`
         : `/student/practice?subject=${item.subject_id}`,
-      cta: "Start this",
+      cta: "Start this lesson",
       primary: true,
     };
   }
@@ -101,6 +105,28 @@ function nextAction(plan: Plan | null, daily: DailyPractice | null) {
   };
 }
 
+/** "Sunday, 29 Nov" from the plan date. */
+function longDate(iso: string): string {
+  const d = new Date(iso);
+  return `${d.toLocaleDateString("en-GB", { weekday: "long" })}, ${d.toLocaleDateString("en-GB", { day: "numeric", month: "short" })}`;
+}
+
+/** Whole days from today to a due date: "today", "tomorrow", "in 4 days". */
+function inDays(iso: string): string {
+  const start = new Date();
+  start.setHours(0, 0, 0, 0);
+  const due = new Date(iso);
+  due.setHours(0, 0, 0, 0);
+  const n = Math.round((due.getTime() - start.getTime()) / 86_400_000);
+  return n <= 0 ? "today" : n === 1 ? "tomorrow" : `in ${n} days`;
+}
+
+/** "IGCSE Sociology" + "0495" -> "SOCIOLOGY 0495" for the hero chip. */
+function subjectChip(name: string, code: string | undefined): string {
+  const number = code?.match(/\d{4}/)?.[0];
+  return `${name.replace(/^IGCSE\s+/i, "")}${number ? ` ${number}` : ""}`.toUpperCase();
+}
+
 function WeekFact({ value, label }: { value: string; label: string }) {
   return (
     <div className="flex flex-col">
@@ -114,7 +140,7 @@ function QuickLink({ href, label, icon }: { href: string; label: string; icon: I
   return (
     <Link
       href={href}
-      className="flex items-center gap-2 rounded-xl border border-line-soft bg-white px-3 py-2 text-xs font-semibold text-ink-2 transition hover:border-brand hover:text-brand"
+      className="flex items-center gap-2 rounded-xl border border-[var(--color-line)] bg-[var(--color-surface)] px-3 py-2 text-xs font-bold text-[var(--color-ink-2)] transition hover:border-[var(--color-brand)] hover:text-[var(--color-brand)]"
     >
       <Icon name={icon} className="h-4 w-4" />
       {label}
@@ -140,37 +166,54 @@ export default function StudentHome() {
   const wins = progress.data?.recent_wins ?? [];
   const next = nextAction(plan.data ?? null, daily.data ?? null);
   const soon = (upcoming.data ?? []).slice(0, 2);
+  const nextSubjectId = "subjectId" in next ? next.subjectId : null;
+  const nextSubject = "subject" in next ? next.subject : null;
+  const nextCode = (streams.data ?? [])
+    .flatMap((st) => st.subjects)
+    .find((sub) => sub.id === nextSubjectId)?.syllabus_code ?? undefined;
+  // "Boosted for Thursday's test": only when a real school test in the same subject is coming up.
+  const boostedBy = nextSubjectId ? (upcoming.data ?? []).find((u) => u.subject_id === nextSubjectId) : undefined;
+  const recallObjective =
+    ("objectiveId" in next ? next.objectiveId : null) ??
+    daily.data?.doors.find((d) => d.key === "deep")?.objective_id ??
+    null;
+  const solvedShare =
+    week && week.attempts_evaluated > 0 ? Math.round((100 * week.answers_without_help) / week.attempts_evaluated) : null;
 
   return (
     <div className="space-y-7">
       {/* ---- Who, and what today is ------------------------------------------------------------------ */}
-      <header className="flex flex-wrap items-end justify-between gap-2">
+      <header className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <h1 className="text-2xl md:text-3xl font-fun font-bold tracking-tight text-ink">
+          <h1 className="text-[28px] md:text-[34px] font-black tracking-tight leading-tight text-[var(--color-ink)]">
             {greeting()}
             {first ? `, ${first}` : ""}.
           </h1>
-          <p className="mt-0.5 text-sm font-medium text-muted">
-            {plan.data ? shortDate(plan.data.plan_date) : "Today"}
+          <p className="mt-1 text-[15px] font-medium text-[var(--color-muted)]">
+            {plan.data ? longDate(plan.data.plan_date) : "Today"}
             {plan.data && plan.data.planned_minutes > 0 ? ` · ${minutes(plan.data.planned_minutes)} planned` : ""}
           </p>
         </div>
-        <div className="flex flex-wrap items-center gap-3">
+        <div className="flex flex-wrap items-center gap-2">
           {soon.length > 0 && (
-            <p className="text-xs font-medium text-muted">
-              Coming up: <span className="font-bold text-ink-2">{soon[0].title}</span>
-              {soon.length > 1 ? ` and ${soon.length - 1} more` : ""} ·{" "}
-              <Link href="/student/tests" className="font-bold text-brand hover:underline">
-                see all
-              </Link>
-            </p>
+            <Link
+              href="/student/tests"
+              className="chip"
+              style={{ background: "var(--color-warn-soft)", color: "var(--color-warn)", padding: "8px 12px" }}
+            >
+              <span aria-hidden="true">📅</span>
+              <span>
+                {soon[0].title} · {inDays(soon[0].due_at)}
+                {soon.length > 1 ? ` +${soon.length - 1}` : ""}
+              </span>
+            </Link>
           )}
           <button
             type="button"
             onClick={() => setAddTestOpen(true)}
-            className="rounded-xl border border-line bg-white px-3 py-1.5 text-xs font-bold text-ink-2 hover:border-brand hover:text-brand transition cursor-pointer"
+            className="inline-flex min-h-[44px] items-center gap-2 rounded-[14px] border border-[var(--color-line)] bg-[var(--color-tile)] px-4 text-[14px] font-bold text-[var(--color-brand)] hover:opacity-90 transition cursor-pointer"
           >
-            + Add school test
+            <span>+ Add school test</span>
           </button>
         </div>
       </header>
@@ -183,89 +226,175 @@ export default function StudentHome() {
       />
 
       {/* ---- 1. What should I do today, and why does it matter? --------------------------------------- */}
-      <section className="rounded-3xl border border-line bg-white p-6 shadow-xs md:p-7">
-        <div className="flex flex-wrap items-start justify-between gap-3">
-          <div className="min-w-0 flex-1">
-            <span className="text-[11px] font-bold uppercase tracking-wider text-brand">
-              {next.kind === "plan" || next.kind === "set" ? "Do this next" : "Today"}
-            </span>
-            <h2 className="mt-1 text-xl font-fun font-bold leading-snug text-ink md:text-2xl">{next.title}</h2>
-            <p className="mt-1 text-sm font-medium text-muted">{next.detail}</p>
-          </div>
-          {next.minutes > 0 && (
-            <span className="rounded-xl border border-brand-soft bg-brand-soft px-3 py-1.5 text-xs font-bold text-brand">
-              about {next.minutes} min
+      <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
+      <section
+        className={`lg:col-span-8 rounded-[26px] p-6 md:p-7 flex flex-col justify-between gap-5 ${
+          next.primary ? "text-white shadow-lg" : "bento"
+        }`}
+        style={
+          next.primary
+            ? { background: "linear-gradient(135deg, #4338CA 0%, #5B4BFF 55%, #7C3AED 100%)" }
+            : undefined
+        }
+      >
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <span
+            className="chip"
+            style={
+              next.primary
+                ? { background: "rgba(255,255,255,0.16)", color: "#fff", borderColor: "rgba(255,255,255,0.25)" }
+                : { background: "var(--color-brand-soft)", color: "var(--color-brand)", borderColor: "transparent" }
+            }
+          >
+            {next.kind === "plan" || next.kind === "set" ? "DO THIS NEXT" : "TODAY"}
+            {nextSubject ? ` · ${subjectChip(nextSubject, nextCode)}` : ""}
+            {next.minutes > 0 ? ` · ~${next.minutes} MIN` : ""}
+          </span>
+          {next.primary && boostedBy && (
+            <span className="text-[13px] font-semibold text-indigo-100">
+              Boosted for {new Date(boostedBy.due_at).toLocaleDateString("en-GB", { weekday: "long" })}&apos;s test
             </span>
           )}
         </div>
 
+        <div className="space-y-2">
+          <h2
+            className={`text-[26px] md:text-[32px] font-black tracking-tight leading-tight ${
+              next.primary ? "text-white" : "text-[var(--color-ink)]"
+            }`}
+          >
+            {next.title}
+          </h2>
+          <p
+            className={`text-[16px] leading-relaxed max-w-2xl ${
+              next.primary ? "text-indigo-100" : "text-[var(--color-ink-2)]"
+            }`}
+          >
+            {next.detail}
+          </p>
+        </div>
+
         {plan.error ? <ErrorNote error={plan.error} /> : null}
 
-        <div className="mt-5 flex flex-wrap items-center gap-2.5">
+        <div className="flex flex-wrap items-center gap-3">
           {next.primary ? (
             <Link
               href={next.href}
-              className="inline-flex h-11 items-center rounded-xl bg-brand px-5 text-sm font-bold text-white shadow-sm transition hover:bg-brand-strong"
+              className="inline-flex min-h-[50px] items-center gap-2 rounded-[14px] bg-white px-5 text-[15.5px] font-bold text-[#3730A3] shadow-sm transition hover:opacity-95"
             >
-              {next.cta} →
+              <span>{next.cta} →</span>
             </Link>
           ) : next.cta ? (
-            <Link href={next.href} className="text-sm font-semibold text-brand hover:underline">
-              {next.cta} →
+            <Link
+              href={next.href}
+              className="inline-flex items-center gap-1.5 text-[15px] font-bold text-[var(--color-brand)] hover:underline"
+            >
+              <span>{next.cta}</span>
+              <Icon name="arrow" className="h-4 w-4" />
             </Link>
           ) : null}
           <Link
             href="/student/homework"
-            className="inline-flex h-11 items-center gap-2 rounded-xl border border-line bg-white px-4 text-sm font-semibold text-ink-2 transition hover:border-brand hover:text-brand"
+            className={`inline-flex min-h-[44px] items-center gap-2 rounded-[14px] px-4 text-[14.5px] font-bold transition ${
+              next.primary
+                ? "border border-white/30 bg-white/15 text-white hover:bg-white/20"
+                : "border border-[var(--color-line)] bg-[var(--color-tile)] text-[var(--color-ink)] hover:opacity-90"
+            }`}
           >
-            <Icon name="notes" className="h-4 w-4" />
-            Photograph my homework
+            <span aria-hidden="true">📸</span>
+            <span>Photograph my homework</span>
           </Link>
           <Link
             href="/student/tutor"
-            className="inline-flex h-11 items-center gap-2 rounded-xl border border-line bg-white px-4 text-sm font-semibold text-ink-2 transition hover:border-brand hover:text-brand"
+            className={`inline-flex min-h-[44px] items-center gap-2 rounded-[14px] px-4 text-[14.5px] font-bold transition ${
+              next.primary
+                ? "border border-white/30 bg-white/15 text-white hover:bg-white/20"
+                : "border border-[var(--color-line)] bg-[var(--color-tile)] text-[var(--color-ink)] hover:opacity-90"
+            }`}
           >
-            <Icon name="tutor" className="h-4 w-4" />
-            Ask the Tutor
+            <span aria-hidden="true">🤖</span>
+            <span>Ask the Tutor</span>
           </Link>
         </div>
       </section>
+      <div className="lg:col-span-4">
+        <QuickRecall objectiveId={recallObjective} />
+      </div>
+      </div>
 
       {/* ---- How much time have you got? (the three doors, F2) ---------------------------------------- */}
       <SessionDoors doors={daily.data?.doors ?? []} />
 
-      <div className="grid gap-6 xl:grid-cols-[minmax(0,1fr)_340px]">
-        <div className="flex flex-col gap-6">
-          {/* ---- 2. What am I struggling with? ------------------------------------------------------- */}
-          <Card
-            title="Worth your attention"
-            subtitle="Mistakes you have not cleared, and topics going quiet."
-            action={{ href: "/student/mistakes", label: "All mistakes" }}
-          >
-            {progress.error ? <ErrorNote error={progress.error} /> : null}
-            {progress.data && focus.length === 0 && (
-              <Empty>Nothing is nagging right now — no open mistakes, nothing overdue for revision.</Empty>
-            )}
-            <ul className="flex flex-col gap-2">
-              {focus.slice(0, 5).map((f, i) => (
-                <li key={i}>
-                  <Link
-                    href={f.objective_id ? `/student/learn/topic/${f.objective_id}` : "/student/mistakes"}
-                    className="flex items-start gap-2.5 rounded-xl border border-line-soft bg-tile p-3 transition hover:border-brand"
-                  >
-                    <Chip tone={f.kind === "mistake" ? "warn" : "brand"}>
-                      {f.kind === "mistake" ? "Mistake" : "Revision"}
-                    </Chip>
-                    <span className="pt-0.5 text-xs font-medium text-ink-2">
-                      {f.objective_code ? <b className="font-bold text-ink">{f.objective_code} </b> : null}
+      {/* ---- 2. What am I struggling with? · How was my week? ----------------------------------------- */}
+      <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
+        <section className="bento lg:col-span-7 space-y-3 p-5">
+          <div className="flex items-center justify-between">
+            <h3 className="text-[17px] font-extrabold text-[var(--color-ink)]">Worth your attention</h3>
+            <Link href="/student/mistakes" className="text-[14px] font-bold text-[var(--color-brand)] hover:underline">
+              All mistakes →
+            </Link>
+          </div>
+          {progress.error ? <ErrorNote error={progress.error} /> : null}
+          {progress.data && focus.length === 0 && (
+            <Empty>Nothing is nagging right now — no open mistakes, nothing overdue for revision.</Empty>
+          )}
+          <ul className="space-y-2">
+            {focus.slice(0, 5).map((f, i) => (
+              <li key={i}>
+                <Link
+                  href={f.objective_id ? `/student/learn/topic/${f.objective_id}` : "/student/mistakes"}
+                  className="soft-box flex items-center justify-between gap-3 rounded-xl p-3 text-[14px] transition hover:border-[var(--color-brand)]"
+                >
+                  <span className="flex min-w-0 items-center gap-2.5">
+                    <Chip tone={f.kind === "mistake" ? "warn" : "brand"}>{f.kind === "mistake" ? "Mistake" : "Revision"}</Chip>
+                    <span className="min-w-0 text-[var(--color-ink)]">
+                      {f.objective_code ? <b className="font-bold">{f.objective_code} </b> : null}
                       {f.label}
                     </span>
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </Card>
+                  </span>
+                  <span className="flex-none font-bold text-[var(--color-brand)]">{f.kind === "mistake" ? "Fix →" : "Review →"}</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
 
+        <section className="bento lg:col-span-5 space-y-3 p-5">
+          <div className="flex items-center justify-between">
+            <h3 className="text-[17px] font-extrabold text-[var(--color-ink)]">This Week</h3>
+            <Link href="/student/progress" className="text-[14px] font-bold text-[var(--color-brand)] hover:underline">
+              Full analytics →
+            </Link>
+          </div>
+          {week ? (
+            <>
+              <div className="grid grid-cols-2 gap-3">
+                <div className="soft-box rounded-xl p-3.5">
+                  <div className="font-mono text-[26px] font-black" style={{ color: "var(--color-good)" }}>
+                    {week.attempts_evaluated}
+                  </div>
+                  <div className="text-[13px] text-[var(--color-muted)]">Marked answers</div>
+                </div>
+                <div className="soft-box rounded-xl p-3.5">
+                  <div className="font-mono text-[26px] font-black text-[var(--color-brand)]">
+                    {solvedShare === null ? "—" : `${solvedShare}%`}
+                  </div>
+                  <div className="text-[13px] text-[var(--color-muted)]">Solved unaided</div>
+                </div>
+              </div>
+              <p className="text-[12.5px] text-[var(--color-muted)]">
+                {week.active_days} of 7 days studied · {minutes(week.study_minutes)} answering · {week.mistakes_fixed} mistake
+                {week.mistakes_fixed === 1 ? "" : "s"} cleared. A rest day is a rest day.
+              </p>
+            </>
+          ) : (
+            <Empty>Your week will fill in as you work.</Empty>
+          )}
+        </section>
+      </div>
+
+      <div className="grid grid-cols-1 gap-6 xl:grid-cols-[minmax(0,1fr)_340px]">
+        <div className="flex min-w-0 flex-col gap-6">
           {/* ---- What did class cover today? (F4, improvement 7) -------------------------------------- */}
           <ClassCheckIn />
 
@@ -295,27 +424,6 @@ export default function StudentHome() {
 
         {/* ---- 5. How am I progressing? -------------------------------------------------------------- */}
         <aside className="flex flex-col gap-6">
-          <Card title="Your week" subtitle={week ? `Since ${shortDate(week.since)}` : undefined}>
-            {week ? (
-              <>
-                <div className="grid grid-cols-2 gap-4">
-                  <WeekFact value={`${week.active_days} of 7`} label="days you studied" />
-                  <WeekFact value={minutes(week.study_minutes)} label="spent answering" />
-                  <WeekFact
-                    value={week.attempts_evaluated > 0 ? `${week.answers_without_help}/${week.attempts_evaluated}` : "—"}
-                    label="solved without help"
-                  />
-                  <WeekFact value={`${week.mistakes_fixed}`} label="mistakes cleared" />
-                </div>
-                <p className="text-[11px] font-medium text-faint">
-                  A rest day is a rest day. Nothing here is a streak to keep up.
-                </p>
-              </>
-            ) : (
-              <Empty>Your week will fill in as you work.</Empty>
-            )}
-          </Card>
-
           <Card title="Topics secure" subtitle="Counted from questions you have answered — never from reading alone.">
             {subjects.length === 0 && <Empty>Your subjects will appear here.</Empty>}
             <div className="flex flex-col gap-4">

@@ -1,21 +1,13 @@
 import Link from "next/link";
+import { Icon } from "./icons";
 
 const CARD_TONES = {
-  default: "bg-white border border-slate-200/90 shadow-xs hover:shadow-md",
-  orange: "bg-white border border-blue-200/90 shadow-xs hover:shadow-md",
-  emerald: "bg-white border border-emerald-200/90 shadow-xs hover:shadow-md",
-  blue: "bg-white border border-blue-200/90 shadow-xs hover:shadow-md",
-  amber: "bg-white border border-slate-200/90 shadow-xs hover:shadow-md",
-  purple: "bg-white border border-indigo-200/90 shadow-xs hover:shadow-md",
-} as const;
-
-const ACCENT_DOT = {
-  default: "bg-blue-600",
-  orange: "bg-blue-600",
-  emerald: "bg-emerald-500",
-  blue: "bg-blue-600",
-  amber: "bg-amber-500",
-  purple: "bg-indigo-600",
+  default: "bento",
+  orange: "bento",
+  emerald: "bento",
+  blue: "bento",
+  amber: "bento",
+  purple: "bento",
 } as const;
 
 export function Card({
@@ -34,25 +26,26 @@ export function Card({
   className?: string;
 }) {
   return (
-    <section className={`rounded-2xl p-5 md:p-6 transition-all flex flex-col gap-4 ${CARD_TONES[tone]} ${className}`}>
+    <section className={`p-5 md:p-6 flex flex-col gap-4 ${CARD_TONES[tone]} ${className}`}>
       {(title || action) && (
-        <div className="flex items-start justify-between gap-3 border-b border-slate-100 pb-3">
+        <div className="flex flex-wrap items-start justify-between gap-3 border-b border-[var(--color-line)] pb-3.5">
           <div className="flex flex-col gap-0.5">
             {title && (
-              <div className="flex items-center gap-2">
-                <span className={`h-2 w-2 rounded-full ${ACCENT_DOT[tone]}`} />
-                <h2 className="text-base md:text-lg font-extrabold text-slate-900 tracking-tight">{title}</h2>
-              </div>
+              <h2 className="text-[17px] md:text-[19px] font-extrabold text-[var(--color-ink)] tracking-tight">
+                {title}
+              </h2>
             )}
-            {subtitle && <p className="text-xs text-slate-500 font-medium pl-4">{subtitle}</p>}
+            {subtitle && (
+              <p className="text-[13.5px] text-[var(--color-muted)] font-medium leading-snug">{subtitle}</p>
+            )}
           </div>
           {action && (
             <Link
               href={action.href}
-              className="ml-auto inline-flex items-center gap-1 text-xs font-bold text-blue-600 hover:text-blue-700 bg-blue-50 hover:bg-blue-100 px-3 py-1.5 rounded-xl border border-blue-200 transition-all"
+              className="ml-auto inline-flex items-center gap-1.5 text-[14px] font-bold text-[var(--color-brand)] hover:underline"
             >
               <span>{action.label}</span>
-              <span>→</span>
+              <Icon name="arrow" className="h-4 w-4" />
             </Link>
           )}
         </div>
@@ -66,7 +59,6 @@ export function Stat({
   label,
   value,
   hint,
-  icon,
 }: {
   label: string;
   value: string;
@@ -74,40 +66,38 @@ export function Stat({
   icon?: string;
 }) {
   return (
-    <div className="flex min-h-[76px] flex-col justify-center gap-1 rounded-2xl bg-white border border-slate-200/90 p-4 shadow-2xs hover:border-blue-300 transition-colors">
-      <div className="flex items-center justify-between">
-        <span className="font-mono text-[11px] font-bold uppercase tracking-wider text-slate-400">{label}</span>
-        {icon && <span className="text-base">{icon}</span>}
-      </div>
-      <span className="font-mono text-lg font-extrabold text-slate-900">{value}</span>
-      {hint && <span className="text-[11px] text-slate-500 font-medium">{hint}</span>}
+    <div className="flex min-h-[86px] flex-col justify-center gap-1 rounded-2xl bg-[var(--color-tile)] border border-[var(--color-line)] p-4">
+      <span className="text-[13px] font-semibold text-[var(--color-muted)]">{label}</span>
+      <span className="font-mono text-[24px] font-bold text-[var(--color-ink)] leading-tight">{value}</span>
+      {hint && <span className="text-[12.5px] text-[var(--color-muted)] font-medium">{hint}</span>}
     </div>
   );
 }
 
 const TONES = {
-  good: "bg-emerald-50 text-emerald-800 border-emerald-200",
-  warn: "bg-amber-50 text-amber-900 border-amber-300",
-  brand: "bg-blue-50 text-blue-800 border-blue-200",
-  alert: "bg-rose-50 text-rose-800 border-rose-200",
-  neutral: "bg-slate-100 text-slate-700 border-slate-200",
+  good: "bg-[var(--color-good-soft)] text-[var(--color-good)] border-transparent",
+  warn: "bg-[var(--color-warn-soft)] text-[var(--color-warn)] border-transparent",
+  brand: "bg-[var(--color-brand-soft)] text-[var(--color-brand)] border-transparent",
+  pink: "bg-[var(--color-pink-soft)] text-[var(--color-pink)] border-transparent",
+  alert: "bg-[var(--color-alert-soft)] text-[var(--color-alert)] border-transparent",
+  neutral: "bg-[var(--color-tile)] text-[var(--color-ink-2)] border-[var(--color-line)]",
 } as const;
 
 export function Chip({ tone = "neutral", children }: { tone?: keyof typeof TONES; children: React.ReactNode }) {
-  return <span className={`chip ${TONES[tone]} shadow-2xs`}>{children}</span>;
+  return <span className={`chip ${TONES[tone]}`}>{children}</span>;
 }
 
 export function LevelBar({ level }: { level: number }) {
   return (
-    <div className="flex w-28 gap-1 items-center" aria-hidden>
+    <div className="flex w-28 gap-1 items-center" aria-hidden="true">
       {[1, 2, 3, 4, 5].map((n) => (
         <div
           key={n}
-          className={`h-2 flex-1 rounded-full transition-all ${
-            n <= level
-              ? "bg-gradient-to-r from-blue-600 to-emerald-500 shadow-xs"
-              : "bg-slate-200"
-          }`}
+          className="h-2.5 flex-1 rounded-full transition-all"
+          style={{
+            background: n <= level ? "var(--color-good)" : "var(--color-tile)",
+            border: n <= level ? "none" : "1px solid var(--color-line)",
+          }}
         />
       ))}
     </div>
@@ -116,9 +106,8 @@ export function LevelBar({ level }: { level: number }) {
 
 export function Empty({ children }: { children: React.ReactNode }) {
   return (
-    <div className="rounded-2xl border border-dashed border-slate-300 bg-slate-50/70 px-5 py-7 text-center">
-      <div className="text-xl mb-1.5 select-none">📊</div>
-      <p className="text-sm font-medium text-slate-600">{children}</p>
+    <div className="rounded-2xl border border-dashed border-[var(--color-line)] bg-[var(--color-tile)] px-5 py-7 text-center">
+      <p className="text-[15px] font-medium text-[var(--color-muted)]">{children}</p>
     </div>
   );
 }
@@ -126,9 +115,9 @@ export function Empty({ children }: { children: React.ReactNode }) {
 export function ErrorNote({ error }: { error: unknown }) {
   const message = error instanceof Error ? error.message : "Something went wrong.";
   return (
-    <div className="rounded-2xl border border-rose-200 bg-rose-50/90 p-4 text-sm text-rose-800 flex items-start gap-2.5">
-      <span className="text-lg leading-none">⚠️</span>
-      <div className="flex-1 font-medium">{message}</div>
+    <div className="rounded-2xl border border-[var(--color-alert)]/30 bg-[var(--color-alert-soft)] p-4 text-[14.5px] text-[var(--color-alert)] flex items-start gap-2.5">
+      <Icon name="mistakes" className="h-5 w-5 mt-0.5" />
+      <div className="flex-1 font-semibold">{message}</div>
     </div>
   );
 }
@@ -141,19 +130,16 @@ export function Button({
   variant?: "primary" | "secondary" | "ghost" | "emerald";
 }) {
   const styles = {
-    primary:
-      "bg-gradient-to-r from-[#1E40AF] to-[#2563EB] hover:from-[#1E3A8A] hover:to-[#1D4ED8] text-white shadow-sm shadow-blue-600/20 font-bold disabled:opacity-50",
+    primary: "btn-tactile disabled:opacity-50",
     secondary:
-      "border border-slate-300 bg-white text-slate-800 hover:bg-slate-50 hover:border-slate-400 font-semibold shadow-2xs disabled:opacity-50",
-    ghost:
-      "text-blue-600 hover:bg-blue-50 font-semibold disabled:opacity-50",
-    emerald:
-      "bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white shadow-sm shadow-emerald-600/20 font-bold disabled:opacity-50",
+      "bg-[var(--color-tile)] border border-[var(--color-line)] text-[var(--color-ink)] hover:opacity-90 disabled:opacity-50",
+    ghost: "text-[var(--color-brand)] hover:bg-[var(--color-brand-soft)] disabled:opacity-50",
+    emerald: "btn-tactile-mint disabled:opacity-50",
   }[variant];
   return (
     <button
       {...props}
-      className={`inline-flex h-10 items-center justify-center gap-2 rounded-xl px-4 text-xs md:text-sm transition-all cursor-pointer select-none ${styles} ${props.className ?? ""}`}
+      className={`inline-flex min-h-[44px] items-center justify-center gap-2 rounded-[14px] px-[18px] text-[14.5px] font-bold transition-all cursor-pointer select-none ${styles} ${props.className ?? ""}`}
     >
       {children}
     </button>

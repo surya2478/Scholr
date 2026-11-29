@@ -84,16 +84,16 @@ export function ActiveRecallDeck({ lesson }: { lesson: Lesson }) {
     >
       <div className="space-y-4">
         {/* Mode Switcher */}
-        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-emerald-100 pb-3">
-          <div className="flex flex-wrap items-center gap-1.5 rounded-2xl bg-emerald-100/70 p-1">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--color-line)] pb-3">
+          <div className="flex flex-wrap items-center gap-1.5 rounded-2xl bg-[var(--color-tile)] p-1 border border-[var(--color-line)]">
             {hasTerms && (
               <button
                 type="button"
                 onClick={() => setTab("flashcards")}
-                className={`rounded-xl px-3.5 py-1.5 text-xs font-fun font-bold transition cursor-pointer ${
+                className={`rounded-xl px-3.5 py-1.5 text-xs font-extrabold transition cursor-pointer ${
                   tab === "flashcards"
-                    ? "bg-white text-emerald-950 shadow-2xs"
-                    : "text-emerald-800 hover:text-emerald-950"
+                    ? "bg-[var(--color-brand)] text-white shadow-2xs"
+                    : "text-[var(--color-ink-2)] hover:text-[var(--color-ink)]"
                 }`}
               >
                 🃏 Term Flashcards ({masteredTerms.size}/{terms.length})
@@ -103,10 +103,10 @@ export function ActiveRecallDeck({ lesson }: { lesson: Lesson }) {
               <button
                 type="button"
                 onClick={() => setTab("try-example")}
-                className={`rounded-xl px-3.5 py-1.5 text-xs font-fun font-bold transition cursor-pointer ${
+                className={`rounded-xl px-3.5 py-1.5 text-xs font-extrabold transition cursor-pointer ${
                   tab === "try-example"
-                    ? "bg-white text-emerald-950 shadow-2xs"
-                    : "text-emerald-800 hover:text-emerald-950"
+                    ? "bg-[var(--color-brand)] text-white shadow-2xs"
+                    : "text-[var(--color-ink-2)] hover:text-[var(--color-ink)]"
                 }`}
               >
                 ⚡ Beat the Worked Example ({examples.length})
@@ -116,10 +116,10 @@ export function ActiveRecallDeck({ lesson }: { lesson: Lesson }) {
               <button
                 type="button"
                 onClick={() => setTab("exam-points")}
-                className={`rounded-xl px-3.5 py-1.5 text-xs font-fun font-bold transition cursor-pointer ${
+                className={`rounded-xl px-3.5 py-1.5 text-xs font-extrabold transition cursor-pointer ${
                   tab === "exam-points"
-                    ? "bg-white text-emerald-950 shadow-2xs"
-                    : "text-emerald-800 hover:text-emerald-950"
+                    ? "bg-[var(--color-brand)] text-white shadow-2xs"
+                    : "text-[var(--color-ink-2)] hover:text-[var(--color-ink)]"
                 }`}
               >
                 🎯 Mark-Scheme Drill ({examAnswers.length})
@@ -128,15 +128,18 @@ export function ActiveRecallDeck({ lesson }: { lesson: Lesson }) {
           </div>
 
           {tab === "flashcards" && terms.length > 0 && (
-            <span className="text-xs font-semibold text-emerald-800">
-              Card {cardIndex + 1} of {terms.length}
+            <span
+              className="rounded-full px-3 py-1 text-xs font-extrabold uppercase"
+              style={{ background: "var(--color-pink-soft)", color: "var(--color-pink)" }}
+            >
+              CARD {cardIndex + 1} OF {terms.length}
             </span>
           )}
         </div>
 
         {/* TAB 1: FLASHCARDS */}
         {tab === "flashcards" && currentTerm && (
-          <div className="space-y-3">
+          <div className="space-y-4">
             <div
               onClick={() => setFlipped((f) => !f)}
               role="button"
@@ -147,37 +150,37 @@ export function ActiveRecallDeck({ lesson }: { lesson: Lesson }) {
                   setFlipped((f) => !f);
                 }
               }}
-              className={`group relative flex min-h-[160px] cursor-pointer flex-col items-center justify-center rounded-2xl border-2 p-6 text-center transition-all select-none ${
-                flipped
-                  ? "border-emerald-300 bg-gradient-to-br from-emerald-50/90 via-white to-teal-50/70 shadow-sm"
-                  : "border-slate-200 bg-white hover:border-emerald-300 shadow-2xs"
-              }`}
+              className="group relative flex min-h-[190px] cursor-pointer flex-col items-center justify-center rounded-2xl border-2 border-dashed p-8 text-center transition-all select-none"
+              style={{
+                background: flipped ? "var(--color-good-soft)" : "var(--color-tile)",
+                borderColor: flipped ? "var(--color-good)" : "var(--color-brand)",
+              }}
             >
               <div className="absolute top-3 left-3 flex items-center gap-1.5">
-                <Chip tone={flipped ? "good" : "neutral"}>
+                <Chip tone={flipped ? "good" : "pink"}>
                   {flipped ? "Cambridge Definition" : "Key Term"}
                 </Chip>
-                {masteredTerms.has(cardIndex) && <Chip tone="good">✓ Mastered</Chip>}
+                {masteredTerms.has(cardIndex) && <Chip tone="good">✓ Got it</Chip>}
               </div>
-              <span className="absolute top-3 right-3 text-[11px] font-semibold text-slate-400 group-hover:text-emerald-700">
+              <span className="absolute top-3 right-3 text-[11px] font-mono font-semibold text-[var(--color-muted)]">
                 {flipped ? "Tap to show term ↺" : "Tap to flip ↻"}
               </span>
 
               {!flipped ? (
                 <div className="space-y-2 py-4">
-                  <div className="text-lg md:text-xl font-fun font-bold text-slate-900">
+                  <div className="text-2xl font-black text-[var(--color-ink)]">
                     <MathText text={currentTerm.term} />
                   </div>
-                  <p className="text-xs text-slate-500">
+                  <p className="text-xs text-[var(--color-muted)]">
                     Recall the exact definition in your head, then tap to verify.
                   </p>
                 </div>
               ) : (
                 <div className="space-y-2 py-4 max-w-xl">
-                  <div className="text-xs font-bold uppercase tracking-wider text-emerald-700">
+                  <div className="text-xs font-extrabold uppercase tracking-wider text-[var(--color-good)]">
                     <MathText text={currentTerm.term} />
                   </div>
-                  <div className="text-sm md:text-base font-medium text-slate-800 leading-relaxed">
+                  <div className="text-base font-semibold text-[var(--color-ink)] leading-relaxed">
                     <MathText text={currentTerm.meaning} />
                   </div>
                 </div>
@@ -212,7 +215,7 @@ export function ActiveRecallDeck({ lesson }: { lesson: Lesson }) {
                 </Button>
               </div>
 
-              <div className="flex items-center gap-2">
+              <div className="flex items-center gap-2.5">
                 <button
                   type="button"
                   onClick={() => {
@@ -222,9 +225,9 @@ export function ActiveRecallDeck({ lesson }: { lesson: Lesson }) {
                     setFlipped(false);
                     if (cardIndex < terms.length - 1) setCardIndex(cardIndex + 1);
                   }}
-                  className="rounded-xl border border-slate-200 bg-amber-50 px-3 py-1.5 text-xs font-fun font-bold text-amber-800 hover:bg-amber-100 cursor-pointer"
+                  className="rounded-xl border border-[var(--color-line)] bg-[var(--color-tile)] px-4 py-2 text-xs font-bold text-[var(--color-ink)] hover:border-[var(--color-brand)] cursor-pointer transition"
                 >
-                  ↻ Review again
+                  Review again
                 </button>
                 <button
                   type="button"
@@ -235,9 +238,9 @@ export function ActiveRecallDeck({ lesson }: { lesson: Lesson }) {
                     setFlipped(false);
                     if (cardIndex < terms.length - 1) setCardIndex(cardIndex + 1);
                   }}
-                  className="rounded-xl bg-emerald-600 px-3.5 py-1.5 text-xs font-fun font-bold text-white shadow-2xs hover:bg-emerald-700 cursor-pointer"
+                  className="btn-tactile-mint rounded-xl px-5 py-2 text-xs font-extrabold cursor-pointer"
                 >
-                  ✓ Got it
+                  Got it ✓
                 </button>
               </div>
             </div>

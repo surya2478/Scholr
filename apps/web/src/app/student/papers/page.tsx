@@ -139,25 +139,23 @@ export default function TimedPapers() {
 
   return (
     <div className="space-y-6">
-      {/* Header */}
-      <div className="rounded-3xl bg-gradient-to-r from-[#0B1528] via-[#13294B] to-[#1E3A8A] p-6 md:p-8 text-white shadow-xl">
+      {/* Kinetic Studio Header */}
+      <section className="bento p-6 md:p-7">
         <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-          <div className="space-y-2">
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 text-emerald-300 font-mono text-xs font-bold border border-white/15">
-              <span>⏱️</span> OFFICIAL CAMBRIDGE CIE PAST-PAPER ARCHIVE
-            </span>
-            <h1 className="text-2xl md:text-3xl font-extrabold text-white tracking-tight">
-              Timed Past-Paper Sittings
+          <div className="space-y-1.5">
+            <Chip tone="brand">Cambridge past papers</Chip>
+            <h1 className="text-[26px] md:text-[30px] font-extrabold text-[var(--color-ink)] tracking-tight leading-tight">
+              Past papers
             </h1>
-            <p className="text-xs md:text-sm text-slate-300 font-medium max-w-2xl leading-relaxed">
-              Sit complete Cambridge IGCSE past papers under strict exam clock conditions with real section choices and post-submission rubric marking.
+            <p className="text-[15px] text-[var(--color-muted)] font-medium max-w-2xl leading-relaxed">
+              Sit complete Cambridge IGCSE past papers under real exam clock conditions with section choices and post-submission mark-scheme feedback.
             </p>
           </div>
-          <div className="h-14 w-14 rounded-2xl bg-white/10 border border-white/15 flex items-center justify-center font-mono text-lg font-extrabold text-emerald-300 flex-none">
+          <div className="h-14 w-14 rounded-2xl bg-[var(--color-brand-soft)] border border-[var(--color-brand)]/20 flex items-center justify-center font-mono text-[17px] font-extrabold text-[var(--color-brand)] flex-none">
             CIE
           </div>
         </div>
-      </div>
+      </section>
 
       {/* Subject Filter Tabs */}
       <div className="flex flex-wrap gap-2">
@@ -168,15 +166,11 @@ export default function TimedPapers() {
               key={subject.id}
               type="button"
               onClick={() => setSubjectId(subject.id)}
-              className={`rounded-xl border px-4 py-2 text-xs font-bold transition cursor-pointer ${
-                active
-                  ? "border-blue-600 bg-blue-600 text-white shadow-2xs"
-                  : "border-slate-200 bg-white text-slate-700 hover:bg-slate-50"
-              }`}
+              className={`topic-part cursor-pointer ${active ? "active" : ""}`}
             >
               <span>{subject.name}</span>
               {subject.syllabus_code && (
-                <span className={`ml-2 font-mono text-[11px] ${active ? "text-blue-100" : "text-slate-400"}`}>
+                <span className={`font-mono text-[12px] ${active ? "text-white/80" : "text-[var(--color-muted)]"}`}>
                   ({subject.syllabus_code})
                 </span>
               )}

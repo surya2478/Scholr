@@ -26,54 +26,55 @@ export default function AssessmentReportPage() {
   return (
     <div className="space-y-6">
       {/* Top Banner */}
-      <div className="rounded-3xl border-2 border-indigo-200 bg-gradient-to-br from-indigo-50 via-[#F3F4FF] to-blue-50 p-6 md:p-8 shadow-sm">
+      <section className="bento p-6">
         <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-          <div className="space-y-1">
+          <div className="space-y-1.5">
             <Link
               href={`/student/tests/${id}`}
-              className="inline-flex items-center gap-1 text-xs font-fun font-bold text-indigo-600 hover:text-indigo-700 bg-white/90 border border-indigo-200 px-3 py-1 rounded-xl mb-2"
+              className="inline-flex items-center gap-1 text-xs font-bold text-[var(--color-brand)] hover:underline"
             >
               ← Back to Test Questions
             </Link>
-            <h1 className="text-2xl md:text-3xl font-fun font-bold text-slate-900">
-              {r.title} — Detailed Performance Analysis 📊
+            <h1 className="text-2xl md:text-3xl font-black text-[var(--color-ink)]">
+              {r.title} — Performance Analysis 📊
             </h1>
-            <p className="text-xs md:text-sm text-slate-600 font-medium">
+            <p className="text-xs md:text-sm text-[var(--color-muted)] font-medium">
               Your marks, your pacing and where the time went. No grade is shown: Cambridge sets new grade boundaries for every paper in every series.
             </p>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2.5">
+          <div className="flex flex-wrap items-center gap-2.5 shrink-0">
             <Link
               href="/student/mistakes"
-              className="px-4 py-2 rounded-2xl font-fun font-bold text-xs bg-rose-600 hover:bg-rose-700 text-white shadow-xs"
+              className="inline-flex min-h-[40px] items-center rounded-xl px-4 py-2 font-extrabold text-xs transition hover:opacity-90"
+              style={{ background: "var(--color-alert-soft)", color: "var(--color-alert)" }}
             >
-              🛠️ Fix open mistakes now →
+              🛠️ Fix open mistakes →
             </Link>
             <Link
               href={`/student/tutor?prompt=I just finished ${encodeURIComponent(r.title)} and scored ${r.total_marks_awarded}/${r.total_marks_available}. Can we do a quick strategic debrief on where I spent too much time?`}
-              className="px-4 py-2 rounded-2xl font-fun font-bold text-xs bg-indigo-600 hover:bg-indigo-700 text-white shadow-xs"
+              className="btn-tactile inline-flex min-h-[40px] items-center rounded-xl px-4 py-2 font-extrabold text-xs"
             >
-              🎓 Post-Mock Debrief with Tutor
+              🎓 Debrief with Tutor
             </Link>
           </div>
         </div>
-      </div>
+      </section>
 
       {/* 1. Marks, pacing and time sinks */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-        <div className="p-5 rounded-3xl bg-white border-2 border-emerald-200 shadow-2xs space-y-1">
-          <span className="text-xs font-medium text-slate-500 block">Total Score</span>
-          <div className="text-2xl md:text-3xl font-fun font-bold text-emerald-700">
-            {r.total_marks_awarded} <span className="text-sm font-normal text-slate-400">/ {r.total_marks_available}</span>
+        <div className="bento p-5 space-y-1">
+          <span className="text-xs font-semibold text-[var(--color-muted)] block">Total Score</span>
+          <div className="font-mono text-2xl md:text-3xl font-black" style={{ color: "var(--color-good)" }}>
+            {r.total_marks_awarded} <span className="text-sm font-normal text-[var(--color-muted)]">/ {r.total_marks_available}</span>
           </div>
-          <span className="text-xs font-bold text-emerald-800">{r.score_percentage}% awarded</span>
+          <span className="text-xs font-bold" style={{ color: "var(--color-good)" }}>{r.score_percentage}% awarded</span>
         </div>
 
-        <div className="p-5 rounded-3xl bg-white border-2 border-slate-200 shadow-2xs space-y-1">
-          <span className="text-xs font-medium text-slate-500 block">Pacing &amp; Speed</span>
-          <div className="text-2xl md:text-3xl font-fun font-bold text-amber-800">
-            {r.pacing.avg_time_per_mark_s}s <span className="text-xs font-normal text-slate-400">/ mark</span>
+        <div className="bento p-5 space-y-1">
+          <span className="text-xs font-semibold text-[var(--color-muted)] block">Pacing &amp; Speed</span>
+          <div className="font-mono text-2xl md:text-3xl font-black" style={{ color: "var(--color-warn)" }}>
+            {r.pacing.avg_time_per_mark_s}s <span className="text-xs font-normal text-[var(--color-muted)]">/ mark</span>
           </div>
           <span className={`inline-block px-2 py-0.5 rounded-full text-[10px] font-bold border ${paceColor}`}>
             {r.pacing.target_pace_s_per_mark === null
@@ -82,12 +83,12 @@ export default function AssessmentReportPage() {
           </span>
         </div>
 
-        <div className="p-5 rounded-3xl bg-white border-2 border-purple-200 shadow-2xs space-y-1">
-          <span className="text-xs font-medium text-slate-500 block">Time Sinks Detected</span>
-          <div className="text-2xl md:text-3xl font-fun font-bold text-purple-800">
+        <div className="bento p-5 space-y-1">
+          <span className="text-xs font-semibold text-[var(--color-muted)] block">Time Sinks Detected</span>
+          <div className="font-mono text-2xl md:text-3xl font-black text-[var(--color-brand)]">
             {r.time_sinks.length}
           </div>
-          <span className="text-[11px] text-purple-700 font-medium">Questions with high time penalty</span>
+          <span className="text-[11px] text-[var(--color-muted)] font-medium">Questions with high time penalty</span>
         </div>
       </div>
 

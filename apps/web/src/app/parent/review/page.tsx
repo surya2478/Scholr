@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { MathText } from "@/components/MathText";
-import { Button, Card, Empty, ErrorNote } from "@/components/ui";
+import { Button, Card, Chip, Empty, ErrorNote } from "@/components/ui";
 import { api, type ReviewItem } from "@/lib/api";
 import { useApi } from "@/lib/useApi";
 import { useLinkedStudent } from "@/lib/useStudent";
@@ -109,24 +109,22 @@ export default function ReviewPage() {
 
   return (
     <div className="space-y-6">
-      <div className="rounded-3xl border-2 border-slate-200 bg-gradient-to-br from-slate-50 via-white to-blue-50/50 p-6 md:p-8 shadow-sm">
-        <div className="space-y-1">
-          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-50 text-blue-800 text-xs font-fun font-bold border border-blue-200">
-            <span>✏️</span> Family Quality Assurance
-          </span>
-          <h1 className="text-2xl md:text-3xl font-fun font-bold text-slate-900">
-            Review Question Marks
+      <section className="bento p-6 md:p-7">
+        <div className="space-y-1.5">
+          <Chip tone="brand">Parent quality check</Chip>
+          <h1 className="text-[26px] md:text-[30px] font-extrabold tracking-tight text-[var(--color-ink)] leading-tight">
+            Check marks
           </h1>
-          <p className="text-xs md:text-sm text-slate-600 font-medium max-w-2xl">
-            When the AI marker detects ambiguous handwriting, photo uploads, or low-confidence rubric matching, it asks for a parent check. Overriding sets a permanent human mark.
+          <p className="text-[15px] text-[var(--color-muted)] font-medium max-w-2xl">
+            When handwriting, photo uploads, or rubric matching need a second pair of eyes, they appear here for your confirmation. Saving sets a permanent human mark.
           </p>
         </div>
-      </div>
+      </section>
 
       {list.error ? <ErrorNote error={list.error} /> : null}
       {list.data?.length === 0 && (
         <Card title="Review Queue">
-          <Empty>All set! No question evaluations are waiting for review right now. 🌟</Empty>
+          <Empty>All set! No question evaluations are waiting for review right now.</Empty>
         </Card>
       )}
 

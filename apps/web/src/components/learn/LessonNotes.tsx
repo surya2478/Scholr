@@ -300,53 +300,61 @@ function SectionNotes({
     <div
       id={`lesson-section-${number - 1}`}
       data-section-index={number - 1}
-      className={`scroll-mt-28 flex flex-col gap-3 rounded-2xl border p-4 md:p-5 transition-colors duration-300 ${
-        active ? "border-blue-400 bg-blue-50/40" : "border-slate-200 bg-white"
-      }`}
+      className="bento scroll-mt-28 flex flex-col gap-3.5 p-5 md:p-6 transition-colors duration-300"
+      style={active ? { borderColor: "var(--color-brand)" } : undefined}
     >
       <div className="flex items-start justify-between gap-3">
         <div className="flex items-center gap-2.5">
           <span
-            className={`flex h-7 w-7 flex-none items-center justify-center rounded-lg text-xs font-bold ${
-              read ? "bg-emerald-600 text-white" : "bg-slate-100 text-slate-700"
-            }`}
+            className="flex h-7 w-7 flex-none items-center justify-center rounded-lg font-mono text-xs font-extrabold"
+            style={
+              read
+                ? { background: "var(--color-good)", color: "#fff" }
+                : { background: "var(--color-tile)", color: "var(--color-ink-2)" }
+            }
           >
             {read ? "✓" : number}
           </span>
-          <h3 className="text-base md:text-lg font-bold text-slate-900">{section.heading}</h3>
+          <h3 className="text-lg md:text-xl font-black tracking-tight text-[var(--color-ink)]">{section.heading}</h3>
         </div>
         <button
           type="button"
           onClick={onToggleRead}
-          className={`flex-none rounded-lg px-2.5 py-1 text-[11px] font-bold transition cursor-pointer ${
+          className="flex-none rounded-lg px-3 py-1 text-xs font-bold transition cursor-pointer"
+          style={
             read
-              ? "bg-emerald-50 text-emerald-800 border border-emerald-200"
-              : "bg-slate-100 text-slate-600 hover:bg-slate-200"
-          }`}
+              ? { background: "var(--color-good-soft)", color: "var(--color-good)" }
+              : { background: "var(--color-tile)", color: "var(--color-ink-2)" }
+          }
         >
           {read ? "Read ✓" : "Mark as read"}
         </button>
       </div>
 
-      <div className="flex flex-col gap-3 max-w-prose">
+      <div className="flex flex-col gap-3.5 max-w-prose lesson-prose">
         {definition && (
-          <div className="rounded-xl border-l-4 border-blue-600 bg-blue-50/80 px-3.5 py-2.5 text-sm text-slate-900">
-            <span className="mr-1.5 inline-block rounded bg-blue-100 px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wide text-blue-800">
-              Definition
-            </span>
+          <div
+            className="rounded-xl border-l-4 px-4 py-3.5 text-[var(--color-ink)]"
+            style={{ background: "var(--color-brand-soft)", borderLeftColor: "var(--color-brand)" }}
+          >
+            <strong className="mr-1.5" style={{ color: "var(--color-brand)" }}>
+              📘 Definition:
+            </strong>
             <MathText text={definition} className="inline font-semibold" />
           </div>
         )}
 
         {section.formula_notes && (
-          <div className="rounded-xl border border-sky-200 bg-sky-50/80 p-3 text-sm">
-            <div className="mb-1 text-[11px] font-bold uppercase tracking-wide text-sky-900">📐 Formula &amp; conditions</div>
-            <MathText text={section.formula_notes} className="leading-relaxed text-slate-800" />
+          <div className="soft-box rounded-xl p-3.5 text-[15.5px]">
+            <div className="mb-1 text-[12px] font-bold uppercase tracking-wider text-[var(--color-brand)]">
+              Formula &amp; conditions
+            </div>
+            <MathText text={section.formula_notes} className="leading-relaxed text-[var(--color-ink-2)]" />
           </div>
         )}
 
         {bullets.length > 0 ? (
-          <ul className="ml-5 list-disc space-y-2 text-[15px] leading-relaxed text-slate-800 marker:text-blue-600">
+          <ul className="ml-5 list-disc space-y-2 text-[var(--color-ink-2)] marker:text-[var(--color-brand)]">
             {bullets.map((p, i) => (
               <li key={i}>
                 <MathText text={p} />
@@ -354,20 +362,28 @@ function SectionNotes({
             ))}
           </ul>
         ) : (
-          <MathText text={section.body} className="text-[15px] leading-relaxed text-slate-800" />
+          <MathText text={section.body} className="text-[var(--color-ink-2)]" />
         )}
 
-        {section.mental_model && (
-          <div className="rounded-xl border border-purple-200 bg-purple-50/70 px-3.5 py-2.5 text-sm">
-            <span className="mr-1.5 text-[11px] font-bold uppercase tracking-wide text-purple-900">🧠 Think of it like</span>
-            <MathText text={section.mental_model} className="inline text-slate-800" />
-          </div>
-        )}
+        {(section.mental_model || section.exam_tip) && (
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-[15px] leading-relaxed">
+            {section.mental_model && (
+              <div className="rounded-xl p-4" style={{ background: "var(--color-pink-soft)" }}>
+                <strong className="block text-[12.5px] uppercase tracking-wider mb-1" style={{ color: "var(--color-pink)" }}>
+                  Think of it like
+                </strong>
+                <MathText text={section.mental_model} className="text-[var(--color-ink)]" />
+              </div>
+            )}
 
-        {section.exam_tip && (
-          <div className="rounded-xl border border-amber-300 bg-amber-50 px-3.5 py-2.5 text-sm">
-            <span className="mr-1.5 text-[11px] font-bold uppercase tracking-wide text-amber-900">⚠️ Exam tip</span>
-            <MathText text={section.exam_tip} className="inline text-slate-800" />
+            {section.exam_tip && (
+              <div className="rounded-xl p-4" style={{ background: "var(--color-warn-soft)" }}>
+                <strong className="block text-[12.5px] uppercase tracking-wider mb-1" style={{ color: "var(--color-warn)" }}>
+                  Exam tip
+                </strong>
+                <MathText text={section.exam_tip} className="text-[var(--color-ink)]" />
+              </div>
+            )}
           </div>
         )}
       </div>

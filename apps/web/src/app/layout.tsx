@@ -16,7 +16,7 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#0B1528",
+  themeColor: "#5B4BFF",
   viewportFit: "cover",
 };
 
@@ -31,7 +31,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
         />
       </head>
-      <body className="min-h-screen font-sans antialiased selection:bg-blue-600 selection:text-white">
+      <body className="min-h-screen font-sans antialiased selection:bg-[var(--color-brand)] selection:text-white">
         <Providers>{children}</Providers>
       </body>
     </html>

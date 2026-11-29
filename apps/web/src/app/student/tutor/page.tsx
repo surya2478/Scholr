@@ -4,8 +4,9 @@ import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { useMe } from "@/components/AppShell";
+import { Icon } from "@/components/icons";
 import { MathText } from "@/components/MathText";
-import { Button, Card, ErrorNote } from "@/components/ui";
+import { Button, Card, Chip, ErrorNote } from "@/components/ui";
 import { api } from "@/lib/api";
 import { getToken } from "@/lib/session";
 import { useApi } from "@/lib/useApi";
@@ -205,67 +206,57 @@ export default function Tutor() {
           </Link>
         </div>
       )}
-      {/* Tutor header */}
-      <div className="rounded-2xl border border-slate-800 bg-gradient-to-r from-[#0B1528] via-[#122240] to-[#1E3A8A] p-6 md:p-7 text-white shadow-md">
-        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-          <div className="flex items-center gap-4">
-            <div className="h-13 w-13 rounded-2xl bg-blue-500/20 border border-blue-400/30 flex items-center justify-center text-3xl shadow-xs select-none shrink-0">
-              🤖
-            </div>
-            <div>
-              <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-blue-500/20 text-blue-200 text-[10px] font-bold uppercase tracking-wider border border-blue-400/30 mb-1">
-                <span>⚡</span> Grounded in your own textbooks
-              </div>
-              <h1 className="text-xl md:text-2xl font-extrabold tracking-tight text-white">
-                Tutor
-              </h1>
-              <p className="text-xs text-slate-300 font-medium">
-                Grounded in your official Cambridge IGCSE coursebooks with step-by-step guidance and citations.
-              </p>
-            </div>
+      {/* Kinetic Studio Tutor Header (Mockup §6) */}
+      <section className="bento p-5 flex flex-wrap items-center justify-between gap-3">
+        <div className="flex items-center gap-3">
+          <div
+            className="h-11 w-11 rounded-2xl flex items-center justify-center text-2xl shrink-0"
+            style={{ background: "var(--color-brand-soft)" }}
+            aria-hidden="true"
+          >
+            🤖
           </div>
-
-          <div className="flex items-center gap-2.5 w-full sm:w-auto">
-            <select
-              value={subjectId}
-              disabled={Boolean(sessionId)}
-              onChange={(e) => setSubjectId(e.target.value)}
-              className="h-10 flex-1 sm:flex-none rounded-xl border border-white/20 bg-white/10 px-3.5 text-xs font-bold text-white outline-none focus:border-blue-400"
-            >
-              <option value="" className="text-slate-900">Choose a subject…</option>
-              {subjects.map((s) => (
-                <option key={s.subject_id} value={s.subject_id} className="text-slate-900">
-                  {s.subject_name}
-                </option>
-              ))}
-            </select>
-            {sessionId && (
-              <Button variant="secondary" onClick={end}>
-                New session ↺
-              </Button>
-            )}
+          <div>
+            <h1 className="text-xl font-black tracking-tight text-[var(--color-ink)]">Scholr Tutor</h1>
+            <p className="text-xs text-[var(--color-muted)] font-medium">
+              Textbook-grounded Socratic coaching with exact page citations
+            </p>
           </div>
         </div>
-      </div>
+
+        <div className="flex items-center gap-2 w-full sm:w-auto">
+          <select
+            value={subjectId}
+            disabled={Boolean(sessionId)}
+            onChange={(e) => setSubjectId(e.target.value)}
+            className="h-10 flex-1 sm:flex-none rounded-xl border border-[var(--color-line)] bg-[var(--color-tile)] px-3 text-xs font-bold text-[var(--color-ink)] outline-none focus:border-[var(--color-brand)]"
+          >
+            <option value="">Choose a subject…</option>
+            {subjects.map((s) => (
+              <option key={s.subject_id} value={s.subject_id}>
+                {s.subject_name}
+              </option>
+            ))}
+          </select>
+          {sessionId && (
+            <Button variant="secondary" onClick={end}>
+              New session
+            </Button>
+          )}
+        </div>
+      </section>
 
       {/* Chat Stream Card */}
-      <div className="rounded-2xl border border-slate-200/90 bg-white p-5 md:p-6 shadow-xs flex flex-col gap-4 min-h-[480px]">
-        <div className="flex-1 flex flex-col gap-4 overflow-y-auto pr-1">
+      <div className="bento p-5 md:p-6 flex flex-col gap-4 min-h-[460px]">
+        <div className="flex-1 flex flex-col gap-3.5 overflow-y-auto pr-1">
           {log.length === 0 && (
-            <div className="my-auto py-8 text-center space-y-4 max-w-xl mx-auto">
-              <div className="mx-auto h-12 w-12 rounded-2xl bg-blue-50 border border-blue-200 flex items-center justify-center text-2xl select-none">
-                🤖
-              </div>
-              <div className="space-y-1">
-                <h3 className="text-base font-extrabold text-slate-900">
-                  What concept, derivation, or exam question are we solving?
-                </h3>
-                <p className="text-xs text-slate-500 font-medium leading-relaxed">
-                  Ask for a structured summary, step-by-step mathematical working, or Cambridge mark-scheme breakdown. Every answer cites the exact textbook page.
-                </p>
-              </div>
+            <div className="soft-box rounded-2xl p-4 md:p-5 max-w-2xl space-y-3">
+              <div className="text-[11px] font-extrabold text-[var(--color-brand)]">🤖 Tutor</div>
+              <p className="text-sm font-medium text-[var(--color-ink)] leading-relaxed">
+                What concept or exam question are we working through? Try a quick starter below or type your own question.
+              </p>
               {subjectId && (
-                <div className="pt-2 flex flex-wrap justify-center gap-2">
+                <div className="flex flex-wrap gap-2">
                   {[
                     "Summarise the key definitions and examiner traps for this topic in 5 bullet points.",
                     "Walk me through completing the square step-by-step and explain how to find the turning point.",
@@ -276,7 +267,7 @@ export default function Tutor() {
                       key={sample}
                       type="button"
                       onClick={() => setText(sample)}
-                      className="text-xs font-semibold text-blue-800 bg-blue-50/80 hover:bg-blue-100/80 border border-blue-200 rounded-xl px-3.5 py-2 transition-all cursor-pointer text-left"
+                      className="rounded-xl border border-[var(--color-line)] bg-[var(--color-surface)] px-3 py-1.5 text-xs font-bold text-[var(--color-brand)] hover:border-[var(--color-brand)] transition cursor-pointer text-left"
                     >
                       “{sample}”
                     </button>
@@ -290,20 +281,18 @@ export default function Tutor() {
             entry.role === "you" ? (
               <div
                 key={i}
-                className="self-end max-w-[85%] rounded-3xl rounded-tr-xs bg-gradient-to-r from-blue-600 to-indigo-600 px-4 py-3 text-sm font-medium text-white shadow-md shadow-blue-600/20"
+                className="self-end max-w-[85%] rounded-2xl px-4 py-2.5 text-sm font-semibold text-white shadow-xs"
+                style={{ background: "var(--color-brand)" }}
               >
                 {entry.text}
               </div>
             ) : (
               <div
                 key={i}
-                className="self-start max-w-[90%] rounded-3xl rounded-tl-xs border-2 border-slate-200 bg-white p-4 md:p-5 text-sm text-slate-900 shadow-2xs space-y-2.5"
+                className="soft-box self-start max-w-[90%] rounded-2xl p-4 text-sm text-[var(--color-ink)] space-y-2.5"
               >
-                <div className="flex items-center gap-2 pb-2 border-b border-slate-100">
-                  <span className="text-lg">🦉</span>
-                  <span className="text-xs font-fun font-bold text-blue-600">
-                    Scholr Tutor
-                  </span>
+                <div className="text-[11px] font-extrabold text-[var(--color-brand)]">
+                  🤖 Tutor
                 </div>
 
                 <div className="leading-relaxed">
@@ -311,8 +300,11 @@ export default function Tutor() {
                 </div>
 
                 {entry.turn?.check_question && (
-                  <div className="mt-2 rounded-2xl bg-amber-50 border border-slate-200 p-3 text-xs font-medium text-slate-800">
-                    <span className="font-fun font-bold text-blue-700 block mb-1">
+                  <div
+                    className="mt-2 rounded-xl border border-[var(--color-line)] p-3 text-xs font-medium text-[var(--color-ink)]"
+                    style={{ background: "var(--color-warn-soft)" }}
+                  >
+                    <span className="font-extrabold block mb-1" style={{ color: "var(--color-warn)" }}>
                       Check your understanding:
                     </span>
                     <MathText text={entry.turn.check_question} />
@@ -320,16 +312,20 @@ export default function Tutor() {
                 )}
 
                 {/* Grounding & Citations */}
-                <div className="mt-2 flex flex-wrap items-center gap-2 pt-2 border-t border-slate-100 text-[11px] text-slate-500 font-medium">
+                <div className="mt-2 flex flex-wrap items-center gap-2 pt-2 border-t border-[var(--color-line)] text-[11px] font-bold">
                   {entry.turn?.reply.retrieval_state && (
-                    <span className="bg-emerald-50 text-emerald-800 border border-emerald-200 px-2.5 py-0.5 rounded-full font-bold">
+                    <span
+                      className="px-2.5 py-0.5 rounded-md"
+                      style={{ background: "var(--color-good-soft)", color: "var(--color-good)" }}
+                    >
                       {GROUNDING[entry.turn.reply.retrieval_state] ?? entry.turn.reply.retrieval_state}
                     </span>
                   )}
                   {entry.turn?.reply.citations.map((c, j) => (
                     <span
                       key={j}
-                      className="bg-amber-50 text-amber-900 border border-slate-200 px-2.5 py-0.5 rounded-full"
+                      className="px-2.5 py-0.5 rounded-md"
+                      style={{ background: "var(--color-good-soft)", color: "var(--color-good)" }}
                     >
                       📖 {c.source_title}
                       {c.printed_page ? ` p.${c.printed_page}` : ""}
@@ -341,38 +337,41 @@ export default function Tutor() {
           )}
 
           {busy && (
-            <div className="self-start flex items-center gap-2 bg-amber-50 border border-slate-200 px-4 py-2.5 rounded-2xl text-xs text-amber-900 font-medium animate-pulse">
-              <span>🦉</span>
-              <span>Thinking & checking Cambridge textbooks…</span>
+            <div
+              className="self-start flex items-center gap-2 px-4 py-2.5 rounded-2xl text-xs font-bold animate-pulse"
+              style={{ background: "var(--color-brand-soft)", color: "var(--color-brand)" }}
+            >
+              <span>🤖</span>
+              <span>Checking your coursebooks…</span>
             </div>
           )}
         </div>
 
         {/* Input Form */}
-        <form onSubmit={send} className="flex items-center gap-2.5 pt-3 border-t border-slate-100">
+        <form onSubmit={send} className="flex items-center gap-2 pt-3 border-t border-[var(--color-line)]">
           <input
             value={text}
             onChange={(e) => setText(e.target.value)}
             maxLength={2000}
-            className="h-12 min-w-0 flex-1 rounded-2xl border-2 border-slate-200 bg-white px-4 text-sm font-normal text-slate-900 outline-none focus:border-blue-500 placeholder:text-slate-400"
+            className="h-11 min-w-0 flex-1 rounded-xl border border-[var(--color-line)] bg-[var(--color-tile)] px-3.5 text-sm font-normal text-[var(--color-ink)] outline-none focus:border-[var(--color-brand)] placeholder:text-[var(--color-muted)]"
             placeholder={
               voice === "recording"
                 ? "🎙 Recording… tap ■ when you've finished"
                 : voice === "transcribing"
                 ? "Writing down what you said…"
                 : subjectId
-                ? "Ask a question about this topic…"
-                : "Choose a subject first to unlock study buddy"
+                ? "Ask a question about this subject…"
+                : "Choose a subject first to ask the Tutor"
             }
           />
           <button
             type="button"
             onClick={() => void toggleVoice()}
             disabled={voice === "transcribing" || !subjectId}
-            className={`flex h-12 w-12 items-center justify-center rounded-2xl border-2 transition disabled:opacity-50 ${
+            className={`flex h-11 w-11 items-center justify-center rounded-xl border transition disabled:opacity-50 cursor-pointer ${
               voice === "recording"
-                ? "border-rose-400 bg-rose-50 text-rose-600 animate-pulse"
-                : "border-slate-200 bg-white text-slate-600 hover:bg-amber-50 hover:text-amber-800"
+                ? "border-[var(--color-alert)] bg-[var(--color-alert-soft)] text-[var(--color-alert)] animate-pulse"
+                : "border-[var(--color-line)] bg-[var(--color-tile)] text-[var(--color-ink-2)] hover:border-[var(--color-brand)]"
             }`}
             title={voice === "recording" ? "Stop recording" : "Ask with your voice"}
             aria-label={voice === "recording" ? "Stop recording" : "Ask with your voice"}

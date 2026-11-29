@@ -17,13 +17,20 @@ const weekLabel = (iso: string) => new Date(`${iso}T12:00:00`).toLocaleDateStrin
 
 function Tile({ question, value, unit, note, tone = "muted" }: { question: string; value: string; unit?: string; note?: string; tone?: "good" | "muted" }) {
   return (
-    <div className="flex min-h-[96px] flex-col gap-1 rounded-2xl bg-white border border-slate-200/90 p-4 shadow-2xs hover:border-blue-400 transition-colors">
-      <span className="text-xs font-semibold text-slate-500">{question}</span>
-      <span className="flex items-baseline gap-1.5 my-0.5">
-        <span className="text-2xl font-fun font-bold leading-tight text-slate-900">{value}</span>
-        {unit && <span className="text-xs font-semibold text-slate-600">{unit}</span>}
+    <div className="soft-box flex min-h-[104px] min-w-0 flex-col gap-1 rounded-2xl p-3.5 overflow-hidden">
+      <span className="text-[12.5px] font-semibold text-[var(--color-muted)] leading-snug">{question}</span>
+      <span className="flex flex-wrap items-baseline gap-x-1.5 gap-y-0.5 my-0.5 min-w-0">
+        <span className="font-mono text-[24px] font-black leading-tight text-[var(--color-ink)]">{value}</span>
+        {unit && <span className="text-[12.5px] font-semibold text-[var(--color-ink-2)] leading-tight">{unit}</span>}
       </span>
-      {note && <span className={`mt-auto text-[11px] font-bold ${tone === "good" ? "text-emerald-700" : "text-slate-400"}`}>{note}</span>}
+      {note && (
+        <span
+          className="mt-auto text-[12px] font-bold leading-snug"
+          style={{ color: tone === "good" ? "var(--color-good)" : "var(--color-muted)" }}
+        >
+          {note}
+        </span>
+      )}
     </div>
   );
 }
@@ -111,29 +118,27 @@ export default function ParentOverview() {
 
   return (
     <div className="space-y-6">
-      {/* Guardian Executive Overview Header */}
-      <div className="rounded-3xl bg-gradient-to-r from-[#0B1528] via-[#13294B] to-[#1E3A8A] p-6 md:p-8 text-white shadow-xl">
+      {/* Guardian Overview Header — Kinetic Studio Full */}
+      <div className="bento p-6 md:p-7">
         <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-5">
-          <div className="space-y-2">
-            <div className="inline-flex items-center gap-2 rounded-full bg-white/10 border border-white/15 px-3 py-1 font-mono text-xs font-bold text-emerald-300">
-              <span>PARENT OVERVIEW</span>
-              <span>·</span>
-              <span>CAMBRIDGE CIE &amp; IIT FOUNDATION</span>
-            </div>
-            <h1 className="text-2xl md:text-3xl font-extrabold text-white tracking-tight">
-              {first}&apos;s Academic Standing &amp; Weekly Digest
+          <div className="space-y-1.5">
+            <span className="chip" style={{ background: "var(--color-brand-soft)", color: "var(--color-brand)", borderColor: "transparent" }}>
+              🏠 Parent overview
+            </span>
+            <h1 className="text-2xl md:text-3xl font-black text-[var(--color-ink)] tracking-tight leading-tight">
+              {first}&apos;s weekly progress
             </h1>
-            <p className="text-xs md:text-sm text-slate-300 font-medium max-w-2xl leading-relaxed">
-              Syllabus mastery, independent problem-solving, workload balance and learning notes.
+            <p className="text-sm text-[var(--color-muted)] font-medium max-w-2xl leading-relaxed">
+              Topics secure, independent problem-solving, workload balance, and weekly notes — all from marked work.
             </p>
           </div>
 
           <button
+            type="button"
             onClick={shareWhatsApp}
-            className="px-4 py-2.5 bg-emerald-500 hover:bg-emerald-400 text-slate-950 rounded-xl font-extrabold text-xs shadow-lg shadow-emerald-500/20 flex items-center gap-2 transition cursor-pointer flex-none"
+            className="btn-tactile inline-flex min-h-[44px] items-center gap-2 rounded-[14px] px-4 text-xs font-extrabold cursor-pointer flex-none"
           >
-            <span>💬</span>
-            <span>Share Weekly Digest on WhatsApp</span>
+            <span>💬 Share weekly update</span>
           </button>
         </div>
       </div>
@@ -215,12 +220,12 @@ export default function ParentOverview() {
                 <div className="text-xs font-bold text-good">Going well</div>
                 {o.summary.recent_wins.length === 0 && <p className="text-xs text-muted">No new wins yet this week.</p>}
                 {o.summary.recent_wins.map((w) => (
-                  <div key={w.objective_code} className="flex items-center gap-2 rounded-xl border border-line-soft px-3 py-2 text-xs">
+                  <div key={w.objective_code} className="soft-box flex items-center gap-2 rounded-xl px-3 py-2.5 text-xs">
                     <span className="min-w-0 flex-1">
-                      <span className="block truncate font-semibold text-ink">{w.objective_statement}</span>
-                      <span className="block text-[11px] text-muted">{w.objective_code} · reached this week</span>
+                      <span className="block truncate font-bold text-[var(--color-ink)]">{w.objective_statement}</span>
+                      <span className="block text-[11px] text-[var(--color-muted)]">{w.objective_code} · reached this week</span>
                     </span>
-                    <Chip tone="brand">{w.level_name}</Chip>
+                    <Chip tone="good">{w.level_name}</Chip>
                   </div>
                 ))}
               </div>
@@ -228,10 +233,10 @@ export default function ParentOverview() {
                 <div className="text-xs font-bold text-warn">Needs support</div>
                 {o.summary.focus.length === 0 && <p className="text-xs text-muted">Nothing flagged.</p>}
                 {o.summary.focus.map((f, i) => (
-                  <div key={i} className="flex items-center gap-2 rounded-xl border border-line-soft px-3 py-2 text-xs">
+                  <div key={i} className="soft-box flex items-center gap-2 rounded-xl px-3 py-2.5 text-xs">
                     <span className="min-w-0 flex-1">
-                      <span className="block truncate font-semibold text-ink">{f.label}</span>
-                      <span className="block text-[11px] text-muted">
+                      <span className="block truncate font-bold text-[var(--color-ink)]">{f.label}</span>
+                      <span className="block text-[11px] text-[var(--color-muted)]">
                         {f.objective_code ? `${f.objective_code} · ` : ""}
                         {f.kind === "mistake" ? "Same mistake more than once" : "Not practised for a while"}
                       </span>

@@ -168,67 +168,65 @@ export default function TodaysHomeworkPage() {
 
   return (
     <div className="space-y-6">
-      {/* Header Banner */}
-      <div className="rounded-2xl border border-slate-800 bg-gradient-to-r from-[#0B1528] via-[#122240] to-[#1E3A8A] p-6 md:p-7 text-white shadow-md">
+      {/* Kinetic Studio Header */}
+      <section className="bento p-6 md:p-7">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div className="space-y-1.5">
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-500/20 text-blue-200 text-[11px] font-bold uppercase tracking-wider border border-blue-400/30">
-              <span>⚡</span> Daily Execution · Spaced Retrieval &amp; Topic Drills
-            </span>
-            <h1 className="text-2xl md:text-3xl font-extrabold tracking-tight text-white">
-              Daily Action Set &amp; Topic Drill Builder
+            <Chip tone="brand">Daily practice &amp; drills</Chip>
+            <h1 className="text-[26px] md:text-[30px] font-extrabold tracking-tight text-[var(--color-ink)] leading-tight">
+              Daily questions
             </h1>
-            <p className="text-xs md:text-sm text-slate-300 font-medium max-w-2xl leading-relaxed">
-              Complete today&apos;s scheduled question set from your study plan, or build a custom 12-question drill across any syllabus objectives.
+            <p className="text-[15px] text-[var(--color-muted)] font-medium max-w-2xl leading-relaxed">
+              Work through today&apos;s scheduled questions from your plan, or pick topics below for a custom drill.
             </p>
           </div>
           <Link
             href="/student/practice"
-            className="self-start md:self-center inline-flex items-center gap-1.5 rounded-xl border border-white/20 bg-white/10 hover:bg-white/15 px-3.5 py-2 text-xs font-bold text-white transition"
+            className="self-start md:self-center inline-flex items-center gap-1.5 rounded-xl border border-[var(--color-line)] bg-[var(--color-tile)] hover:border-[var(--color-brand)] px-4 min-h-[44px] text-[13.5px] font-bold text-[var(--color-ink)] transition"
           >
-            🎯 Open Question Bank &amp; Past-Paper Lab →
+            Open question bank →
           </Link>
         </div>
 
-        <div className="mt-5 grid grid-cols-1 md:grid-cols-2 gap-3 pt-4 border-t border-white/15">
-          <div className="rounded-xl border border-white/15 bg-white/10 backdrop-blur-xs p-3.5">
+        <div className="mt-5 grid grid-cols-1 md:grid-cols-2 gap-3 pt-4 border-t border-[var(--color-line-soft)]">
+          <div className="soft-box p-4">
             <div className="flex items-center justify-between gap-2">
-              <span className="text-xs font-bold text-white">Active Question Practice Today</span>
-              <span className="rounded-full bg-blue-500/30 border border-blue-300/30 px-2.5 py-0.5 text-[11px] font-mono font-bold text-blue-100">
+              <span className="text-[13.5px] font-bold text-[var(--color-ink)]">Active question practice today</span>
+              <span className="rounded-full bg-[var(--color-brand-soft)] px-2.5 py-0.5 text-[12px] font-mono font-bold text-[var(--color-brand)]">
                 {answering} min{planned ? ` / ${planned} min` : ""}
               </span>
             </div>
             {planned ? (
-              <div className="mt-2.5 h-2 w-full rounded-full bg-white/15 overflow-hidden">
+              <div className="mt-2.5 h-2 w-full rounded-full bg-[var(--color-line-soft)] overflow-hidden">
                 <div
-                  className="h-full bg-gradient-to-r from-emerald-400 to-blue-400 transition-all duration-500"
+                  className="h-full bg-[var(--color-brand)] transition-all duration-500 rounded-full"
                   style={{ width: `${answeringPercent}%` }}
                 />
               </div>
             ) : null}
-            <p className="mt-1.5 text-[11px] text-slate-300">
+            <p className="mt-1.5 text-[12.5px] text-[var(--color-muted)]">
               {planned
                 ? "Timed automatically while you work on each question against today's target."
                 : "Timed automatically while you work on each question."}
             </p>
           </div>
 
-          <div className="rounded-xl border border-white/15 bg-white/10 backdrop-blur-xs p-3.5">
+          <div className="soft-box p-4">
             <div className="flex items-center justify-between gap-2">
-              <span className="text-xs font-bold text-white">IIT Foundation Classes Today</span>
-              <span className="rounded-full bg-white/15 border border-white/20 px-2.5 py-0.5 text-[11px] font-mono font-bold text-slate-200">
+              <span className="text-[13.5px] font-bold text-[var(--color-ink)]">IIT Foundation classes today</span>
+              <span className="rounded-full bg-[var(--color-surface)] border border-[var(--color-line)] px-2.5 py-0.5 text-[12px] font-mono font-bold text-[var(--color-ink-2)]">
                 {external} min logged
               </span>
             </div>
-            <p className="mt-1.5 text-[11px] text-slate-300">
+            <p className="mt-1.5 text-[12.5px] text-[var(--color-muted)]">
               Completed in your external IIT Foundation batch.{" "}
-              <Link href="/student/iit" className="font-bold text-amber-300 hover:underline">
+              <Link href="/student/iit" className="font-bold text-[var(--color-brand)] hover:underline">
                 Log a class or problem set →
               </Link>
             </p>
           </div>
         </div>
-      </div>
+      </section>
 
       {/* Subject & Syllabus/Topic Selector Card */}
       <Card
