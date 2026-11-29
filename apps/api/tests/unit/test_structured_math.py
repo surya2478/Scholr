@@ -99,6 +99,27 @@ def test_award_codes_must_add_up() -> None:
     assert "award_sum_mismatch" in outcome.issues
 
 
+def test_an_answer_written_as_the_code_counts_as_one_mark() -> None:
+    """A marker wrote the answer itself ("0.28") as the award code; its trailing digits are not 28 marks."""
+    awards = [{"code": "12.6", "awarded": True, "reason": "correct answer"}]
+    outcome, _ = run(math_input(marks=1), marking(awards=awards, marks_awarded=1))
+    assert "award_sum_mismatch" not in outcome.issues
+
+
+def test_mark_code_values_come_from_cambridge_codes_or_bare_numbers() -> None:
+    awards = [
+        {"code": "M2", "awarded": True, "reason": "method"},
+        {"code": "B1", "awarded": True, "reason": "value"},
+        {"code": "2", "awarded": True, "reason": "bare number"},
+        {"code": "sc1", "awarded": True, "reason": "special case"},
+        {"code": "A1", "awarded": False, "reason": "not awarded"},
+    ]
+    outcome, _ = run(math_input(marks=6), marking(awards=awards, marks_awarded=6))
+    assert "award_sum_mismatch" not in outcome.issues
+    outcome, _ = run(math_input(marks=6), marking(awards=awards, marks_awarded=5))
+    assert "award_sum_mismatch" in outcome.issues
+
+
 def test_low_confidence_without_issues_goes_to_review() -> None:
     outcome, _ = run(math_input(), marking(confidence=0.6))
     assert outcome.issues == []

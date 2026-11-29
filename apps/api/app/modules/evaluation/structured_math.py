@@ -31,7 +31,11 @@ TOOL_NOT_CORRECT = frozenset({"incorrect", "insufficient_accuracy", "unparseable
 TOOL_AGREEMENT_BONUS = 0.05
 PHOTO_CONFIDENCE_FACTOR = 0.95
 ISSUE_CONFIDENCE_CAP = 0.5
-_MARK_VALUE = re.compile(r"(\d+)$")
+# A mark code's value: Cambridge codes carry it in their digits ("M2" is two method marks, "B1" one), and a marker
+# sometimes writes the bare number ("2"). Anything else counts as one mark. Reading the trailing digits of any code
+# made "0.28" (a marker that wrote the answer as its code) worth 28 marks, so a correct answer marked 1/1 was held
+# for review as an award-sum mismatch (0580/11/MJ24 Q1(b), 15 Sep 2026).
+_MARK_VALUE = re.compile(r"^(?:SC|FT|M|A|B)?(\d+)$", re.IGNORECASE)
 
 
 class MarkAward(BaseModel):
@@ -127,7 +131,7 @@ def _awarded_total(awards: Sequence[MarkAward]) -> int:
     total = 0
     for award in awards:
         if award.awarded:
-            match = _MARK_VALUE.search(award.code.strip())
+            match = _MARK_VALUE.match(award.code.strip())
             total += int(match.group(1)) if match else 1
     return total
 
