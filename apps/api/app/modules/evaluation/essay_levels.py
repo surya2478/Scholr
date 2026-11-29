@@ -19,13 +19,19 @@ from app.modules.evaluation.structured_math import DiagnosedMistake, fingerprint
 from app.tools.text_checks import TextChecks, check_answer
 
 PIPELINE = "essay_levels"
-PIPELINE_VERSION = "essay_levels_v1"
+PIPELINE_VERSION = "essay_levels_v2"
 PROMPT = "essay_mark"
 LEVELS_FROM_MARKS = 8  # items worth this many marks or more are level-marked
 SINGLE_MARKER_FACTOR = 0.85
 ISSUE_CONFIDENCE_CAP = 0.5
 DEFAULT_NEXT_STEP = (
     "Choose one point, add a sociological term and a piece of evidence, and explain how it answers the question."
+)
+# A points-marked part that tests AO1 alone ("Define", "State two", "Give two") gives one mark per correct point and
+# nothing for development, so a full-mark answer to one has no improvement to suggest. Shown in place of the
+# marker's next step; it does not reveal the mark, which stays hidden while provisional (AC-E6).
+KNOWLEDGE_ONLY_FULL_NEXT_STEP = (
+    "Keep answering short parts like this the same way: one clear, correct point for each mark, in sociological terms."
 )
 BLANK_FEEDBACK = "There is no answer to mark yet. Write your answer, then submit it again."
 
@@ -70,6 +76,7 @@ class EssayInput:
     level_guide: Mapping[str, str]
     mistake_categories: tuple[str, ...]
     mistake_labels: tuple[str, ...]
+    tested_skills: tuple[str, ...] = ()  # AO codes the bank item is tagged with; empty when untagged
 
 
 @dataclass(frozen=True)
@@ -133,6 +140,30 @@ def guide_for(marks: int, guide: Mapping[str, str]) -> tuple[str, str]:
     return "points", guide.get("points", "")
 
 
+def knowledge_only(inp: EssayInput) -> bool:
+    """A points-marked part whose question tests AO1 alone: one mark per correct point, none for development."""
+    return not uses_levels(inp.marks) and bool(inp.tested_skills) and set(inp.tested_skills) <= {"AO1"}
+
+
+def development_credited(inp: EssayInput) -> str:
+    """How this part's marks are earned, as told to the marker (prompt v2)."""
+    if uses_levels(inp.marks):
+        return "by level, as the marking guide describes"
+    if not inp.tested_skills:
+        return "as the mark scheme says"
+    if knowledge_only(inp):
+        return "one mark per correct point only; explaining, developing or giving an example earns nothing extra"
+    return (
+        "a mark per correct point, and a further mark only where the answer itself explains, applies or develops "
+        "that point; a bare point earns the identification mark alone"
+    )
+
+
+def _knowledge_only_split(marking: EssayMarking) -> EssayMarking:
+    """All of a knowledge-only answer's marks are AO1, whatever split the marker reported."""
+    return marking.model_copy(update={"ao_marks": AOMarks(AO1=marking.marks_awarded)})
+
+
 def agreement_issues(inp: EssayInput, results: Sequence[MarkerResult]) -> list[str]:
     issues: list[str] = []
     for r in results:
@@ -189,6 +220,8 @@ def _variables(inp: EssayInput, checks: TextChecks) -> dict[str, str]:
         "answer": inp.answer,
         "mistake_categories": ", ".join(inp.mistake_categories),
         "mistake_labels": ", ".join(inp.mistake_labels),
+        "tested_skills": ", ".join(inp.tested_skills) or "not tagged",
+        "development_credited": development_credited(inp),
     }
 
 
@@ -222,6 +255,8 @@ def evaluate(gateway: LLMGateway, ctx: CallContext, inp: EssayInput) -> EssayOut
             cost += second.cost_usd or 0.0
         except LLMError:
             issues.append("second_marker_unavailable")
+    if knowledge_only(inp):
+        results = [MarkerResult(r.role, r.model, _knowledge_only_split(r.marking)) for r in results]
     issues = [*issues, *agreement_issues(inp, results)]
     if not inp.calibrated:
         issues.append("evaluator_not_calibrated")  # AC-E5
@@ -253,7 +288,11 @@ def evaluate(gateway: LLMGateway, ctx: CallContext, inp: EssayInput) -> EssayOut
         feedback={
             "summary": repair_json_escapes(primary.feedback_summary.strip()),
             "what_went_well": primary.what_went_well,
-            "next_step": primary.next_step.strip() or DEFAULT_NEXT_STEP,
+            "next_step": (
+                KNOWLEDGE_ONLY_FULL_NEXT_STEP
+                if knowledge_only(inp) and awarded >= inp.marks
+                else primary.next_step.strip() or DEFAULT_NEXT_STEP
+            ),
         },
         mistakes=[
             {**m.model_dump(), "fingerprint": fingerprint(m, inp.mistake_labels)}

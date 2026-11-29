@@ -6,7 +6,14 @@ from typing import Any
 from uuid import uuid4
 
 from app.llm.gateway import CallContext
-from app.modules.evaluation.essay_levels import EssayInput, evaluate, guide_for
+from app.modules.evaluation.essay_levels import (
+    KNOWLEDGE_ONLY_FULL_NEXT_STEP,
+    EssayInput,
+    development_credited,
+    evaluate,
+    guide_for,
+    knowledge_only,
+)
 from app.tools.text_checks import check_answer
 from tests.fixtures.llm import scripted_gateway
 
@@ -107,3 +114,46 @@ def test_blank_answer_makes_no_call_and_second_marker_failure_needs_review() -> 
     transport.fail("quota_exceeded")
     outcome = evaluate(gateway, CTX, essay())
     assert outcome.status == "needs_review" and "second_marker_unavailable" in outcome.issues
+
+
+# Fixture short answer: a 2-mark "State two" part tagged AO1 alone (Sociology AO rule v2).
+SHORT = {
+    "marks": 2,
+    "stem": "State two aspects of a fixture research approach.",
+    "command_word": "state",
+    "mark_scheme": "One mark for each aspect correctly identified (up to a maximum of two).",
+    "answer": "macro level approach\nuse quantitative data",
+    "tested_skills": ("AO1",),
+}
+
+
+def test_a_full_mark_knowledge_only_answer_is_not_told_to_develop() -> None:
+    gateway, transport, _ = scripted_gateway()
+    transport.reply(marking(2, ao_marks={"AO1": 1, "AO2": 1, "AO3": 0}, next_step="Develop each point further."))
+    transport.reply(marking(2, ao_marks={"AO1": 2, "AO2": 0, "AO3": 0}))
+    outcome = evaluate(gateway, CTX, essay(**SHORT))
+    assert outcome.marks_awarded == 2
+    assert outcome.feedback["next_step"] == KNOWLEDGE_ONLY_FULL_NEXT_STEP
+    assert [m["ao_marks"] for m in outcome.markers] == [{"AO1": 2, "AO2": 0, "AO3": 0}] * 2
+    assert outcome.skill_marks == {"AO1": 2.0, "AO2": 0.0, "AO3": 0.0}
+
+
+def test_the_marker_is_told_what_the_question_tests() -> None:
+    gateway, transport, _ = scripted_gateway()
+    transport.reply(marking(1))
+    transport.reply(marking(1))
+    outcome = evaluate(gateway, CTX, essay(**SHORT))
+    sent = str(transport.requests[0])
+    assert (
+        "Assessment objectives this question tests: AO1. How marks are earned: one mark per correct point only" in sent
+    )
+    assert outcome.feedback["next_step"] == "Develop the second way with an example."  # below full: the marker's own
+
+
+def test_development_is_credited_where_the_question_tests_application() -> None:
+    assert "a further mark only where the answer itself explains" in development_credited(
+        essay(tested_skills=("AO1", "AO2"))
+    )
+    assert development_credited(essay(marks=14, tested_skills=("AO1", "AO2", "AO3"))).startswith("by level")
+    assert development_credited(essay()) == "as the mark scheme says"  # untagged
+    assert not knowledge_only(essay(tested_skills=("AO1", "AO2")))

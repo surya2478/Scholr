@@ -201,6 +201,17 @@ def to_out(row: Evaluation, viewer: Principal | None = None) -> EvaluationOut:
     )
 
 
+def _tested_codes(s: Session, attempt_id: UUID) -> tuple[str, ...]:
+    """AO codes the attempt's question is tagged with, in code order; empty when untagged."""
+    found = assessment.tested_skills(s, attempt_id)
+    if not found or not found[1]:
+        return ()
+    subject_id, skill_ids = found
+    return tuple(
+        sorted(code for code, (sid, _name) in curriculum.skills_by_code(s, subject_id).items() if sid in skill_ids)
+    )
+
+
 def _skills_shown(row: Evaluation) -> list[SkillShownOut]:
     """The first marker's assessment-objective split (the one whose feedback she reads), as shown / not yet.
 
@@ -293,6 +304,7 @@ def prepare(s: Session, principal: Principal, attempt_id: UUID) -> PreparedEvalu
             level_guide=dict(config.evaluation.level_guide),
             mistake_categories=tuple(config.mistake_categories),
             mistake_labels=tuple(config.common_mistakes),
+            tested_skills=_tested_codes(s, attempt.id),
         )
         return PreparedEvaluation(attempt=attempt, essay=essay)
     if config.evaluation.pipeline != structured_math.PIPELINE:

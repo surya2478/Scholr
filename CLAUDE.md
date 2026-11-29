@@ -101,6 +101,7 @@ python -m uv run python -m app.jobs.question_bank [--only <qp-key>] [--role <ext
 python -m uv run python -m app.jobs.question_bank --recheck --dry-run [--only <qp-key>]   # report recheck results without changing rows
 python -m uv run python -m app.jobs.mark_scheme_parse [--only <ms-key>] [--bank] [--dump]   # parse mark-scheme tables (no LLM); compare with bank
 python -m uv run python -m app.jobs.marking_eval --subject igcse-maths [--role maths_marker] [--scripts 40] [--run]   # AC-E4 synthetic benchmark (no DB writes); without --run prints the estimate only
+python -m uv run python -m app.jobs.essay_mark_eval [--per-kind 12] [--run]   # Sociology marker: v1 vs current prompt on short parts (advice + marks); without --run prints the estimate only
 python -m uv run python -m app.jobs.knowledge chunk|embed [--source KEY]   # build retrieval chunks (no LLM) / embed pending chunks
 python -m uv run python -m app.jobs.knowledge search "query" --subject igcse-maths [--objective 32.2]   # try retrieval + state
 python -m uv run python -m app.jobs.memory pending|summarize [--limit 20]   # learning memory from ended sessions (Flash-Lite; idle sessions make no call)

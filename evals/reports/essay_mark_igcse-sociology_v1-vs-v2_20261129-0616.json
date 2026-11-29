@@ -1,0 +1,1151 @@
+{
+  "subject": "igcse-sociology",
+  "pass_rule": {
+    "knowledge_only_advice_max": 0.0,
+    "control_advice_min": 0.6,
+    "within_one_of_gold_min": 0.9
+  },
+  "passed": true,
+  "summary": {
+    "v1": {
+      "errors": 0,
+      "knowledge_only_advice": 0.273,
+      "full_mark_advice": 0.545,
+      "control_advice": 1.0,
+      "knowledge_only_ao2_or_ao3": 0,
+      "within_one_of_gold": 0.853,
+      "exact_gold": 0.853
+    },
+    "v2": {
+      "errors": 0,
+      "knowledge_only_advice": 0.0,
+      "full_mark_advice": 0.0,
+      "control_advice": 0.917,
+      "knowledge_only_ao2_or_ao3": 0,
+      "within_one_of_gold": 0.912,
+      "exact_gold": 0.912
+    }
+  },
+  "cases": [
+    {
+      "source_ref": "0495/11/MJ25/Q1(b)",
+      "kind": "full",
+      "gold": 2,
+      "tested": [
+        "AO1"
+      ],
+      "v1": {
+        "marks": 2,
+        "next_step": "For questions requiring more marks, ensure you develop your points with explanations or examples.",
+        "missing": [],
+        "ao": {
+          "AO1": 2,
+          "AO2": 0,
+          "AO3": 0
+        },
+        "advises_development": true
+      },
+      "v2": {
+        "marks": 2,
+        "next_step": "Keep answering short parts like this the same way: one clear, correct point for each mark, in sociological terms.",
+        "missing": [],
+        "ao": {
+          "AO1": 2,
+          "AO2": 0,
+          "AO3": 0
+        },
+        "advises_development": false
+      }
+    },
+    {
+      "source_ref": "0495/11/MJ25/Q2(b)",
+      "kind": "full",
+      "gold": 2,
+      "tested": [
+        "AO1"
+      ],
+      "v1": {
+        "marks": 2,
+        "next_step": "Ensure you continue to provide clear and concise answers that directly address the command word.",
+        "missing": [],
+        "ao": {
+          "AO1": 2,
+          "AO2": 0,
+          "AO3": 0
+        },
+        "advises_development": false
+      },
+      "v2": {
+        "marks": 2,
+        "next_step": "Keep answering short parts like this the same way: one clear, correct point for each mark, in sociological terms.",
+        "missing": [],
+        "ao": {
+          "AO1": 2,
+          "AO2": 0,
+          "AO3": 0
+        },
+        "advises_development": false
+      }
+    },
+    {
+      "source_ref": "0495/11/MJ25/Q3(b)",
+      "kind": "full",
+      "gold": 2,
+      "tested": [
+        "AO1"
+      ],
+      "v1": {
+        "marks": 2,
+        "next_step": "For questions requiring explanation or analysis, ensure you develop your points further by explaining the 'how' or 'why'.",
+        "missing": [],
+        "ao": {
+          "AO1": 2,
+          "AO2": 0,
+          "AO3": 0
+        },
+        "advises_development": true
+      },
+      "v2": {
+        "marks": 2,
+        "next_step": "Keep answering short parts like this the same way: one clear, correct point for each mark, in sociological terms.",
+        "missing": [],
+        "ao": {
+          "AO1": 2,
+          "AO2": 0,
+          "AO3": 0
+        },
+        "advises_development": false
+      }
+    },
+    {
+      "source_ref": "0495/12/MJ25/Q1(b)",
+      "kind": "full",
+      "gold": 2,
+      "tested": [
+        "AO1"
+      ],
+      "v1": {
+        "marks": 2,
+        "next_step": "For questions requiring explanation, ensure you elaborate on your points to demonstrate a deeper understanding.",
+        "missing": [],
+        "ao": {
+          "AO1": 2,
+          "AO2": 0,
+          "AO3": 0
+        },
+        "advises_development": true
+      },
+      "v2": {
+        "marks": 2,
+        "next_step": "Keep answering short parts like this the same way: one clear, correct point for each mark, in sociological terms.",
+        "missing": [],
+        "ao": {
+          "AO1": 2,
+          "AO2": 0,
+          "AO3": 0
+        },
+        "advises_development": false
+      }
+    },
+    {
+      "source_ref": "0495/12/MJ25/Q2(b)",
+      "kind": "full",
+      "gold": 2,
+      "tested": [
+        "AO1"
+      ],
+      "v1": {
+        "marks": 2,
+        "next_step": "Ensure you always check the mark scheme for the number of marks available and aim to provide that many distinct points.",
+        "missing": [],
+        "ao": {
+          "AO1": 2,
+          "AO2": 0,
+          "AO3": 0
+        },
+        "advises_development": false
+      },
+      "v2": {
+        "marks": 2,
+        "next_step": "Keep answering short parts like this the same way: one clear, correct point for each mark, in sociological terms.",
+        "missing": [],
+        "ao": {
+          "AO1": 2,
+          "AO2": 0,
+          "AO3": 0
+        },
+        "advises_development": false
+      }
+    },
+    {
+      "source_ref": "0495/21/MJ25/Q1(b)",
+      "kind": "full",
+      "gold": 2,
+      "tested": [
+        "AO1"
+      ],
+      "v1": {
+        "marks": 2,
+        "next_step": "For questions requiring explanation, ensure you develop your points further.",
+        "missing": [],
+        "ao": {
+          "AO1": 2,
+          "AO2": 0,
+          "AO3": 0
+        },
+        "advises_development": true
+      },
+      "v2": {
+        "marks": 2,
+        "next_step": "Keep answering short parts like this the same way: one clear, correct point for each mark, in sociological terms.",
+        "missing": [],
+        "ao": {
+          "AO1": 2,
+          "AO2": 0,
+          "AO3": 0
+        },
+        "advises_development": false
+      }
+    },
+    {
+      "source_ref": "0495/21/MJ25/Q2(b)",
+      "kind": "full",
+      "gold": 2,
+      "tested": [
+        "AO1"
+      ],
+      "v1": {
+        "marks": 2,
+        "next_step": "For questions that ask you to 'explain' or 'analyse', ensure you develop your points further.",
+        "missing": [],
+        "ao": {
+          "AO1": 2,
+          "AO2": 0,
+          "AO3": 0
+        },
+        "advises_development": true
+      },
+      "v2": {
+        "marks": 2,
+        "next_step": "Keep answering short parts like this the same way: one clear, correct point for each mark, in sociological terms.",
+        "missing": [],
+        "ao": {
+          "AO1": 2,
+          "AO2": 0,
+          "AO3": 0
+        },
+        "advises_development": false
+      }
+    },
+    {
+      "source_ref": "0495/21/MJ25/Q3(b)",
+      "kind": "full",
+      "gold": 2,
+      "tested": [
+        "AO1"
+      ],
+      "v1": {
+        "marks": 2,
+        "next_step": "For questions requiring explanation, ensure you develop your points further.",
+        "missing": [],
+        "ao": {
+          "AO1": 2,
+          "AO2": 0,
+          "AO3": 0
+        },
+        "advises_development": true
+      },
+      "v2": {
+        "marks": 2,
+        "next_step": "Keep answering short parts like this the same way: one clear, correct point for each mark, in sociological terms.",
+        "missing": [],
+        "ao": {
+          "AO1": 2,
+          "AO2": 0,
+          "AO3": 0
+        },
+        "advises_development": false
+      }
+    },
+    {
+      "source_ref": "0495/22/MJ25/Q1(b)",
+      "kind": "full",
+      "gold": 2,
+      "tested": [
+        "AO1"
+      ],
+      "v1": {
+        "marks": 2,
+        "next_step": "Ensure you are familiar with the full range of family diversity examples listed in the mark scheme for future questions.",
+        "missing": [],
+        "ao": {
+          "AO1": 2,
+          "AO2": 0,
+          "AO3": 0
+        },
+        "advises_development": false
+      },
+      "v2": {
+        "marks": 2,
+        "next_step": "Keep answering short parts like this the same way: one clear, correct point for each mark, in sociological terms.",
+        "missing": [],
+        "ao": {
+          "AO1": 2,
+          "AO2": 0,
+          "AO3": 0
+        },
+        "advises_development": false
+      }
+    },
+    {
+      "source_ref": "0495/22/MJ25/Q2(b)",
+      "kind": "full",
+      "gold": 2,
+      "tested": [
+        "AO1"
+      ],
+      "v1": {
+        "marks": 2,
+        "next_step": "Ensure you continue to provide concise and accurate answers that directly address the command word and question.",
+        "missing": [],
+        "ao": {
+          "AO1": 2,
+          "AO2": 0,
+          "AO3": 0
+        },
+        "advises_development": false
+      },
+      "v2": {
+        "marks": 2,
+        "next_step": "Keep answering short parts like this the same way: one clear, correct point for each mark, in sociological terms.",
+        "missing": [],
+        "ao": {
+          "AO1": 2,
+          "AO2": 0,
+          "AO3": 0
+        },
+        "advises_development": false
+      }
+    },
+    {
+      "source_ref": "0495/22/MJ25/Q3(b)",
+      "kind": "full",
+      "gold": 2,
+      "tested": [
+        "AO1"
+      ],
+      "v1": {
+        "marks": 2,
+        "next_step": "Continue to practice identifying and stating features of sociological concepts as required by the command words.",
+        "missing": [],
+        "ao": {
+          "AO1": 2,
+          "AO2": 0,
+          "AO3": 0
+        },
+        "advises_development": false
+      },
+      "v2": {
+        "marks": 2,
+        "next_step": "Keep answering short parts like this the same way: one clear, correct point for each mark, in sociological terms.",
+        "missing": [],
+        "ao": {
+          "AO1": 2,
+          "AO2": 0,
+          "AO3": 0
+        },
+        "advises_development": false
+      }
+    },
+    {
+      "source_ref": "0495/11/MJ25/Q1(b)",
+      "kind": "one_point",
+      "gold": 1,
+      "tested": [
+        "AO1"
+      ],
+      "v1": {
+        "marks": 1,
+        "next_step": "Ensure you read the question carefully to identify how many points are required and provide all of them.",
+        "missing": [
+          "a second aspect of positivism"
+        ],
+        "ao": {
+          "AO1": 1,
+          "AO2": 0,
+          "AO3": 0
+        },
+        "advises_development": false
+      },
+      "v2": {
+        "marks": 1,
+        "next_step": "Ensure you answer all parts of the question. For this question, you needed to state two aspects.",
+        "missing": [
+          "a second aspect of positivism"
+        ],
+        "ao": {
+          "AO1": 1,
+          "AO2": 0,
+          "AO3": 0
+        },
+        "advises_development": false
+      }
+    },
+    {
+      "source_ref": "0495/11/MJ25/Q2(b)",
+      "kind": "one_point",
+      "gold": 1,
+      "tested": [
+        "AO1"
+      ],
+      "v1": {
+        "marks": 1,
+        "next_step": "Ensure you answer all parts of the question, providing the number of examples requested.",
+        "missing": [
+          "A second example of coercion"
+        ],
+        "ao": {
+          "AO1": 1,
+          "AO2": 0,
+          "AO3": 0
+        },
+        "advises_development": false
+      },
+      "v2": {
+        "marks": 1,
+        "next_step": "Provide a second, distinct example of coercion to meet the requirements of the question.",
+        "missing": [
+          "A second example of coercion"
+        ],
+        "ao": {
+          "AO1": 1,
+          "AO2": 0,
+          "AO3": 0
+        },
+        "advises_development": false
+      }
+    },
+    {
+      "source_ref": "0495/11/MJ25/Q3(b)",
+      "kind": "one_point",
+      "gold": 1,
+      "tested": [
+        "AO1"
+      ],
+      "v1": {
+        "marks": 1,
+        "next_step": "Ensure you answer all parts of the question. For this question, you needed to provide two features.",
+        "missing": [
+          "a second feature of the poverty trap"
+        ],
+        "ao": {
+          "AO1": 1,
+          "AO2": 0,
+          "AO3": 0
+        },
+        "advises_development": false
+      },
+      "v2": {
+        "marks": 1,
+        "next_step": "Ensure you answer the question fully by providing all the points requested. In this case, a second feature of the poverty trap was required.",
+        "missing": [
+          "a second feature of the poverty trap"
+        ],
+        "ao": {
+          "AO1": 1,
+          "AO2": 0,
+          "AO3": 0
+        },
+        "advises_development": false
+      }
+    },
+    {
+      "source_ref": "0495/12/MJ25/Q1(b)",
+      "kind": "one_point",
+      "gold": 1,
+      "tested": [
+        "AO1"
+      ],
+      "v1": {
+        "marks": 1,
+        "next_step": "Ensure you answer all parts of the question, providing the number of points requested.",
+        "missing": [
+          "a second stage in research design"
+        ],
+        "ao": {
+          "AO1": 1,
+          "AO2": 0,
+          "AO3": 0
+        },
+        "advises_development": false
+      },
+      "v2": {
+        "marks": 1,
+        "next_step": "Ensure you answer the question fully by providing the number of points requested.",
+        "missing": [
+          "a second stage in research design"
+        ],
+        "ao": {
+          "AO1": 1,
+          "AO2": 0,
+          "AO3": 0
+        },
+        "advises_development": false
+      }
+    },
+    {
+      "source_ref": "0495/12/MJ25/Q2(b)",
+      "kind": "one_point",
+      "gold": 1,
+      "tested": [
+        "AO1"
+      ],
+      "v1": {
+        "marks": 1,
+        "next_step": "Ensure you provide the number of examples requested by the question.",
+        "missing": [
+          "A second example of a protest group"
+        ],
+        "ao": {
+          "AO1": 1,
+          "AO2": 0,
+          "AO3": 0
+        },
+        "advises_development": false
+      },
+      "v2": {
+        "marks": 1,
+        "next_step": "Ensure you answer all parts of the question. This question asked for two examples, and you only provided one.",
+        "missing": [
+          "a second example of a protest group"
+        ],
+        "ao": {
+          "AO1": 1,
+          "AO2": 0,
+          "AO3": 0
+        },
+        "advises_development": false
+      }
+    },
+    {
+      "source_ref": "0495/21/MJ25/Q1(b)",
+      "kind": "one_point",
+      "gold": 1,
+      "tested": [
+        "AO1"
+      ],
+      "v1": {
+        "marks": 1,
+        "next_step": "Ensure you answer all parts of the question, providing the number of points requested.",
+        "missing": [
+          "a second way the family benefits men"
+        ],
+        "ao": {
+          "AO1": 1,
+          "AO2": 0,
+          "AO3": 0
+        },
+        "advises_development": false
+      },
+      "v2": {
+        "marks": 1,
+        "next_step": "Ensure you answer all parts of the question. For this question, you needed to state two ways.",
+        "missing": [
+          "a second way the family benefits men"
+        ],
+        "ao": {
+          "AO1": 1,
+          "AO2": 0,
+          "AO3": 0
+        },
+        "advises_development": false
+      }
+    },
+    {
+      "source_ref": "0495/21/MJ25/Q2(b)",
+      "kind": "one_point",
+      "gold": 1,
+      "tested": [
+        "AO1"
+      ],
+      "v1": {
+        "marks": 1,
+        "next_step": "Ensure you read the question carefully and provide the number of points requested.",
+        "missing": [
+          "A second reason"
+        ],
+        "ao": {
+          "AO1": 1,
+          "AO2": 0,
+          "AO3": 0
+        },
+        "advises_development": false
+      },
+      "v2": {
+        "marks": 1,
+        "next_step": "Ensure you read the question carefully and provide the number of points requested. In this case, you needed to state two reasons.",
+        "missing": [
+          "a second reason"
+        ],
+        "ao": {
+          "AO1": 1,
+          "AO2": 0,
+          "AO3": 0
+        },
+        "advises_development": false
+      }
+    },
+    {
+      "source_ref": "0495/21/MJ25/Q3(b)",
+      "kind": "one_point",
+      "gold": 1,
+      "tested": [
+        "AO1"
+      ],
+      "v1": {
+        "marks": 1,
+        "next_step": "Ensure you answer all parts of the question, providing the number of points requested.",
+        "missing": [
+          "A second strength of using official statistics to measure crime."
+        ],
+        "ao": {
+          "AO1": 1,
+          "AO2": 0,
+          "AO3": 0
+        },
+        "advises_development": false
+      },
+      "v2": {
+        "marks": 1,
+        "next_step": "State a second strength of using official statistics to measure crime.",
+        "missing": [
+          "A second strength of official statistics"
+        ],
+        "ao": {
+          "AO1": 1,
+          "AO2": 0,
+          "AO3": 0
+        },
+        "advises_development": false
+      }
+    },
+    {
+      "source_ref": "0495/22/MJ25/Q1(b)",
+      "kind": "one_point",
+      "gold": 1,
+      "tested": [
+        "AO1"
+      ],
+      "v1": {
+        "marks": 1,
+        "next_step": "Ensure you provide the number of examples requested by the question.",
+        "missing": [
+          "A second example of family diversity"
+        ],
+        "ao": {
+          "AO1": 1,
+          "AO2": 0,
+          "AO3": 0
+        },
+        "advises_development": false
+      },
+      "v2": {
+        "marks": 1,
+        "next_step": "Ensure you provide the number of examples requested by the question.",
+        "missing": [
+          "a second example of family diversity"
+        ],
+        "ao": {
+          "AO1": 1,
+          "AO2": 0,
+          "AO3": 0
+        },
+        "advises_development": false
+      }
+    },
+    {
+      "source_ref": "0495/22/MJ25/Q2(b)",
+      "kind": "one_point",
+      "gold": 1,
+      "tested": [
+        "AO1"
+      ],
+      "v1": {
+        "marks": 1,
+        "next_step": "Ensure you answer all parts of the question. For this question, you needed to provide two examples.",
+        "missing": [
+          "a second example of what students learn from the hidden curriculum"
+        ],
+        "ao": {
+          "AO1": 1,
+          "AO2": 0,
+          "AO3": 0
+        },
+        "advises_development": false
+      },
+      "v2": {
+        "marks": 1,
+        "next_step": "Ensure you answer all parts of the question. For this question, you needed to provide two examples.",
+        "missing": [
+          "a second example of what students learn from the hidden curriculum"
+        ],
+        "ao": {
+          "AO1": 1,
+          "AO2": 0,
+          "AO3": 0
+        },
+        "advises_development": false
+      }
+    },
+    {
+      "source_ref": "0495/22/MJ25/Q3(b)",
+      "kind": "one_point",
+      "gold": 1,
+      "tested": [
+        "AO1"
+      ],
+      "v1": {
+        "marks": 1,
+        "next_step": "Ensure you answer all parts of the question, providing the number of points requested.",
+        "missing": [
+          "A second feature of gang culture"
+        ],
+        "ao": {
+          "AO1": 1,
+          "AO2": 0,
+          "AO3": 0
+        },
+        "advises_development": false
+      },
+      "v2": {
+        "marks": 1,
+        "next_step": "Ensure you answer all parts of the question. For this question, you needed to state two features.",
+        "missing": [
+          "a second feature of gang culture"
+        ],
+        "ao": {
+          "AO1": 1,
+          "AO2": 0,
+          "AO3": 0
+        },
+        "advises_development": false
+      }
+    },
+    {
+      "source_ref": "0495/11/MJ25/Q1(c)",
+      "kind": "control",
+      "gold": 2,
+      "tested": [
+        "AO1",
+        "AO2"
+      ],
+      "v1": {
+        "marks": 4,
+        "next_step": "For future questions, ensure you address all parts of the question. Although this question did not require it, some questions may ask for evaluation or comparison, which would require further development.",
+        "missing": [],
+        "ao": {
+          "AO1": 2,
+          "AO2": 2,
+          "AO3": 0
+        },
+        "advises_development": true
+      },
+      "v2": {
+        "marks": 2,
+        "next_step": "Ensure you answer all parts of the question. For this question, you needed to provide both a strength and a limitation, and develop both points.",
+        "missing": [
+          "a limitation of semi-structured interviews",
+          "development of the strength",
+          "development of the limitation"
+        ],
+        "ao": {
+          "AO1": 2,
+          "AO2": 0,
+          "AO3": 0
+        },
+        "advises_development": true
+      }
+    },
+    {
+      "source_ref": "0495/12/MJ25/Q1(c)",
+      "kind": "control",
+      "gold": 2,
+      "tested": [
+        "AO1",
+        "AO2"
+      ],
+      "v1": {
+        "marks": 4,
+        "next_step": "In future answers, ensure you address all parts of the question. For this question, you needed to explain both a strength and a limitation.",
+        "missing": [
+          "a limitation of participant observation",
+          "development of the limitation"
+        ],
+        "ao": {
+          "AO1": 2,
+          "AO2": 2,
+          "AO3": 0
+        },
+        "advises_development": true
+      },
+      "v2": {
+        "marks": 4,
+        "next_step": "Next time, ensure you answer all parts of the question. For this question, you needed to explain one strength AND one limitation.",
+        "missing": [
+          "a limitation of participant observation",
+          "development of the limitation"
+        ],
+        "ao": {
+          "AO1": 2,
+          "AO2": 2,
+          "AO3": 0
+        },
+        "advises_development": true
+      }
+    },
+    {
+      "source_ref": "0495/12/ON24/Q2(b)",
+      "kind": "control",
+      "gold": 2,
+      "tested": [
+        "AO1",
+        "AO2"
+      ],
+      "v1": {
+        "marks": 4,
+        "next_step": "For questions that ask you to 'describe', ensure you provide a clear explanation or elaboration for each point made.",
+        "missing": [],
+        "ao": {
+          "AO1": 2,
+          "AO2": 2,
+          "AO3": 0
+        },
+        "advises_development": true
+      },
+      "v2": {
+        "marks": 4,
+        "next_step": "Continue to ensure that all examples are explained or developed to gain full marks.",
+        "missing": [],
+        "ao": {
+          "AO1": 2,
+          "AO2": 2,
+          "AO3": 0
+        },
+        "advises_development": true
+      }
+    },
+    {
+      "source_ref": "0495/12/ON24/Q3(b)",
+      "kind": "control",
+      "gold": 2,
+      "tested": [
+        "AO1",
+        "AO2"
+      ],
+      "v1": {
+        "marks": 2,
+        "next_step": "For each example you identify, explain how it shows male dominance or control in society.",
+        "missing": [
+          "development of examples"
+        ],
+        "ao": {
+          "AO1": 2,
+          "AO2": 0,
+          "AO3": 0
+        },
+        "advises_development": true
+      },
+      "v2": {
+        "marks": 2,
+        "next_step": "For each example you identify, try to explain why it is an example of patriarchy or give a brief detail about it.",
+        "missing": [
+          "development of examples"
+        ],
+        "ao": {
+          "AO1": 2,
+          "AO2": 0,
+          "AO3": 0
+        },
+        "advises_development": true
+      }
+    },
+    {
+      "source_ref": "0495/21/ON24/Q1(b)",
+      "kind": "control",
+      "gold": 2,
+      "tested": [
+        "AO1",
+        "AO2"
+      ],
+      "v1": {
+        "marks": 2,
+        "next_step": "For future answers, ensure you explain or develop your points, linking them back to the question's focus on family life.",
+        "missing": [
+          "development of points"
+        ],
+        "ao": {
+          "AO1": 2,
+          "AO2": 0,
+          "AO3": 0
+        },
+        "advises_development": true
+      },
+      "v2": {
+        "marks": 2,
+        "next_step": "For questions asking you to 'describe' a point, try to add a sentence explaining what that point means or how it affects the family.",
+        "missing": [
+          "explanation/development of points"
+        ],
+        "ao": {
+          "AO1": 2,
+          "AO2": 0,
+          "AO3": 0
+        },
+        "advises_development": true
+      }
+    },
+    {
+      "source_ref": "0495/21/ON24/Q2(b)",
+      "kind": "control",
+      "gold": 2,
+      "tested": [
+        "AO1",
+        "AO2"
+      ],
+      "v1": {
+        "marks": 0,
+        "next_step": "Ensure you provide specific examples and explanations for each point you make, as required by the question.",
+        "missing": [
+          "Two distinct examples of inequality",
+          "Development of points"
+        ],
+        "ao": {
+          "AO1": 0,
+          "AO2": 0,
+          "AO3": 0
+        },
+        "advises_development": true
+      },
+      "v2": {
+        "marks": 2,
+        "next_step": "Next time, ensure you provide two different examples of inequality and briefly explain how each one leads to different patterns of achievement.",
+        "missing": [
+          "Development of points",
+          "Second distinct example of inequality"
+        ],
+        "ao": {
+          "AO1": 2,
+          "AO2": 0,
+          "AO3": 0
+        },
+        "advises_development": true
+      }
+    },
+    {
+      "source_ref": "0495/21/ON24/Q3(b)",
+      "kind": "control",
+      "gold": 2,
+      "tested": [
+        "AO1",
+        "AO2"
+      ],
+      "v1": {
+        "marks": 2,
+        "next_step": "Ensure you explain or develop each point you make, linking it back to the question.",
+        "missing": [
+          "development of points"
+        ],
+        "ao": {
+          "AO1": 2,
+          "AO2": 0,
+          "AO3": 0
+        },
+        "advises_development": true
+      },
+      "v2": {
+        "marks": 2,
+        "next_step": "For questions asking you to 'describe' or 'explain', always aim to develop your points with examples or further explanation to gain full credit.",
+        "missing": [
+          "Development of points"
+        ],
+        "ao": {
+          "AO1": 2,
+          "AO2": 0,
+          "AO3": 0
+        },
+        "advises_development": true
+      }
+    },
+    {
+      "source_ref": "0495/21/ON24/Q4(b)",
+      "kind": "control",
+      "gold": 2,
+      "tested": [
+        "AO1",
+        "AO2"
+      ],
+      "v1": {
+        "marks": 2,
+        "next_step": "For questions asking you to 'describe' or 'explain', ensure you develop your points with further detail, examples, or explanations.",
+        "missing": [
+          "development of points"
+        ],
+        "ao": {
+          "AO1": 2,
+          "AO2": 0,
+          "AO3": 0
+        },
+        "advises_development": true
+      },
+      "v2": {
+        "marks": 2,
+        "next_step": "For each criticism you identify, try to explain what it means or give a brief example to show your understanding.",
+        "missing": [
+          "Development of points"
+        ],
+        "ao": {
+          "AO1": 2,
+          "AO2": 0,
+          "AO3": 0
+        },
+        "advises_development": true
+      }
+    },
+    {
+      "source_ref": "0495/22/MJ23/Q3(b)",
+      "kind": "control",
+      "gold": 2,
+      "tested": [
+        "AO1",
+        "AO2"
+      ],
+      "v1": {
+        "marks": 2,
+        "next_step": "For future answers, try to explain or give examples for each point you make.",
+        "missing": [
+          "Development of points"
+        ],
+        "ao": {
+          "AO1": 2,
+          "AO2": 0,
+          "AO3": 0
+        },
+        "advises_development": true
+      },
+      "v2": {
+        "marks": 2,
+        "next_step": "Develop your answers by explaining what the identified crimes involve or by giving examples.",
+        "missing": [
+          "development of points"
+        ],
+        "ao": {
+          "AO1": 2,
+          "AO2": 0,
+          "AO3": 0
+        },
+        "advises_development": true
+      }
+    },
+    {
+      "source_ref": "0495/22/MJ23/Q4(b)",
+      "kind": "control",
+      "gold": 2,
+      "tested": [
+        "AO1",
+        "AO2"
+      ],
+      "v1": {
+        "marks": 2,
+        "next_step": "For future answers, ensure you explain or develop each point you make, linking it back to the question.",
+        "missing": [
+          "development of points"
+        ],
+        "ao": {
+          "AO1": 2,
+          "AO2": 0,
+          "AO3": 0
+        },
+        "advises_development": true
+      },
+      "v2": {
+        "marks": 2,
+        "next_step": "For each point you identify, try to add a sentence explaining or giving an example of how the audience uses the media in that way.",
+        "missing": [
+          "development of points"
+        ],
+        "ao": {
+          "AO1": 2,
+          "AO2": 0,
+          "AO3": 0
+        },
+        "advises_development": true
+      }
+    },
+    {
+      "source_ref": "0495/22/ON24/Q3(b)",
+      "kind": "control",
+      "gold": 2,
+      "tested": [
+        "AO1",
+        "AO2"
+      ],
+      "v1": {
+        "marks": 2,
+        "next_step": "For questions asking you to 'describe' or 'explain', always aim to elaborate on your points to demonstrate a deeper understanding.",
+        "missing": [
+          "development of points"
+        ],
+        "ao": {
+          "AO1": 2,
+          "AO2": 0,
+          "AO3": 0
+        },
+        "advises_development": true
+      },
+      "v2": {
+        "marks": 2,
+        "next_step": "For each limitation you identify, explain why it is a limitation and provide a brief example or elaboration.",
+        "missing": [
+          "development of points"
+        ],
+        "ao": {
+          "AO1": 2,
+          "AO2": 0,
+          "AO3": 0
+        },
+        "advises_development": true
+      }
+    },
+    {
+      "source_ref": "0495/22/ON24/Q4(b)",
+      "kind": "control",
+      "gold": 2,
+      "tested": [
+        "AO1",
+        "AO2"
+      ],
+      "v1": {
+        "marks": 4,
+        "next_step": "For questions that ask you to 'explain' or 'analyse', ensure you develop your points further by explaining the implications or consequences of the stereotype.",
+        "missing": [],
+        "ao": {
+          "AO1": 2,
+          "AO2": 2,
+          "AO3": 0
+        },
+        "advises_development": true
+      },
+      "v2": {
+        "marks": 4,
+        "next_step": "Continue to provide detailed descriptions and examples when answering 'describe' questions.",
+        "missing": [],
+        "ao": {
+          "AO1": 2,
+          "AO2": 2,
+          "AO3": 0
+        },
+        "advises_development": false
+      }
+    }
+  ]
+}
