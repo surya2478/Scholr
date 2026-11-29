@@ -91,15 +91,28 @@ function buildCoachingHelp(item: UnifiedQuestionItem, subjectCode: string): {
   const cw = (item.commandWord ?? "").toLowerCase();
 
   if (subjectCode === "igcse-sociology") {
-    if (item.marks <= 2 || cw === "identify" || cw === "define" || cw === "state" || cw === "give") {
+    // 0495 mark schemes for 1-2 mark parts: "Define" gives one mark for a partial and two for a full definition;
+    // "State/Give/Identify two" gives one mark per point correctly identified. Neither credits development.
+    if (item.marks <= 2 && (cw === "define" || /^\s*define\b/i.test(item.stem))) {
       return {
-        title: "Cambridge 0495 Short-Answer Examiner Guide (1–2 marks)",
+        title: "Short answer: Define (1–2 marks)",
         bullets: [
-          "Write a direct, concise sociological point or definition — no long introduction needed.",
-          "For 2-mark 'Define' or 'Identify two' questions: give 1 clear point + 1 brief development or example.",
-          "Use accurate sociological terminology from this topic's glossary.",
+          "Give the precise meaning of the term in a sentence or two — no introduction needed.",
+          "An example on its own usually earns only the partial mark; the meaning earns the full one.",
+          "Use the sociological wording from this topic's key terms.",
         ],
-        rubricTip: "Award 1 mark for a partial definition/point, 2 marks for a full sociological definition or two distinct points.",
+        rubricTip: "Usually 1 mark for a partial definition and 2 marks for a full, precise one.",
+      };
+    }
+    if (item.marks <= 2 || cw === "identify" || cw === "state" || cw === "give") {
+      return {
+        title: "Short answer: State / Give / Identify (1–2 marks)",
+        bullets: [
+          "Write each point on its own short line — one correct point, one mark.",
+          "No explanation or development is needed: it earns nothing extra here, so save the time for longer parts.",
+          "Use the sociological term itself (for example 'quantitative data', 'macro').",
+        ],
+        rubricTip: "Usually 1 mark for each correct point, up to the marks shown.",
       };
     }
     if (item.marks <= 4 || cw === "describe") {
@@ -794,7 +807,7 @@ export function TopicQuestions({
                 <div className="space-y-2.5 text-xs md:text-sm text-slate-800">
                   <div className="rounded-xl bg-white p-3.5 border border-emerald-200 space-y-2">
                     <div className="font-bold text-emerald-950">
-                      Official Cambridge Mark Scheme Structure ({item.marks} marks):
+                      How questions like this are usually marked ({item.marks} marks) — general guidance, not this question&apos;s mark scheme:
                     </div>
                     <p className="text-slate-700 leading-relaxed">
                       <MathText text={coaching.rubricTip} />

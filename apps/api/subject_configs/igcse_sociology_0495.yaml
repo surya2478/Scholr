@@ -72,12 +72,17 @@ skill_weights: { AO1: 0.39, AO2: 0.39, AO3: 0.22 }   # 0495 syllabus 2025–2027
 # letters. Checked against every 2025 paper in the bank, where the structure is known exactly.
 # `source_based` wins over the tariff bands: Paper 1 Q1(a)(i–iii) is answered from the printed source.
 ao_tagging:
-  rule_version: sociology_ao_v1
+  # v2 (29 Nov 2026): a 1-2 mark part is AO1 only. The syllabus says "Q1(b) and Q1(c) ... assess AO1 and AO2"
+  # of the two parts together, and v1 read that per part. The mark schemes award every 2-mark part (Define,
+  # State two, Give two, Identify two) one mark per point correctly identified, so no answer to one can show
+  # AO2, and she was told "AO2 not yet in your answer" on a full-mark answer (0495/11/MJ25 Q1(b)).
+  rule_version: sociology_ao_v2
   source_based_ref: '^0495/1\d/[^/]+/Q1\(a\)\((i{1,3})\)$'
   source_based: [AO2, AO3]
   bands:
     - { min_marks: 8, skills: [AO1, AO2, AO3] }   # discuss / evaluate / to what extent
-    - { min_marks: 0, skills: [AO1, AO2] }        # define, identify, describe, short explain
+    - { min_marks: 3, skills: [AO1, AO2] }        # describe, explain a strength and a limitation
+    - { min_marks: 0, skills: [AO1] }             # define, state two, give two, identify two
 
 # Weighting of each AO within a paper (0495 syllabus 2025–2027, "assessment objectives as a percentage of
 # each component"). Used by the readiness view to compare her marks against the real exam's balance.
